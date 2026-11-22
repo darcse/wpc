@@ -1,92 +1,82 @@
 import {ComposeSparklesIcon} from '@sanity/icons'
-import {Box, Spinner, Stack, Text} from '@sanity/ui'
 import {useCallback, useState} from 'react'
-import {useClient, type DocumentActionComponent} from 'sanity'
+import {
+  getPublishedId,
+  useClient,
+  useDocumentOperation,
+  type DocumentActionComponent,
+} from 'sanity'
 
+import type {PortableTextBlock, SourceDraft} from '@/lib/studio-ai/types'
 import {apiVersion} from '../env'
-import {getStudioAuthToken} from '../studio/getStudioAuthToken'
-
-type CheckStatus = 'idle' | 'checking' | 'ok' | 'fail'
+import {AiWritingDialog} from './AiWritingDialog'
 
 /**
- * Genre-only document action: opens a dialog and verifies Studio editor auth
- * against /api/studio-ai/auth-check. Does not read or mutate the document.
- * Does not call Gemini.
+ * Genre AI writing: generate draft via server Gemini route, preview, then
+ * patch unpublished fields. Does not publish. Does not change aiGenerated.
  */
-export const AiWritingAction: DocumentActionComponent = function AiWritingAction() {
+export const AiWritingAction: DocumentActionComponent = function AiWritingAction(
+  props,
+) {
   const client = useClient({apiVersion})
+  const publishedId = getPublishedId(props.id)
+  const {patch} = useDocumentOperation(publishedId, props.type)
   const [open, setOpen] = useState(false)
-  const [status, setStatus] = useState<CheckStatus>('idle')
-  const [message, setMessage] = useState('')
 
-  const close = useCallback(() => {
-    setOpen(false)
-    setStatus('idle')
-    setMessage('')
-  }, [])
+  const doc = (props.draft || props.published) as
+    | (Record<string, unknown> & {_id?: string})
+    | null
+  const genreName = typeof doc?.name === 'string' ? doc.name : ''
+  const existingSummary =
+    typeof doc?.summary === 'string' ? doc.summary : null
+  const existingBody = doc?.body
+  const existingSources = doc?.sources
 
-  const runAuthCheck = useCallback(async () => {
-    setStatus('checking')
-    setMessage('인증 확인 중…')
+  const close = useCallback(() => setOpen(false), [])
 
-    const token = getStudioAuthToken(client)
-    if (!token) {
-      setStatus('fail')
-      setMessage('토큰 없음 — Studio 세션 토큰을 얻지 못했습니다')
-      return
-    }
-
-    try {
-      const res = await fetch('/api/studio-ai/auth-check', {
-        method: 'POST',
-        headers: {Authorization: `Bearer ${token}`},
-      })
-
-      if (res.ok) {
-        setStatus('ok')
-        setMessage('편집자 인증 OK')
-        return
+  const apply = useCallback(
+    (payload: {
+      summary?: string
+      body?: PortableTextBlock[]
+      sources?: SourceDraft[]
+    }) => {
+      const patches: Array<Record<string, unknown>> = []
+      if (payload.summary !== undefined) {
+        patches.push({set: {summary: payload.summary}})
       }
-
-      if (res.status === 401) {
-        setStatus('fail')
-        setMessage('인증 실패 — 토큰이 없거나 만료·무효입니다')
-        return
+      if (payload.body !== undefined) {
+        patches.push({set: {body: payload.body}})
       }
-
-      setStatus('fail')
-      setMessage('서버 오류 — 인증 확인에 실패했습니다')
-    } catch {
-      setStatus('fail')
-      setMessage('서버 오류 — 요청을 보내지 못했습니다')
-    }
-  }, [client])
+      if (payload.sources !== undefined) {
+        patches.push({set: {sources: payload.sources}})
+      }
+      if (patches.length > 0) {
+        patch.execute(patches)
+      }
+    },
+    [patch],
+  )
 
   return {
     label: 'AI 글쓰기',
     icon: ComposeSparklesIcon,
-    onHandle: () => {
-      setOpen(true)
-      void runAuthCheck()
-    },
+    onHandle: () => setOpen(true),
     dialog: open
       ? {
           type: 'dialog',
           header: 'AI 글쓰기',
-          width: 'small',
+          width: 'medium',
           onClose: close,
           content: (
-            <Box padding={4}>
-              <Stack space={4}>
-                {status === 'checking' ? <Spinner muted /> : null}
-                <Text size={2}>{message || '인증 확인 중…'}</Text>
-                {status === 'ok' ? (
-                  <Text size={1} muted>
-                    Gemini 호출은 다음 단계에서 연결합니다.
-                  </Text>
-                ) : null}
-              </Stack>
-            </Box>
+            <AiWritingDialog
+              client={client}
+              genreName={genreName}
+              existingSummary={existingSummary}
+              existingBody={existingBody}
+              existingSources={existingSources}
+              onClose={close}
+              onApply={apply}
+            />
           ),
         }
       : null,

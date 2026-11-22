@@ -1,0 +1,33 @@
+{
+  "id": "T-017",
+  "feature_id": "STUDIO-001",
+  "layer": "studio",
+  "goal": "장르 문서에 'AI 글쓰기' 액션 버튼과 편집자 인증 확인용 API 라우트를 만들어, 누르면 Sanity 로그인 편집자인지 확인한 결과(OK/실패)만 대화창에 표시한다(Gemini 호출 없음).",
+  "context": "STUDIO-001(장르 AI 글쓰기)의 1단계인 '인증 확인'이다. 이번 작업에서는 Gemini를 호출하지 않고 GEMINI_API_KEY·모델 설정을 읽거나 쓰지 않는다(.env.local의 키는 건드리지 않는다). 목적은 가장 위험한 부분인 'Studio에서 로그인한 편집자만 서버 API를 호출할 수 있는가'를 작게 검증하는 것이다.\n근거: docs/tasks/T-016.json의 result (1) Studio 확장, (2) 호출자 인증 항목을 먼저 읽는다. 확정된 방향: Studio는 문서 액션(Document Action)으로 'AI 글쓰기' 버튼을 붙이고 대화창을 연다. 서버는 Next.js API 라우트이며 src/app/api 아래에 둔다((site)·studio 그룹 밖). 인증은 Studio가 보내는 Sanity 사용자 세션 토큰(Authorization: Bearer)을 서버가 Sanity API의 /users/me(공식 문서 기준 엔드포인트, 프로젝트 ID와 apiVersion은 src/sanity/env.ts 값 사용)로 검증하는 방식이다. 미인증도 HTTP 200에 id가 null일 수 있으므로 id가 문자열인지까지 확인해야 한다.\n구현할 것: (1) sanity.config.ts에서 문서 액션을 genre 타입에만 추가한다. 액션 이름은 'AI 글쓰기'. 누르면 대화창이 열리고(window.confirm/alert/prompt 금지, Sanity UI 컴포넌트 사용) '인증 확인 중…' → 결과를 표시한다: 성공이면 '편집자 인증 OK', 실패면 사유(토큰 없음, 만료, 서버 오류 등 구분 가능한 범위에서). 문서를 읽거나 수정하지 않는다. (2) API 라우트 1개(경로는 Cursor가 정하되 이후 AI 기능이 같은 하위 경로를 쓰게 예: src/app/api/studio-ai/...): POST만 허용, 토큰 없음·잘못됨·id 없음은 401(일반 메시지), 요청 본문이 필요 없으면 받지 않는다, 응답에 사용자 정보나 토큰을 넣지 않는다, 서버 로그에도 토큰을 남기지 않는다. 사용자 세션 토큰을 서버로 전달해 /users/me 검증에 한 번 쓰는 것은 허용하지만 저장·로깅은 금지이며, 별도 API 토큰을 만들거나 환경변수에 저장하지 않는다. (3) 핵심 확인 사항: 임베드 Studio(/studio, 같은 오리진)에서 이 Bearer 토큰을 실제로 얻을 수 있는가. Studio가 쿠키 인증이면 client.config().token 등이 비어 있을 수 있다(T-016 조사에서 위험으로 지적됨). 토큰을 얻는 방법을 구현으로 확인하고, 얻을 수 없으면 억지로 우회하지 말고(쓰기 토큰 사용, 인증 생략 금지) 시도한 방법과 대안(쿠키 기반 검증, Sanity API 호출 방식 등)을 result에 보고한다. 이 경우 status는 blocked가 아니라 done으로 하되 '토큰 확보 불가'를 result 첫머리에 명시한다.\nUI 규칙은 AGENTS.md를 따른다. Studio 화면은 사이트 CSS 토큰을 쓰지 않고 Sanity UI를 쓴다. 로그인된 Studio 화면 확인은 Cursor가 못 할 수 있으므로 확인한 범위와 못 한 범위를 구분해 적고, 못 한 것은 JW가 확인한다(JW의 확인 절차를 result에 3줄 이내로 적는다). 새 패키지가 필요하면 설치하지 말고 이유를 result에 보고한다(sanity에 이미 포함된 @sanity/ui 등은 사용 가능). 이번 커밋에는 feature_list/STUDIO.json(신규, 내용 유지), docs/tasks/T-016.json(보관), TASK.json이 함께 들어간다.",
+  "scope": {
+    "in": [
+      "sanity.config.ts의 장르 전용 문서 액션과 Studio 대화창 컴포넌트(위치는 src/sanity 아래에서 Cursor가 정함)",
+      "src/app/api 아래 인증 확인 라우트 1개",
+      "필요 시 최소한의 타입·유틸 파일"
+    ],
+    "out": [
+      "Gemini 호출, GEMINI_API_KEY·GEMINI_MODEL 읽기·쓰기, 모델·프롬프트 설정, 초안 생성·미리보기·적용 기능",
+      "아티스트·앨범·아티클 문서에 액션 붙이기",
+      "문서 읽기·수정·삭제, Sanity 쓰기 토큰 또는 별도 API 토큰 생성·사용·저장",
+      "사용자 세션 토큰의 저장·로깅·응답 포함",
+      "인증 생략·공유 시크릿만으로 대체하는 우회",
+      "스키마 변경, 웹훅 경로(src/app/api/revalidate-tag) 수정, (site) 사이트 코드 수정",
+      "production 데이터셋 접근, .env* 내용 출력·커밋",
+      "AGENTS.md의 BEGIN/END:nextjs-agent-rules 블록 수정"
+    ]
+  },
+  "done": [
+    "장르 문서 액션 'AI 글쓰기'가 장르에만 등록되고(코드로 확인) 누르면 대화창이 열려 인증 확인 결과가 표시되도록 구현됨. 구현 파일 목록과 JW가 Studio에서 확인하는 절차 3줄 이내를 result에 기록",
+    "토큰 없음·잘못된 토큰·id 없는 응답으로 라우트를 호출하면 401이고 올바른 편집자 토큰이면 성공함을 curl 등으로 확인한 결과(토큰 값은 기록 금지)가 result에 있음. 확인 못 한 경우 '미확인'과 이유 기록",
+    "result 첫머리에 'Studio에서 Sanity 토큰 확보 가능/불가'가 명시되고, 불가이면 시도한 방법과 대안이 정리됨",
+    "토큰·사용자 정보가 응답·로그에 남지 않음을 코드 읽기로 점검한 결과가 result에 있고, /studio가 정상 로드되며 사이트에 영향이 없음",
+    "npm run build, npm run lint 통과"
+  ],
+  "status": "done",
+  "result": "## T-017 result\n\n### Studio에서 Sanity 토큰 확보: 실측 미확인(코드 경로 구현)\n- 시도 경로: (1) `useClient` → `client.config().token` (2) `localStorage.__studio_auth_token_${projectId}` (JSON.token 또는 문자열).\n- 로그인된 Studio UI에서의 실제 확보 여부는 Cursor가 세션에 없어 **미확인**. 쿠키 전용 로그인이면 토큰이 비어 dialog에 '토큰 없음'이 뜰 수 있음(T-016 위험).\n- 우회하지 않음(쓰기 토큰·인증 생략·공유 시크릿 없음).\n- 대안(다음 단계용): 쿠키 auth만 가능하면 Studio 쪽에서 Sanity `/users/me`를 credentials로 호출해 세션 존재만 확인하는 설계는 서버 신뢰 경계가 약함 → 토큰 로그인 강제 또는 Studio가 발급 가능한 단기 세션 헤더 조사 필요.\n\n### 구현 파일\n- `sanity.config.ts` — genre에만 `AiWritingAction` 등록\n- `src/sanity/actions/aiWritingAction.tsx` — 'AI 글쓰기' dialog, 인증 결과만 표시(문서 미읽기·미수정, Gemini 없음)\n- `src/sanity/studio/getStudioAuthToken.ts` — 토큰 확보 헬퍼(로그 없음)\n- `src/app/api/studio-ai/auth-check/route.ts` — POST만, Bearer → Sanity `/users/me`, `id` 문자열 확인\n\n### API curl (토큰 값 미기록)\n| 케이스 | 결과 |\n|---|---|\n| Authorization 없음 | **401** `{\"ok\":false}` |\n| Bearer 무효 토큰 | **401** `{\"ok\":false}` |\n| Bearer 공백 | **401** `{\"ok\":false}` |\n| GET | **405** |\n| 올바른 편집자 토큰 | **미확인** (세션 토큰 없음·생성 금지) |\n\n응답 키는 `ok`만. 사용자·토큰 필드 없음(코드·curl 확인).\n\n### 응답·로그 점검\n- 라우트·액션에 `console.log` 토큰 출력 없음. fetch Authorization은 Sanity/자사 API 호출에만 사용.\n- GEMINI_* 참조 없음.\n\n### /studio·사이트\n- `next start`: /studio 200, /genres 200.\n\n### JW Studio 확인 절차\n1. `npm run dev` 후 /studio 로그인 → 장르 문서 열기.\n2. 액션 메뉴에서 'AI 글쓰기' 클릭 → '편집자 인증 OK' 또는 '토큰 없음/인증 실패' 문구 확인.\n3. 아티스트 등 다른 타입에는 해당 액션이 없는지 확인.\n\n### lint / build\nnpm run lint 통과. npm run build 통과. 라우트 `ƒ /api/studio-ai/auth-check`.\n\n### 새 패키지\n설치 없음(`@sanity/ui`, `@sanity/icons` 기존 사용).\n\n### git\n구현 파일 + TASK.json + docs/tasks/T-016.json + feature_list/STUDIO.json(신규 유지).\n"
+}

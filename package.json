@@ -12,6 +12,8 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@google/genai": "^3.6.1",
+    "@portabletext/markdown": "^2.9.6",
     "@sanity/image-url": "^2.1.1",
     "@sanity/vision": "^5.31.2",
     "next": "16.4.5",

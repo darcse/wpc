@@ -22,7 +22,7 @@ export default defineConfig({
   schema,
   document: {
     actions: (prev, context) =>
-      context.schemaType === 'genre' ? [AiWritingAction, ...prev] : prev,
+      context.schemaType === 'genre' ? [...prev, AiWritingAction] : prev,
   },
   plugins: [
     structureTool({structure}),
