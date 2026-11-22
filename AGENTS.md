@@ -26,3 +26,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - UI 규칙: window.confirm / alert / prompt를 쓰지 않고 인라인 확인 UI를 쓴다(개발 확인이 Tauri 웹뷰라 깨질 수 있음). 모바일 기준은 입력창 글자 16px 이상, 본문 16px 이상, 메타·라벨 12px 이상, 터치 영역 44px 이상이며 핀치 확대를 막지 않는다. 반응형 확인은 390 / 800 / 1024 / 1440px다.
 - 빌드·정적 검증 명령은 npm run build와 npm run lint다. 이 레포에는 tsc, build:verify 스크립트가 없다. docs layer 작업은 빌드 검증을 요구하지 않는다.
 - 구현 전 참고: docs/content-model.md(콘텐츠 모델, AI 입력·출처 규칙), docs/design/README.md와 docs/design/DESIGN.md(디자인 기준과 제외 요소). docs/design/mockups는 참고용이며 시안의 가짜 문구·제외 요소·CDN 링크는 가져오지 않는다. 색은 src/app/(site)/site.css 토큰에만 정의하고 컴포넌트에 색 코드를 직접 쓰지 않는다.
+- 비밀 값 보호: 셸 환경 변수 전체를 출력하는 명령(env, printenv, set, export -p 등)과 process.env 전체 출력·로깅을 쓰지 않는다. 비밀 변수는 존재 여부와 길이만 확인하고 값은 출력하지 않는다. 값이 출력된 사실을 알게 되면 즉시 result에 보고하고 키 폐기·재발급을 안내한다.

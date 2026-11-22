@@ -1,5 +1,7 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
+import {GenreBodyAiField} from '../components/GenreBodyAiField'
+
 export const genre = defineType({
   name: 'genre',
   title: '장르',
@@ -36,6 +38,9 @@ export const genre = defineType({
       name: 'body',
       title: '본문',
       type: 'blockContent',
+      components: {
+        field: GenreBodyAiField,
+      },
     }),
     defineField({
       name: 'image',

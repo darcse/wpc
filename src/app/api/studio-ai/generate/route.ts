@@ -16,6 +16,14 @@ type GenerateBody = {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = await verifyStudioEditor(req.headers.get('authorization'))
+  if (!auth.ok) {
+    return NextResponse.json(
+      {ok: false, message: '인증에 실패했습니다. Studio에 다시 로그인해 주세요.'},
+      {status: auth.status},
+    )
+  }
+
   const raw = await req.arrayBuffer()
   if (raw.byteLength > MAX_BODY_BYTES) {
     return NextResponse.json(
@@ -69,14 +77,6 @@ export async function POST(req: NextRequest) {
         message: `추가 지시는 ${MAX_EXTRA}자 이하여야 합니다.`,
       },
       {status: 400},
-    )
-  }
-
-  const auth = await verifyStudioEditor(req.headers.get('authorization'))
-  if (!auth.ok) {
-    return NextResponse.json(
-      {ok: false, message: '인증에 실패했습니다. Studio에 다시 로그인해 주세요.'},
-      {status: auth.status},
     )
   }
 
