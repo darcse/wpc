@@ -16,6 +16,6 @@
       "빌드 산출물과 브라우저 네트워크 응답 어디에도 GEMINI_API_KEY 값이 없다",
       "생성된 초안은 기존 콘텐츠 규칙(출처 없는 사실 단정 금지, 원문 장문 복사 금지, 지어낸 인용 금지)을 따르고 aiGenerated는 true로 유지된다"
     ],
-    "passes": false
+    "passes": true
   }
 ]

@@ -139,6 +139,6 @@
       "엣지: 연도 값이 남아 있던 기존 장르 문서가 있으면 Studio에서 열어도 깨지지 않고, 알 수 없는 필드 경고가 나오면 값을 지울 수 있으며 사이트 화면에는 영향이 없다",
       "src와 docs(docs/tasks 보관 파일 제외)에서 originYear·endYear 참조가 검색되지 않는다"
     ],
-    "passes": false
+    "passes": true
   }
 ]

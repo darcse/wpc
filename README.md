@@ -77,4 +77,4 @@ Sanity 웹훅 → `POST /api/revalidate-tag` → 문서 타입명 태그 재검�
 1. **플래너(Claude)** — `TASK.json`·`feature_list` 작성
 2. **Cursor** — TASK 구현·커밋·push
 3. **Claude Code** — 검증 후 `feedback.md` 작성
-4. **JW** — 확인 후 `passes` 갱신
+4. **JW** — 동작 확인 후 `passes` 갱신(JW 또는 플래너). Claude Code 검증은 덩어리 작업 뒤에 따로 진행
