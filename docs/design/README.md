@@ -23,7 +23,7 @@ Stitch로 만든 디자인 시스템(`DESIGN.md`)과 시안(`mockups/*.html`)을
 | 파일 | 화면 | 모델과 맞는 부분 | 모델에 없어서 쓰지 않는 부분 |
 |---|---|---|---|
 | `mockups/main-home.html` | 메인 | 헤더·푸터 틀, 앨범 그리드, 아티스트 표, 아티클 3열, 장르 계보 | 텔레메트리 바, 오디오 스템, 저자, 기여 콜아웃 |
-| `mockups/genre-lineage.html` | 장르 계보·목록 | 계보 트리(`parentGenre`), 대표 아티스트·앨범, 연도(`originYear/endYear`) | 음향 수치, 페달 체인, FFT, 그래프 도구 |
+| `mockups/genre-lineage.html` | 장르 계보·목록 | 계보 트리(`parentGenre`), 대표 아티스트·앨범, 연도 필드는 만들지 않음 | 음향 수치, 페달 체인, FFT, 그래프 도구 |
 | `mockups/artist-detail.html` | 아티스트 상세(데스크톱) | 소개, 멤버, 디스코그래피, 장르 계보, 아티클 | 장비·음향 영역, 가짜 통계, 친화도 %, 링크 영역 누락(밴드캠프·SNS 자리를 추가해야 함) |
 | `mockups/artist-detail-mobile.html` | 아티스트 상세(모바일) | 같은 구성의 모바일 배치 | 하단 탭바, 고정 플레이어, 둥근 모서리, 10~11px 글자 |
 | `mockups/artist-list.html` | 아티스트 목록 | 카드, 형태·장르·시대·지역 필터, 활동 연도 정렬 | 친화도·SPL·검증 정렬, 오디오 토글, 지역 묶음, 서버 쿼리·페이지 처리 필요 |

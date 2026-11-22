@@ -4,20 +4,7 @@ import Link from 'next/link'
 import {urlFor} from '@/sanity/lib/image'
 import type {GenreListItem} from '@/sanity/queries/genres'
 
-function formatYears(
-  originYear?: number | null,
-  endYear?: number | null,
-): string | null {
-  if (originYear == null && endYear == null) return null
-  if (originYear != null && endYear != null) {
-    return `${originYear}–${endYear}`
-  }
-  if (originYear != null) return `${originYear}–`
-  return String(endYear)
-}
-
 export function GenreCard({genre}: {genre: GenreListItem}) {
-  const years = formatYears(genre.originYear, genre.endYear)
   const hasImage = Boolean(genre.image?.asset?._ref)
   const imageUrl = hasImage
     ? urlFor(genre.image!)
@@ -63,11 +50,11 @@ export function GenreCard({genre}: {genre: GenreListItem}) {
           ) : null}
         </div>
 
-        {(years || genre.parentGenre?.name) && (
+        {genre.parentGenre?.name ? (
           <p className="font-mono text-meta-timestamp text-text-subtle">
-            {[years, genre.parentGenre?.name].filter(Boolean).join(' · ')}
+            {genre.parentGenre.name}
           </p>
-        )}
+        ) : null}
 
         {genre.summary ? (
           <p className="text-body-md text-text-muted">{genre.summary}</p>

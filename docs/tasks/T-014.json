@@ -1,0 +1,29 @@
+{
+  "id": "T-014",
+  "layer": "docs",
+  "goal": "프로젝트 지침 재작성에 맞춰 레포 규칙 문서를 정리한다: AGENTS.md 보강, Claude Code 전용 CLAUDE.md 신설, README.md 교체.",
+  "context": "JW 승인(프로젝트 지침 재작성 3단계). 문서만 수정하는 작업이며 코드·스키마·feature_list 내용은 건드리지 않는다. 대상은 AGENTS.md, CLAUDE.md(신규), README.md 세 파일이다. 파일을 쓰기 전에 현재 AGENTS.md와 README.md를 읽는다.\n\n[1] AGENTS.md — 'BEGIN:nextjs-agent-rules ~ END:nextjs-agent-rules' 블록은 절대 수정하지 않는다. 블록 바깥 'Task handoff (TASK.json)' 섹션만 다음과 같이 고친다. 기존 다른 bullet은 문구를 바꾸지 않는다.\n(a) 마지막에서 두 번째 bullet의 '`passes`는 JW가 갱신하며 에이전트는 건드리지 않는다.'를 '`passes`는 JW 또는 플래너(Claude)만 갱신하며 Cursor와 Claude Code는 건드리지 않는다.'로 바꾼다.\n(b) 섹션 끝에 구현 규칙 bullet 추가: '전체 파일 재작성 금지, 변경되는 부분만 최소 수정한다. 요청받지 않은 기능·추상화·리팩터링을 추가하지 않는다. 인접 코드를 임의로 개선하지 않고, 내 변경이 만든 미사용 코드만 정리한다.'\n(c) UI 규칙 bullet 추가: 'UI 규칙: window.confirm / alert / prompt를 쓰지 않고 인라인 확인 UI를 쓴다(개발 확인이 Tauri 웹뷰라 깨질 수 있음). 모바일 기준은 입력창 글자 16px 이상, 본문 16px 이상, 메타·라벨 12px 이상, 터치 영역 44px 이상이며 핀치 확대를 막지 않는다. 반응형 확인은 390 / 800 / 1024 / 1440px다.'\n(d) 검증 명령 bullet 추가: '빌드·정적 검증 명령은 npm run build와 npm run lint다. 이 레포에는 tsc, build:verify 스크립트가 없다. docs layer 작업은 빌드 검증을 요구하지 않는다.'\n(e) 참고 문서 bullet 추가: '구현 전 참고: docs/content-model.md(콘텐츠 모델, AI 입력·출처 규칙), docs/design/README.md와 docs/design/DESIGN.md(디자인 기준과 제외 요소). docs/design/mockups는 참고용이며 시안의 가짜 문구·제외 요소·CDN 링크는 가져오지 않는다. 색은 src/app/(site)/site.css 토큰에만 정의하고 컴포넌트에 색 코드를 직접 쓰지 않는다.'\n\n[2] CLAUDE.md 신규(레포 루트, 약 20~30줄, Claude Code 전용). 내용: 제목 'CLAUDE.md — Claude Code 규칙(검증 전용)'. 이 레포에서 Claude Code는 검증만 하며 구현은 Cursor가 TASK.json으로 한다는 한 줄. 공통 규칙과 레이어 규칙은 AGENTS.md를 따른다는 한 줄. 규칙 bullet: 코드·스키마·feature_list(passes 포함)·TASK.json 수정 금지, git add/commit/push/pull/fetch 등 쓰기 명령 금지(status/diff/log/show만), 허용되는 파일 쓰기는 feedback.md뿐이다 / TASK.json의 result는 Cursor의 자기 보고이므로 그대로 믿지 말고 직접 확인한다 / 확인하지 못한 항목은 통과로 쓰지 않고 '미확인'과 이유를 적는다 / production 데이터셋 접근·쓰기, 쓰기 토큰 사용, .env* 내용 출력 금지 / 개발 서버 확인은 JW가 켠 dev 서버를 재사용하고 임의로 종료하지 않는다(별도 포트로 next start를 띄운 경우 끝나면 종료). feedback.md 형식 섹션: 검증 1회당 파일 하나를 덮어쓴다. 구성은 (1) 맨 위 한 줄 결론(대상 feature와 steps 충족 여부), (2) 검증 메타(날짜, 대상 TASK·커밋, 환경), (3) 항목별 PASS / FAIL / 미확인 표(근거: 측정값·명령·스크린샷 경로), (4) FAIL 상세(재현 방법, 원인 추정, 수정 제안이며 코드는 쓰지 않는다), (5) 관찰·리스크(FAIL 아님), (6) TASK result 자기 보고와의 대조.\n\n[3] README.md 교체. create-next-app 기본 문서를 WPC 개요로 바꾼다(약 40~60줄, 한국어). 포함할 것: 서비스 한 줄 설명(슈게이징 중심 밴드 음악 장르 아카이브, 공개·읽기 전용 중심), 스택(Next.js App Router, TailwindCSS v4, Sanity, Vercel — 버전은 package.json에서 확인해 쓴다), 구조 요약(Sanity가 콘텐츠 백엔드, /studio 임베드, (site) 라우트 그룹과 Studio 레이아웃 분리), 실행 방법(npm run dev, /studio, lint, build — package.json scripts에서 확인), 환경변수 이름만(.env.example에서 확인, 값은 쓰지 않는다), 데이터셋 구분(development 로컬 / production Vercel), 콘텐츠 갱신 방식(Sanity 웹훅 → /api/revalidate-tag → 문서 타입명 태그 재검증, 설정은 docs/webhook-setup.md), 문서 위치 표(docs/content-model.md, docs/design/, docs/webhook-setup.md, feature_list/, docs/tasks/, TASK.json, feedback.md, AGENTS.md, CLAUDE.md), 작업 흐름 요약(플래너가 TASK.json·feature_list 작성 → Cursor 구현·커밋 → Claude Code 검증(feedback.md) → JW 확인 후 passes 갱신). create-next-app 문구와 Geist 폰트 안내는 제거한다. 사실은 레포 파일에서 확인한 것만 쓰고, 확인 못 한 것은 쓰지 않는다.\n\n커밋에는 AGENTS.md, CLAUDE.md, README.md, TASK.json, docs/tasks/T-013.json(보관)이 함께 들어간다. docs/webhook-setup.md의 attempts 안내는 이번에 고치지 않는다(JW 답변 대기).",
+  "scope": {
+    "in": [
+      "AGENTS.md의 Task handoff 섹션(관리 블록 바깥)",
+      "CLAUDE.md 신규 생성",
+      "README.md 교체"
+    ],
+    "out": [
+      "AGENTS.md의 BEGIN/END:nextjs-agent-rules 블록 수정",
+      "src, 스키마, 설정 파일, package.json 등 코드·설정 수정",
+      "feature_list 내용 수정(passes 포함), docs/content-model.md·docs/design/**·docs/webhook-setup.md 수정",
+      "Sanity 문서 생성·수정·삭제, production 접근, 토큰 사용",
+      ".env* 내용 출력·커밋",
+      "위 context에 없는 규칙을 임의로 추가하거나 기존 bullet 문구 변경"
+    ]
+  },
+  "done": [
+    "AGENTS.md에 (a)~(e)가 반영되고 nextjs-agent-rules 관리 블록과 그 외 기존 bullet은 바뀌지 않음(git diff로 확인해 result에 요약)",
+    "CLAUDE.md가 생성되고 검증 전용 규칙과 feedback.md 형식(위 6개 구성)이 들어 있음",
+    "README.md가 WPC 개요로 교체되고 create-next-app 문구가 남아 있지 않으며, 쓴 사실(스택 버전, 스크립트, 환경변수 이름, 경로)을 레포 파일로 확인했음을 result에 기록",
+    "코드·설정·feature_list 파일 변경이 없음(git diff --stat로 확인). docs layer이므로 빌드는 요구하지 않음"
+  ],
+  "status": "done",
+  "result": "## T-014 result\n\n### 변경 요약\n- AGENTS.md Task handoff: (a) passes 문구 수정, (b)~(e) bullet 4개 추가.\n- CLAUDE.md 신규(검증 전용 규칙 + feedback.md 6항 형식).\n- README.md WPC 개요로 교체(create-next-app/Geist 제거).\n\n### AGENTS.md diff 검증\n- BEGIN/END:nextjs-agent-rules 블록(1–9행): **변경 없음**.\n- 기존 bullet(작업 지시~보관 파일, 13–23행): **변경 없음**.\n- 마지막 bullet만 passes 문구 변경 + 구현/UI/검증/참고 bullet 추가. `git diff AGENTS.md`로 확인.\n\n### README 사실 확인 출처\n- 스택 버전: package.json (next 16.4.5, react 19.3.0, sanity/next-sanity, tailwind v4).\n- scripts: package.json `dev`/`lint`/`build`/`start`.\n- 환경변수 이름: .env.example (값 미출력).\n- 데이터셋·Vercel·웹훅: docs/webhook-setup.md.\n- 구조: src/app/(site)/, src/app/studio/, src/sanity/*.\n\n### 범위\n- 코드·설정·feature_list 변경 없음. docs layer → 빌드 미실행.\n- docs/webhook-setup.md attempts: 미수정(JW 대기).\n\n### git\n포함: AGENTS.md, CLAUDE.md, README.md, TASK.json, docs/tasks/T-013.json.\n"
+}

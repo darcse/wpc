@@ -89,21 +89,10 @@ export const genre = defineType({
       ],
     }),
     defineField({
-      name: 'originYear',
-      title: '시작 연도',
-      type: 'number',
-      validation: (rule) => rule.integer().min(1900).max(2100),
-    }),
-    defineField({
-      name: 'endYear',
-      title: '종료 연도',
-      type: 'number',
-      validation: (rule) => rule.integer().min(1900).max(2100),
-    }),
-    defineField({
       name: 'featuredArtists',
       title: '대표 아티스트',
-      description: '화면에 3~5개 정도 노출하는 것을 권장합니다.',
+      description:
+        '선택 입력. 이 장르의 대표로 먼저 보여줄 3~5개를 고릅니다. 비워두면 이 장르로 분류된 전체 목록만 표시됩니다.',
       type: 'array',
       of: [
         defineArrayMember({
@@ -116,7 +105,8 @@ export const genre = defineType({
     defineField({
       name: 'featuredAlbums',
       title: '대표 앨범',
-      description: '화면에 3~5개 정도 노출하는 것을 권장합니다.',
+      description:
+        '선택 입력. 이 장르의 대표로 먼저 보여줄 3~5개를 고릅니다. 비워두면 이 장르로 분류된 전체 목록만 표시됩니다.',
       type: 'array',
       of: [
         defineArrayMember({

@@ -1,29 +1,34 @@
 {
-  "id": "T-014",
-  "layer": "docs",
-  "goal": "프로젝트 지침 재작성에 맞춰 레포 규칙 문서를 정리한다: AGENTS.md 보강, Claude Code 전용 CLAUDE.md 신설, README.md 교체.",
-  "context": "JW 승인(프로젝트 지침 재작성 3단계). 문서만 수정하는 작업이며 코드·스키마·feature_list 내용은 건드리지 않는다. 대상은 AGENTS.md, CLAUDE.md(신규), README.md 세 파일이다. 파일을 쓰기 전에 현재 AGENTS.md와 README.md를 읽는다.\n\n[1] AGENTS.md — 'BEGIN:nextjs-agent-rules ~ END:nextjs-agent-rules' 블록은 절대 수정하지 않는다. 블록 바깥 'Task handoff (TASK.json)' 섹션만 다음과 같이 고친다. 기존 다른 bullet은 문구를 바꾸지 않는다.\n(a) 마지막에서 두 번째 bullet의 '`passes`는 JW가 갱신하며 에이전트는 건드리지 않는다.'를 '`passes`는 JW 또는 플래너(Claude)만 갱신하며 Cursor와 Claude Code는 건드리지 않는다.'로 바꾼다.\n(b) 섹션 끝에 구현 규칙 bullet 추가: '전체 파일 재작성 금지, 변경되는 부분만 최소 수정한다. 요청받지 않은 기능·추상화·리팩터링을 추가하지 않는다. 인접 코드를 임의로 개선하지 않고, 내 변경이 만든 미사용 코드만 정리한다.'\n(c) UI 규칙 bullet 추가: 'UI 규칙: window.confirm / alert / prompt를 쓰지 않고 인라인 확인 UI를 쓴다(개발 확인이 Tauri 웹뷰라 깨질 수 있음). 모바일 기준은 입력창 글자 16px 이상, 본문 16px 이상, 메타·라벨 12px 이상, 터치 영역 44px 이상이며 핀치 확대를 막지 않는다. 반응형 확인은 390 / 800 / 1024 / 1440px다.'\n(d) 검증 명령 bullet 추가: '빌드·정적 검증 명령은 npm run build와 npm run lint다. 이 레포에는 tsc, build:verify 스크립트가 없다. docs layer 작업은 빌드 검증을 요구하지 않는다.'\n(e) 참고 문서 bullet 추가: '구현 전 참고: docs/content-model.md(콘텐츠 모델, AI 입력·출처 규칙), docs/design/README.md와 docs/design/DESIGN.md(디자인 기준과 제외 요소). docs/design/mockups는 참고용이며 시안의 가짜 문구·제외 요소·CDN 링크는 가져오지 않는다. 색은 src/app/(site)/site.css 토큰에만 정의하고 컴포넌트에 색 코드를 직접 쓰지 않는다.'\n\n[2] CLAUDE.md 신규(레포 루트, 약 20~30줄, Claude Code 전용). 내용: 제목 'CLAUDE.md — Claude Code 규칙(검증 전용)'. 이 레포에서 Claude Code는 검증만 하며 구현은 Cursor가 TASK.json으로 한다는 한 줄. 공통 규칙과 레이어 규칙은 AGENTS.md를 따른다는 한 줄. 규칙 bullet: 코드·스키마·feature_list(passes 포함)·TASK.json 수정 금지, git add/commit/push/pull/fetch 등 쓰기 명령 금지(status/diff/log/show만), 허용되는 파일 쓰기는 feedback.md뿐이다 / TASK.json의 result는 Cursor의 자기 보고이므로 그대로 믿지 말고 직접 확인한다 / 확인하지 못한 항목은 통과로 쓰지 않고 '미확인'과 이유를 적는다 / production 데이터셋 접근·쓰기, 쓰기 토큰 사용, .env* 내용 출력 금지 / 개발 서버 확인은 JW가 켠 dev 서버를 재사용하고 임의로 종료하지 않는다(별도 포트로 next start를 띄운 경우 끝나면 종료). feedback.md 형식 섹션: 검증 1회당 파일 하나를 덮어쓴다. 구성은 (1) 맨 위 한 줄 결론(대상 feature와 steps 충족 여부), (2) 검증 메타(날짜, 대상 TASK·커밋, 환경), (3) 항목별 PASS / FAIL / 미확인 표(근거: 측정값·명령·스크린샷 경로), (4) FAIL 상세(재현 방법, 원인 추정, 수정 제안이며 코드는 쓰지 않는다), (5) 관찰·리스크(FAIL 아님), (6) TASK result 자기 보고와의 대조.\n\n[3] README.md 교체. create-next-app 기본 문서를 WPC 개요로 바꾼다(약 40~60줄, 한국어). 포함할 것: 서비스 한 줄 설명(슈게이징 중심 밴드 음악 장르 아카이브, 공개·읽기 전용 중심), 스택(Next.js App Router, TailwindCSS v4, Sanity, Vercel — 버전은 package.json에서 확인해 쓴다), 구조 요약(Sanity가 콘텐츠 백엔드, /studio 임베드, (site) 라우트 그룹과 Studio 레이아웃 분리), 실행 방법(npm run dev, /studio, lint, build — package.json scripts에서 확인), 환경변수 이름만(.env.example에서 확인, 값은 쓰지 않는다), 데이터셋 구분(development 로컬 / production Vercel), 콘텐츠 갱신 방식(Sanity 웹훅 → /api/revalidate-tag → 문서 타입명 태그 재검증, 설정은 docs/webhook-setup.md), 문서 위치 표(docs/content-model.md, docs/design/, docs/webhook-setup.md, feature_list/, docs/tasks/, TASK.json, feedback.md, AGENTS.md, CLAUDE.md), 작업 흐름 요약(플래너가 TASK.json·feature_list 작성 → Cursor 구현·커밋 → Claude Code 검증(feedback.md) → JW 확인 후 passes 갱신). create-next-app 문구와 Geist 폰트 안내는 제거한다. 사실은 레포 파일에서 확인한 것만 쓰고, 확인 못 한 것은 쓰지 않는다.\n\n커밋에는 AGENTS.md, CLAUDE.md, README.md, TASK.json, docs/tasks/T-013.json(보관)이 함께 들어간다. docs/webhook-setup.md의 attempts 안내는 이번에 고치지 않는다(JW 답변 대기).",
+  "id": "T-015",
+  "feature_id": "MODEL-009",
+  "layer": "schema",
+  "dataset": "development",
+  "goal": "장르의 시작·종료 연도 필드를 제거하고(쿼리·카드·문서 정리, 목록은 이름순), 대표 아티스트·앨범 입력란에 선택 입력 안내 문구를 추가한다.",
+  "context": "JW 승인: 장르의 시작·종료 연도는 정의가 불분명해(자료마다 기준이 다름) 제거하고 시기는 요약·본문에 서술한다. 대표 아티스트·앨범(featuredArtists/featuredAlbums)은 유지하되 선택 입력 안내 문구를 추가한다. 스펙은 feature_list/MODEL.json의 MODEL-009이다(플래너가 추가했고 MODEL-006 문구와 PAGE.json 문구도 이미 맞춰 두었다. feature_list는 수정하지 않는다).\n\n[순서] (1) 먼저 읽기 전용으로 development 데이터셋에서 genre 문서 수와, originYear 또는 endYear 값이 들어 있는 genre 문서 수(draft 포함)를 확인해 result에 적는다. 파일을 만들지 않는 일회성 명령으로 하고, 토큰이 필요하면 만들거나 쓰지 말고 '인증 필요로 미확인'으로 적는다. 연도 값이 들어 있는 문서가 있어도 데이터는 수정·삭제하지 않는다(JW가 Studio에서 지운다). 건수가 있으면 result에 문서 제목만 보고하고 계속 진행한다. (2) 스키마: src/sanity/schemaTypes/genre.ts에서 originYear, endYear 필드 정의를 제거한다. featuredArtists, featuredAlbums의 description을 '선택 입력. 이 장르의 대표로 먼저 보여줄 3~5개를 고릅니다. 비워두면 이 장르로 분류된 전체 목록만 표시됩니다.' 취지로 바꾼다(필드 이름·타입·참조 설정은 바꾸지 않는다). 다른 필드와 다른 타입의 필드는 건드리지 않는다. 아티스트의 활동 시작·종료 연도(activeFrom/activeTo)와 members의 from/to는 별개이므로 유지한다. (3) 쿼리·화면: src/sanity/queries/genres.ts의 projection·타입에서 연도 필드를 제거하고 정렬을 이름순(name 오름차순)으로 바꾼다. 이름이 한글과 영문이 섞일 때 정렬이 어떻게 나오는지(GROQ order의 비교 방식)를 확인해 result에 적고, 기대와 다르면 대안을 제안만 한다. src/components/genres/GenreCard.tsx의 연도 표시 로직과 관련 타입·호출부를 제거하고 카드가 연도 없이 깨지지 않게 한다. 연도가 사라진 자리의 간격·레이아웃은 최소로 정리한다. (4) 문서: docs/content-model.md에서 originYear·endYear 행을 제거하고, 'v1에서 하지 않기로 한 것' 섹션에 '장르 시작·종료 연도(시작 시점의 정의가 자료마다 달라 필드화하지 않음, 시기는 요약·본문에 서술)'를 한 줄 추가하고, featuredArtists·featuredAlbums 행에 '선택, 비우면 전체 목록만 표시' 취지를 덧붙인다. docs/design/README.md의 genre-lineage 시안 행에서 연도(originYear/endYear) 언급을 '연도 필드는 만들지 않음'으로 고친다. (5) 마지막에 src와 docs(docs/tasks 보관 파일 제외)에서 originYear, endYear를 검색해 0건임을 확인하고 검색 명령과 결과를 result에 적는다(activeFrom/To는 해당 없음). (6) 스키마 규칙에 따라 genre 타입을 읽는 GROQ 쿼리와 프론트 컴포넌트 전수 목록을 result에 보고한다. 이번 커밋에는 docs/tasks/T-014.json(보관), feature_list/MODEL.json·PAGE.json(플래너가 수정, 내용 유지), TASK.json이 함께 들어간다.",
   "scope": {
     "in": [
-      "AGENTS.md의 Task handoff 섹션(관리 블록 바깥)",
-      "CLAUDE.md 신규 생성",
-      "README.md 교체"
+      "src/sanity/schemaTypes/genre.ts의 originYear·endYear 제거와 featuredArtists·featuredAlbums description 변경",
+      "src/sanity/queries/genres.ts와 src/components/genres/GenreCard.tsx의 연도 관련 코드 제거 및 이름순 정렬",
+      "docs/content-model.md, docs/design/README.md의 연도·대표 필드 문구",
+      "development 데이터셋 읽기 전용 건수 확인(파일을 만들지 않는 일회성 명령)"
     ],
     "out": [
-      "AGENTS.md의 BEGIN/END:nextjs-agent-rules 블록 수정",
-      "src, 스키마, 설정 파일, package.json 등 코드·설정 수정",
-      "feature_list 내용 수정(passes 포함), docs/content-model.md·docs/design/**·docs/webhook-setup.md 수정",
-      "Sanity 문서 생성·수정·삭제, production 접근, 토큰 사용",
-      ".env* 내용 출력·커밋",
-      "위 context에 없는 규칙을 임의로 추가하거나 기존 bullet 문구 변경"
+      "Sanity 문서의 생성·수정·삭제, 데이터셋 값 정리(연도 값이 남은 문서가 있어도 건드리지 말 것), 마이그레이션 스크립트",
+      "genre 외 타입의 필드 변경, activeFrom/activeTo·members 연도 필드 변경, featuredArtists·featuredAlbums의 이름·타입·참조 변경",
+      "장르 상세 페이지(PAGE-002) 구현, 새 페이지·기능 추가",
+      "feature_list 내용 수정, docs/tasks 보관 파일 수정",
+      "production 데이터셋 접근, 쓰기 토큰·읽기 토큰 생성·사용, .env* 내용 출력·커밋",
+      "웹훅 경로(src/app/api/revalidate-tag) 수정",
+      "AGENTS.md의 BEGIN/END:nextjs-agent-rules 블록 수정"
     ]
   },
   "done": [
-    "AGENTS.md에 (a)~(e)가 반영되고 nextjs-agent-rules 관리 블록과 그 외 기존 bullet은 바뀌지 않음(git diff로 확인해 result에 요약)",
-    "CLAUDE.md가 생성되고 검증 전용 규칙과 feedback.md 형식(위 6개 구성)이 들어 있음",
-    "README.md가 WPC 개요로 교체되고 create-next-app 문구가 남아 있지 않으며, 쓴 사실(스택 버전, 스크립트, 환경변수 이름, 경로)을 레포 파일로 확인했음을 result에 기록",
-    "코드·설정·feature_list 파일 변경이 없음(git diff --stat로 확인). docs layer이므로 빌드는 요구하지 않음"
+    "genre 스키마에서 originYear·endYear가 제거되고 featured 필드 안내 문구가 반영됨. src·docs(docs/tasks 제외)에서 두 이름의 검색 결과가 0건이며 검색 명령과 결과가 result에 있음",
+    "/genres 목록 쿼리가 이름순이고 카드에 연도 관련 코드가 없으며, 한글·영문 혼합 이름의 정렬 방식이 result에 보고됨. 빈 목록 화면과 최소 장르 카드가 깨지지 않음을 코드 읽기로 점검한 결과 기록",
+    "development 데이터셋의 genre 문서 수와 연도 값이 남은 문서 수가 result에 보고됨(인증이 필요하면 '미확인')",
+    "genre 타입을 읽는 GROQ 쿼리·프론트 컴포넌트 전수 목록이 result에 있고, /studio가 정상 로드됨(HTTP 200와 Studio 렌더 확인 방법 기록)",
+    "npm run build, npm run lint 통과"
   ],
   "status": "done",
-  "result": "## T-014 result\n\n### 변경 요약\n- AGENTS.md Task handoff: (a) passes 문구 수정, (b)~(e) bullet 4개 추가.\n- CLAUDE.md 신규(검증 전용 규칙 + feedback.md 6항 형식).\n- README.md WPC 개요로 교체(create-next-app/Geist 제거).\n\n### AGENTS.md diff 검증\n- BEGIN/END:nextjs-agent-rules 블록(1–9행): **변경 없음**.\n- 기존 bullet(작업 지시~보관 파일, 13–23행): **변경 없음**.\n- 마지막 bullet만 passes 문구 변경 + 구현/UI/검증/참고 bullet 추가. `git diff AGENTS.md`로 확인.\n\n### README 사실 확인 출처\n- 스택 버전: package.json (next 16.4.5, react 19.3.0, sanity/next-sanity, tailwind v4).\n- scripts: package.json `dev`/`lint`/`build`/`start`.\n- 환경변수 이름: .env.example (값 미출력).\n- 데이터셋·Vercel·웹훅: docs/webhook-setup.md.\n- 구조: src/app/(site)/, src/app/studio/, src/sanity/*.\n\n### 범위\n- 코드·설정·feature_list 변경 없음. docs layer → 빌드 미실행.\n- docs/webhook-setup.md attempts: 미수정(JW 대기).\n\n### git\n포함: AGENTS.md, CLAUDE.md, README.md, TASK.json, docs/tasks/T-013.json.\n"
+  "result": "## T-015 result\n\n### development 건수 (읽기 전용)\n- dataset: development\n- genre 전체(draft 포함): **0**\n- originYear 또는 endYear 값이 있는 genre: **0** (제목 목록 없음)\n- 토큰 미사용.\n\n### 변경 요약\n- genre.ts: originYear·endYear **제거**. featuredArtists/featuredAlbums description → 선택 입력·비우면 전체 목록만 표시.\n- genres.ts: projection/타입에서 연도 제거, `order(name asc)`.\n- GenreCard: formatYears·연도 UI 제거. parentGenre만 메타로 표시.\n- content-model.md: 연도 행 삭제, v1 제외에 장르 연도 한 줄, featured 행에 선택·비우면 전체 목록.\n- design/README.md genre-lineage: '연도 필드는 만들지 않음'.\n\n### 한글·영문 혼합 정렬\nGROQ `order(name asc)`는 Unicode/코드포인트 비교. 인라인 배열 검증 결과: Ambient → Blackgaze → Shoegaze → 드림팝 → 슈게이즈 (라틴 다음 한글).\n대안(제안만): localeCompare 후처리, 또는 별도 nameSort 필드 — 이번에는 미적용.\n\n### 검색 (originYear|endYear)\n`rg -n 'originYear|endYear' src` → **0건**\n`rg -n 'originYear|endYear' docs --glob '!docs/tasks/**'` → **0건**\n(docs/tasks·TASK·feature_list MODEL-009 문구는 제외 대상/스펙 문구)\n\n### genre 소비자 전수\n**GROQ**\n- `src/sanity/queries/genres.ts` — genresListQuery / getGenresList\n\n**프론트**\n- `src/app/(site)/genres/page.tsx`\n- `src/components/genres/GenreList.tsx`\n- `src/components/genres/GenreCard.tsx`\n\n**스키마(참조·정의, 이번 변경 범위 외 유지)**\n- genre.ts, artist/album/article genres 필드, blockContent internalLink\n\n### 빈 목록·최소 카드 (코드 읽기)\n- GenreList: length 0 → 고정 빈 문구, 에러 없음.\n- GenreCard: name 필수 가정, nameAlt/summary/parent/image 모두 선택·null 가드. 이미지 없으면 surface-hover 플레이스홀더.\n\n### Studio\n`next start -p 3011`: /studio **200**, HTML에 sanity 문자열. /genres **200** + 빈 상태 문구.\n\n### lint / build\nnpm run lint 통과. npm run build 통과.\n\n### 건너뜀\n데이터셋 문서 수정 없음(연도 잔여 0건). activeFrom/To 유지. feature_list는 플래너 수정분 내용 유지(미편집).\n\n### git\n구현·docs + TASK.json + docs/tasks/T-014.json + feature_list/MODEL.json·PAGE.json.\n"
 }

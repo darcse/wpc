@@ -51,9 +51,8 @@ Studio 라벨과 검증 메시지는 한국어, 필드명은 아래 영문명을
 | `image` | | image + alt |
 | `parentGenre` | | genre 단일 참조(strong), 자기 자신 선택 불가 |
 | `relatedGenres` | | genre 참조 배열(weak), 관계 유형 없음 |
-| `originYear`, `endYear` | | number(정수, 선택), 1900~2100. 라벨 '시작 연도'·'종료 연도' |
-| `featuredArtists` | | artist 참조 배열(weak), 화면 3~5개 노출 |
-| `featuredAlbums` | | album 참조 배열(weak), 화면 3~5개 노출 |
+| `featuredArtists` | | artist 참조 배열(weak), 선택. 비우면 전체 목록만 표시. 화면 3~5개 노출 권장 |
+| `featuredAlbums` | | album 참조 배열(weak), 선택. 비우면 전체 목록만 표시. 화면 3~5개 노출 권장 |
 | `aiGenerated`, `sources` | 공통 | `sources`는 `sourceItem` 배열 |
 
 ## artist
@@ -115,6 +114,7 @@ Studio 라벨과 검증 메시지는 한국어, 필드명은 아래 영문명을
 
 ## v1에서 하지 않기로 한 것
 
+- 장르 시작·종료 연도(시작 시점의 정의가 자료마다 달라 필드화하지 않음, 시기는 요약·본문에 서술)
 - 장비·음향 수치(페달 체인, RT60, dB 등)는 제외한다. 나중에 별도 `gear` 문서 타입으로 확장할 수 있다.
 - 트랙 러닝타임은 제외한다. `tracks`는 문자열 배열을 유지한다.
 - 아티클 본문 표는 제외한다.
