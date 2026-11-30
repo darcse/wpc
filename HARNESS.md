@@ -17,26 +17,22 @@
 ## 개발 흐름
 
 ```
-JW 요청 → Claude(플래너)가 TASK.json 작성 → Cursor 구현 → "확인해줘"로 Claude가 result·diff 검토 → JW 동작 확인 → Claude가 passes 변경 → 커밋·푸시(auto_commit 기준)
+JW 요청 → Claude(플래너)가 TASK.json 작성 → Cursor 구현 → "확인해줘"로 Claude가 result·diff 검토 → Claude 커밋·푸시 후 JW에게 사후 보고 → JW 동작 확인 → Claude가 passes 변경·커밋·푸시
 ```
 
 1. **JW** — 요구사항을 말한다.
 2. **Claude(플래너)** — 레포의 TASK.json에 작업 지시를 쓴다. 새 기능이면 feature_list에도 항목을 추가한다.
 3. **Cursor** — "TASK.json 읽고 구현해" 요청으로 구현하고 status/result만 갱신한다.
-4. **Claude(플래너)** — result와 git diff를 검토한다. scope 이탈, 중복·불필요한 복잡도, 죽은 코드를 본다.
+4. **Claude(플래너)** — result와 git diff를 검토한다. scope 이탈, 중복·불필요한 복잡도, 죽은 코드를 본다. 이상 없으면 직접 커밋·푸시하고 커밋 해시와 함께 JW에게 사후 보고한다.
 5. **JW** — 브라우저에서 동작을 직접 확인한다. (Playwright 사용 안 함)
-6. **Claude(플래너)** — 확인된 feature의 passes를 변경하고 파일을 다시 읽어 저장을 확인한다.
-7. **커밋·푸시** — `auto_commit: true`면 Cursor가 구현·검증 직후 커밋·푸시하고, 플래너 검토는 사후에 한다. `false`면 플래너가 검토 OK 후 result에 `커밋 승인: <메시지>`를 적고, JW가 "커밋해"라고 지시하면 Cursor가 커밋·푸시한다.
+6. **Claude(플래너)** — 확인된 feature의 passes를 변경하고 파일을 다시 읽어 저장을 확인한 뒤 커밋·푸시한다.
 
 문제가 있으면 새 TASK.json(수정 작업)으로 넘긴다.
 
-### auto_commit 기준
+### 커밋·푸시
 
-- 플래너(Claude)의 커밋·푸시는 아래 구분과 관계없이 JW 승인 없이 직접 하고 사후 보고한다. 비밀값·production 데이터·force push·푸시된 이력 수정 같은 크리티컬 리스크가 있을 때만 먼저 묻는다. 아래 구분은 워커(Cursor)의 커밋 방식에 적용한다.
-
-- 플래너가 TASK.json 작성 시 `auto_commit`과 `commit_message`(`feat|fix|chore|docs(T-NNN): 요약`)를 정하고 JW에게 한 줄로 알린다.
-- `false`(사전 보고·검수 후 결정): 신규 기능(feature_id 있음)·규모 큰 작업, Sanity 스키마 변경, 데이터 삭제·이관, 규칙 문서 변경
-- `true`(사후 보고): 그 외 간단한 작업(버그 수정, 문구·스타일·옵션 추가, 소규모 조정)
+- 커밋·푸시는 Claude(플래너)가 result·diff 검토 후 JW 승인 없이 직접 하고 사후 보고한다. 비밀값·production 데이터·force push·푸시된 이력 수정 같은 크리티컬 리스크가 있을 때만 먼저 묻는다.
+- Cursor 등 워커는 `git add`·`commit`·`push`를 하지 않는다.
 
 ---
 
@@ -59,7 +55,7 @@ Orca를 쓰지 않으면 위 개발 흐름(Claude 플래너 → Cursor 구현)�
 - 워커 지시문은 읽을 문서, 수정 가능 파일, 금지 사항(dev 서버 실행·종료, commit, push), 검증(`npm run lint`, `npm run build`), 보고 형식을 포함한다.
 - 워커 보고는 그대로 믿지 않는다. Claude가 코드와 diff로 확인한 뒤 판단한다.
 - 한 줄 수정 같은 작은 작업은 워커 없이 Claude가 직접 한다.
-- 워커의 `git commit`·`push`는 금지한다. 커밋은 Claude가 JW 승인 후 한다.
+- 워커의 `git commit`·`push`는 금지한다. 커밋·푸시는 Claude가 검토 후 하고 JW에게 사후 보고한다.
 - 이미 열려 있는 채팅 창에는 지시를 넣을 수 없다. 터미널 창은 `worker-start --terminal <핸들>`로 이어붙일 수 있다.
 
 ---
@@ -79,6 +75,7 @@ Orca를 쓰지 않으면 위 개발 흐름(Claude 플래너 → Cursor 구현)�
 - 수정할 파일을 작업 전 한 줄로 요약한다.
 - 작업 중 발견한 버그나 개선점은 즉시 고치지 않고 result에 보고한다. BUG 항목 추가는 플래너가 한다.
 - passes는 변경하지 않는다.
+- `git add`·`commit`·`push`는 하지 않는다.
 - 지시보다 나은 설계나 놓친 리스크가 보이면 반박하고 대안을 제안한다.
 
 ---
@@ -110,7 +107,7 @@ TASK.json의 done에 따른다. 로직이나 구조를 건드리는 작업은 �
 
 1. TASK.json의 status를 done으로, result에 변경 요약·건너뛴 항목과 이유·검증 결과·`git diff --stat` 요약을 기록한다.
 2. 테스트 루프 통과를 확인한다.
-3. 커밋·푸시는 auto_commit 기준을 따른다.
+3. 커밋·푸시는 하지 않는다. 플래너가 검토 후 한다.
 
 ---
 

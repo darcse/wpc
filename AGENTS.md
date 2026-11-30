@@ -30,7 +30,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - `.env*` 내용은 출력·커밋하지 않는다. 비밀값은 환경변수로만 다루고 서버 전용 키에는 `NEXT_PUBLIC_`를 붙이지 않는다.
 - `scope.out`에 해당하는 수정이 필요해 보이면 변경하지 말고 `result`에 보고한다. `done` 항목을 모두 만족하지 못하면 `blocked`로 기록한다.
 - 지시보다 나은 설계나 놓친 리스크가 보이면 반박하고 대안을 제안한다.
-- 커밋·push: `status`가 `done`일 때만 한다. `TASK.json`, `docs/tasks/`, `feature_list/` 변경을 함께 담고, 메시지는 `feat|fix|chore|docs(범위): 요약`에 작업 ID를 적는다. `.env*`·토큰 파일은 add하지 않고, `git add -A` 대신 대상 파일을 확인한 뒤 add한다. force push와 이미 push한 이력 수정은 금지다. push 실패는 우회하지 말고 보고한다.
+- git: `git add`·`commit`·`push`는 하지 않는다. 커밋·푸시는 Claude(플래너)가 검토 후 하고 사후 보고한다. 플래너는 `TASK.json`, `docs/tasks/`, `feature_list/` 변경을 함께 담고, 메시지는 `feat|fix|chore|docs(범위): 요약`에 작업 ID를 적는다. `.env*`·토큰 파일은 add하지 않고, `git add -A` 대신 대상 파일을 확인한 뒤 add한다. force push와 이미 push한 이력 수정은 금지다. push 실패는 우회하지 말고 보고한다.
 - `TASK.json`은 작업 1건만 담는다. 새 작업을 쓰기 전에 기존 내용을 `docs/tasks/{id}.json`으로 보관한 뒤 덮어쓴다. 보관 파일은 수정하지 않는다.
 - 새 기능 작업은 `feature_id`로 `feature_list/` 항목과 연결한다. 기능 스펙은 feature_list가 원본이다. `passes`는 JW 또는 플래너(Claude)만 갱신하며 Cursor와 Claude Code는 건드리지 않는다. 올리는 조건은 TASK 검토에서 문제가 없고 JW가 동작을 확인한 경우이며, Claude Code 검증은 덩어리 작업 뒤에 따로 하고 FAIL이 나온 항목만 false로 되돌린다.
 - 전체 파일 재작성 금지, 변경되는 부분만 최소 수정한다. 요청받지 않은 기능·추상화·리팩터링을 추가하지 않는다. 인접 코드를 임의로 개선하지 않고, 내 변경이 만든 미사용 코드만 정리한다.
