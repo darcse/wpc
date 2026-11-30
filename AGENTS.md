@@ -8,6 +8,17 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+> 프로젝트별 스택·DB·도메인 정보는 CONVENTIONS.md, 하네스 운용 절차는 HARNESS.md 참조.
+
+## 필수 시작 절차
+
+세션 시작 시 아래 파일을 순서대로 읽는다.
+
+1. `HARNESS.md` — 하네스 운용 규칙
+2. `CONVENTIONS.md` — 프로젝트 스택 및 도메인 규칙
+3. `TASK.json`과 `docs/tasks/`의 최근 파일 — 현재·이전 작업 내용
+4. `feature_list/` — 현재 `passes: false` 항목 파악
+
 ## Task handoff (TASK.json)
 
 - 작업 지시는 레포 루트 `TASK.json`에 있다. "TASK.json 읽고 구현해"라는 요청을 받으면 `layer`, `goal`, `context`, `scope`, `done`을 읽고 그대로 구현한다.
@@ -27,3 +38,6 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - 빌드·정적 검증 명령은 npm run build와 npm run lint다. 이 레포에는 tsc, build:verify 스크립트가 없다. docs layer 작업은 빌드 검증을 요구하지 않는다.
 - 구현 전 참고: docs/content-model.md(콘텐츠 모델, AI 입력·출처 규칙), docs/design/README.md와 docs/design/DESIGN.md(디자인 기준과 제외 요소). docs/design/mockups는 참고용이며 시안의 가짜 문구·제외 요소·CDN 링크는 가져오지 않는다. 색은 src/app/(site)/site.css 토큰에만 정의하고 컴포넌트에 색 코드를 직접 쓰지 않는다.
 - 비밀 값 보호: 셸 환경 변수 전체를 출력하는 명령(env, printenv, set, export -p 등)과 process.env 전체 출력·로깅을 쓰지 않는다. 비밀 변수는 존재 여부와 길이만 확인하고 값은 출력하지 않는다. 값이 출력된 사실을 알게 되면 즉시 result에 보고하고 키 폐기·재발급을 안내한다.
+- 개발 서버 보호: 개발 서버는 JW가 Tauri 런처로 따로 띄우며 프로젝트마다 포트가 다르다. 에이전트가 직접 시작하지 않은 node/next 프로세스는 `kill`, `pkill`, `killall`, `lsof` 기반 종료로 건드리지 않는다. `npm run dev`를 새로 실행하지 않고, 서버 확인이 필요하면 JW에게 접속 주소를 물어 그 서버를 쓴다. 응답이 없거나 화면이 갱신되지 않아 보여도 재시작하지 말고 JW에게 보고한다.
+- 불명확한 요구사항은 가정하고 진행하지 않고 구현 전에 질문한다. 해석이 여러 가지면 선택지를 먼저 제시하고 확인 후 진행한다.
+- 토큰을 많이 쓸 것으로 예상되는 작업(장시간 스크립트 실행, 대량 출력 읽기, 대규모 전수 조사 등)은 시작 전에 JW에게 경고하고 대안(소량 테스트 후 JW가 터미널에서 직접 실행, 상세 출력은 파일 기록 등)을 함께 제시한 뒤 진행 여부를 확인한다.
