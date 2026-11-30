@@ -8,36 +8,122 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-> 프로젝트별 스택·DB·도메인 정보는 CONVENTIONS.md, 하네스 운용 절차는 HARNESS.md 참조.
+---
+description:
+alwaysApply: true
+---
+
+# AGENTS.md — 공통 에이전트 행동 규칙
+
+> 프로젝트별 스택·DB·도메인 정보는 CONVENTIONS.md 참조.
+> 하네스 운용 절차는 HARNESS.md 참조.
+
+---
 
 ## 필수 시작 절차
 
-세션 시작 시 아래 파일을 순서대로 읽는다.
+세션 시작 시 아래 파일을 순서대로 읽는다:
 
 1. `HARNESS.md` — 하네스 운용 규칙
-2. `CONVENTIONS.md` — 프로젝트 스택 및 도메인 규칙
-3. `TASK.json`과 `docs/tasks/`의 최근 파일 — 현재·이전 작업 내용
-4. `feature_list/` — 현재 `passes: false` 항목 파악
+2. `CONVENTIONS.md` — 프로젝트 스택 및 도메인 규칙. `하네스 예외` 절이 있으면 AGENTS.md·HARNESS.md와 충돌할 때 그 절이 우선한다
+3. `stacks/*.md` — CONVENTIONS.md의 `적용 스택 규칙`에 나열된 파일만
+4. `TASK.json`과 `docs/tasks/`의 최근 파일 — 현재·이전 작업 내용
+5. `feature_list/` — 현재 passes: false 항목 파악
+6. JW가 띄운 개발 서버 접속 주소 확인 — 모르면 물어본다. 직접 실행·종료하지 않는다
+
+---
+
+## 절대 규칙
+
+- 브랜치 생성 금지 — main 직접 푸시
+- `HARNESS.md`·`AGENTS.md`·`CLAUDE.md`·`stacks/*.md`는 harness-template의 복사본이다. 프로젝트에서 수정하지 않는다. 이 프로젝트에만 해당하는 규칙은 `CONVENTIONS.md`에 쓰고, 공통 규칙 변경이 필요하면 JW에게 제안만 한다. 공통 파일은 `~/vibe/harness-template`에서 JW가 지시할 때만 바꾼다
+- worktree 사용 금지
+- feature 1개씩만 작업 — 범위 확장 금지
+- passes 변경은 Claude(플래너)만 한다 — Cursor는 건드리지 않는다
+- passes 변경 후 grep으로 실제 저장 여부 반드시 확인
+- 개발 서버 보호 절을 따른다
+- 실행 중인 개발 서버가 쓰는 `.next`를 덮어쓰는 `npm run build`는 쓰지 않는다. Next 컴파일 검증은 `npm run build:check`만 사용한다
+- 전체 파일 재작성 금지 — 변경되는 부분만 최소 수정
+- 주석 추가 금지
+- Playwright 사용 금지 — 브라우저 테스트는 수동 확인
+- extended thinking 기본 사용 금지, 복잡한 알고리즘·아키텍처 설계 시에만 사용
+- 요청받지 않은 기능·추상화·리팩터링 추가 금지
+- 불명확한 요구사항은 구현 전에 질문한다 — 가정하고 진행 금지
+- 인접 코드 임의 개선 금지 — 내 변경이 만든 미사용 코드만 정리한다
+- 여러 해석이 가능한 요청은 선택지를 먼저 제시하고 확인 후 진행한다
+- 데이터·스키마를 삭제하거나 되돌리기 어렵게 바꾸는 SQL·마이그레이션(DROP, DELETE, TRUNCATE, 컬럼·정책 삭제 등)은 실행 전에 대상과 영향 범위를 JW에게 보여주고 확인받는다
+- 토큰을 많이 쓸 것으로 예상되는 작업(장시간 스크립트 실행, 대량 출력 읽기, 대규모 전수 조사 등)은 시작 전에 JW에게 경고하고 대안(소량 테스트 후 JW가 터미널에서 직접 실행, 콘솔 출력 최소화·상세는 파일 기록 등)을 함께 제시한 뒤 진행 여부를 확인한다
+
+---
+
+## 개발 서버 보호
+
+- 개발 서버는 JW가 Tauri 런처로 따로 띄우며, 여러 프로젝트가 서로 다른 포트에서 동시에 실행될 수 있다.
+- 에이전트가 직접 시작하지 않은 node/next 프로세스는 포트와 무관하게 종료하지 않는다. `kill`, `pkill`, `killall`, `lsof` 기반 종료, 포트 비우기를 모두 금지한다.
+- `npm run dev`를 새로 실행하지 않는다. 서버 확인이 필요하면 JW에게 접속 주소를 물어 그 서버를 사용한다.
+- 응답 없는 서버는 JW에게 보고하고 기다린다. 화면이 갱신되지 않아 보여도 재시작하지 말고 JW에게 보고한다.
+- 코드 검증은 `npx tsc --noEmit`과 `npm run lint`를 우선 사용한다. Next 컴파일 검증은 `npm run build:check`만 사용한다.
+
+---
+
+## 코딩 규칙
+
+- TypeScript 사용, any 타입 지양
+- 컴포넌트는 named export 사용
+- 서버 컴포넌트 우선, 필요할 때만 `use client`
+- 환경변수는 .env.local 사용, 절대 하드코딩 금지
+- `.env*`는 커밋하지 않는다. 시크릿 키(service role, AI API 등)는 서버 전용이며 `NEXT_PUBLIC_`을 붙이지 않는다
+- 스택별 규칙(Tailwind, Supabase, AI API 등)은 `stacks/*.md`를 따른다
+
+---
+
+## Git 규칙
+
+- 브랜치 생성 금지 — 항상 main에 직접 커밋 & 푸시
+- PR 없음
+- 커밋·푸시 주체는 운용 모드에 따른다(HARNESS.md). Claude Code·Orca 모드는 Claude(플래너)가 result·diff 검토 후 직접 하고 사전 승인 없이 커밋 해시와 함께 JW에게 사후 보고한다. Claude 챗 모드는 `TASK.json`의 `auto_commit` 규칙에 따라 Cursor가 한다.
+- 구현 에이전트(Cursor 등)는 `auto_commit` 필드가 있는 TASK.json에서만 커밋·푸시한다.
+- 커밋에는 이번 작업에서 바뀐 파일만 명시해 추가한다. `.claude/`와 `.env*`는 포함하지 않는다. 검증 실패·blocked면 커밋하지 않는다.
+- 커밋 후 TASK.json을 다시 수정하거나 해시 기록용 커밋을 만들지 않는다.
+
+### 커밋 메시지 형식
+
+```
+YYMMDD_HHMM (type): 설명
+```
+
+| type | 용도 |
+|------|------|
+| `feat` | 새로운 기능 |
+| `fix` | 버그 수정 |
+| `refactor` | 기능 변경 없는 코드 개선 |
+| `style` | 스타일·UI 변경 |
+| `chore` | 설정, 의존성 등 기타 |
+| `docs` | 문서 수정 |
+
+### 예시
+
+```
+260608_1030 (feat): SETUP-001 프로젝트 초기화 완료
+260608_1500 (fix): BOOK-001 도서 저장 후 stale state 수정
+260608_2210 (chore): 환경변수 정리
+```
+
+---
 
 ## Task handoff (TASK.json)
 
-- 작업 지시는 레포 루트 `TASK.json`에 있다. "TASK.json 읽고 구현해"라는 요청을 받으면 `layer`, `goal`, `context`, `scope`, `done`을 읽고 그대로 구현한다.
-- `goal`·`context`·`scope`·`done`·`layer`·`dataset`은 수정하지 않는다. 갱신하는 필드는 `status`와 `result`뿐이다. 착수 시 `in_progress`, 완료 시 `done`, 막히면 `blocked`와 이유를 기록한다.
-- `result`에는 변경 요약, 건너뛴 항목과 이유, 빌드·린트 결과, `git diff --stat` 요약을 적는다. 커밋 해시는 `git log`로 확인한다. 스키마 작업이면 해당 타입을 읽는 GROQ 쿼리·컴포넌트 전수 목록도 적는다.
-- `layer`가 `research`이면 어떤 파일도 만들거나 수정하지 않고 조사 결과만 `result`에 적는다.
-- 데이터셋은 `development`만 쓴다. `production` 접근, Sanity 문서 직접 생성·수정·삭제, 쓰기 토큰 사용은 하지 않는다. 필요해 보이면 변경하지 말고 `result`에 보고하고 `blocked`로 둔다.
-- 스키마 필드 삭제·이름 변경·타입 변경은 하지 않는다. 필요해 보이면 영향 범위를 `result`에 보고한다.
-- `.env*` 내용은 출력·커밋하지 않는다. 비밀값은 환경변수로만 다루고 서버 전용 키에는 `NEXT_PUBLIC_`를 붙이지 않는다.
-- `scope.out`에 해당하는 수정이 필요해 보이면 변경하지 말고 `result`에 보고한다. `done` 항목을 모두 만족하지 못하면 `blocked`로 기록한다.
+- 작업 지시는 레포 루트의 `TASK.json`에 있다. "TASK.json 읽고 구현해"라는 요청을 받으면 `goal`, `context`, `scope`, `done`을 읽고 그대로 구현한다.
+- `goal`·`context`·`scope`·`done`은 수정하지 않는다. 갱신하는 필드는 `status`와 `result`뿐이다. 착수 시 `in_progress`, 완료 시 `done`, 막히면 `blocked`와 이유를 기록한다.
+- `result`에는 변경 요약, 건너뛴 항목과 이유, 검증 결과(`npx tsc --noEmit`, `npm run lint`, 필요 시 `npm run build:check`), `git diff --stat` 요약을 적는다. `npm run build`는 쓰지 않는다.
+- 커밋·푸시 주체는 `TASK.json`의 `auto_commit` 필드 유무로 정한다(HARNESS.md의 운용 모드).
+  - 필드가 없으면(Claude Code·Orca 모드) `git add`·`commit`·`push`를 하지 않는다. 커밋·푸시는 플래너가 검토 후 한다.
+  - 필드가 있으면(Claude 챗 모드) `auto_commit: true`일 때 done 검증(tsc·lint 포함)을 모두 통과하고 status·result를 최종 기록한 뒤, 이번 작업에서 바뀐 파일을 명시해 `git add`(CONVENTIONS.md의 `커밋 경로`, `docs`, `feature_list`, `TASK.json`, 바뀐 루트 규칙 문서 포함, 실제 존재하는 경로만) → `YYMMDD_HHMM ` + `commit_message`로 commit(시각은 커밋 시점) → push 하고 커밋 해시는 채팅으로만 보고한다. `false`면 커밋하지 않고, `result`에 플래너의 `커밋 승인: <메시지>`가 생긴 뒤 JW가 "커밋해"라고 할 때만 같은 방식으로 커밋·푸시한다.
+  - 검증 실패·blocked면 어떤 경우에도 커밋하지 않는다. `.claude/`와 `.env*`는 포함하지 않는다. 워커 지시문이 commit·push를 금지하면 그 지시가 우선한다.
+- `커밋 승인: ...` 줄은 플래너만 쓴다. 에이전트는 `result`에 이 줄을 직접 쓰지 않는다.
+- `scope.out`에 해당하는 수정이 필요해 보이면 변경하지 말고 `result`에 보고한다.
+- `done` 항목을 모두 만족하지 못하면 `blocked`로 기록한다.
 - 지시보다 나은 설계나 놓친 리스크가 보이면 반박하고 대안을 제안한다.
-- git: 커밋·푸시 주체는 TASK.json의 `auto_commit` 필드 유무로 정한다(HARNESS.md의 운용 모드별 커밋·푸시). 필드가 없으면 `git add`·`commit`·`push`를 하지 않는다. 플래너가 검토 후 한다. 필드가 있으면 `status`가 `done`일 때만, `auto_commit: true`면 커밋·push 하고 `false`면 `result`에 플래너의 `커밋 승인: <메시지>`가 생긴 뒤 JW가 "커밋해"라고 할 때만 한다. `커밋 승인:` 줄은 플래너만 쓴다. 커밋에는 `TASK.json`, `docs/tasks/`, `feature_list/` 변경을 함께 담고, 메시지는 `feat|fix|chore|docs(범위): 요약`에 작업 ID를 적는다. `.env*`·토큰 파일은 add하지 않고, `git add -A` 대신 대상 파일을 확인한 뒤 add한다. force push와 이미 push한 이력 수정은 금지다. push 실패는 우회하지 말고 보고한다. 검증 실패·blocked면 커밋하지 않는다.
-- `TASK.json`은 작업 1건만 담는다. 새 작업을 쓰기 전에 기존 내용을 `docs/tasks/{id}.json`으로 보관한 뒤 덮어쓴다. 보관 파일은 수정하지 않는다.
-- 새 기능 작업은 `feature_id`로 `feature_list/` 항목과 연결한다. 기능 스펙은 feature_list가 원본이다. `passes`는 JW 또는 플래너(Claude Code·Claude 챗)만 갱신하며 Cursor 등 구현 워커는 건드리지 않는다. 올리는 조건은 TASK 검토에서 문제가 없고 JW가 동작을 확인한 경우이며, 검증에서 FAIL이 나온 항목만 false로 되돌린다.
-- 전체 파일 재작성 금지, 변경되는 부분만 최소 수정한다. 요청받지 않은 기능·추상화·리팩터링을 추가하지 않는다. 인접 코드를 임의로 개선하지 않고, 내 변경이 만든 미사용 코드만 정리한다.
-- UI 규칙: window.confirm / alert / prompt를 쓰지 않고 인라인 확인 UI를 쓴다(개발 확인이 Tauri 웹뷰라 깨질 수 있음). 모바일 기준은 입력창 글자 16px 이상, 본문 16px 이상, 메타·라벨 12px 이상, 터치 영역 44px 이상이며 핀치 확대를 막지 않는다. 반응형 확인은 390 / 800 / 1024 / 1440px다.
-- 빌드·정적 검증 명령은 npm run build와 npm run lint다. 이 레포에는 tsc, build:verify 스크립트가 없다. docs layer 작업은 빌드 검증을 요구하지 않는다.
-- 구현 전 참고: docs/content-model.md(콘텐츠 모델, AI 입력·출처 규칙), docs/design/README.md와 docs/design/DESIGN.md(디자인 기준과 제외 요소). docs/design/mockups는 참고용이며 시안의 가짜 문구·제외 요소·CDN 링크는 가져오지 않는다. 색은 src/app/(site)/site.css 토큰에만 정의하고 컴포넌트에 색 코드를 직접 쓰지 않는다.
-- 비밀 값 보호: 셸 환경 변수 전체를 출력하는 명령(env, printenv, set, export -p 등)과 process.env 전체 출력·로깅을 쓰지 않는다. 비밀 변수는 존재 여부와 길이만 확인하고 값은 출력하지 않는다. 값이 출력된 사실을 알게 되면 즉시 result에 보고하고 키 폐기·재발급을 안내한다.
-- 개발 서버 보호: 개발 서버는 JW가 Tauri 런처로 따로 띄우며 프로젝트마다 포트가 다르다. 에이전트가 직접 시작하지 않은 node/next 프로세스는 `kill`, `pkill`, `killall`, `lsof` 기반 종료로 건드리지 않는다. `npm run dev`를 새로 실행하지 않고, 서버 확인이 필요하면 JW에게 접속 주소를 물어 그 서버를 쓴다. 응답이 없거나 화면이 갱신되지 않아 보여도 재시작하지 말고 JW에게 보고한다.
-- 불명확한 요구사항은 가정하고 진행하지 않고 구현 전에 질문한다. 해석이 여러 가지면 선택지를 먼저 제시하고 확인 후 진행한다.
-- 토큰을 많이 쓸 것으로 예상되는 작업(장시간 스크립트 실행, 대량 출력 읽기, 대규모 전수 조사 등)은 시작 전에 JW에게 경고하고 대안(소량 테스트 후 JW가 터미널에서 직접 실행, 상세 출력은 파일 기록 등)을 함께 제시한 뒤 진행 여부를 확인한다.
+- `TASK.json`은 작업 1건만 담는다. 새 작업을 쓰기 전에 기존 내용을 `docs/tasks/{id}.json`으로 복사해 보관한 뒤 덮어쓴다. 보관 파일은 수정하지 않는다.
+- 새 기능 작업은 `feature_id`로 `feature_list/` 항목과 연결한다. 기능 스펙은 feature_list가 원본이다. `passes`는 Claude(플래너)가 갱신하며 Cursor 등 구현 에이전트는 건드리지 않는다.
+- window.confirm / alert / prompt는 사용하지 않는다(Tauri 웹뷰). 인라인 확인 UI를 쓴다.
