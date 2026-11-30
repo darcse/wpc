@@ -32,6 +32,8 @@ JW 요청 → Claude(플래너)가 TASK.json 작성 → Cursor 구현 → "확�
 
 ### auto_commit 기준
 
+- 플래너(Claude)의 커밋·푸시는 아래 구분과 관계없이 JW 승인 없이 직접 하고 사후 보고한다. 비밀값·production 데이터·force push·푸시된 이력 수정 같은 크리티컬 리스크가 있을 때만 먼저 묻는다. 아래 구분은 워커(Cursor)의 커밋 방식에 적용한다.
+
 - 플래너가 TASK.json 작성 시 `auto_commit`과 `commit_message`(`feat|fix|chore|docs(T-NNN): 요약`)를 정하고 JW에게 한 줄로 알린다.
 - `false`(사전 보고·검수 후 결정): 신규 기능(feature_id 있음)·규모 큰 작업, Sanity 스키마 변경, 데이터 삭제·이관, 규칙 문서 변경
 - `true`(사후 보고): 그 외 간단한 작업(버그 수정, 문구·스타일·옵션 추가, 소규모 조정)
