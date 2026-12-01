@@ -1,0 +1,34 @@
+{
+  "id": "T-019",
+  "feature_id": "STUDIO-001",
+  "layer": "studio",
+  "goal": "장르 본문 필드 제목 줄 오른쪽 끝에 'AI 글쓰기' 버튼을 상시 노출하도록 옮기고(문서 액션 제거), 생성 라우트는 인증을 먼저 수행하게 하며, 비밀 값 출력 금지 규칙을 AGENTS.md에 추가한다.",
+  "context": "STUDIO-001 수정. JW가 T-018 기능을 Studio에서 써 보고 '쓰기는 잘 된다'고 확인했다(본문이 생성·적용됨, 장르 시작 시점을 단일 연도로 단정하지 않는 문장 확인). 문제는 위치다: 문서 액션이라 상단 ⋯ 메뉴 안에 숨어 있다. feature_list/STUDIO.json의 step 1·2는 플래너가 새 위치에 맞게 이미 고쳐 두었다(수정 금지).\n\n[1] 트리거 위치 이동: 장르 문서의 '본문(body)' 필드 제목 줄(라벨과 같은 줄)의 오른쪽 끝에 'AI 글쓰기' 버튼을 항상 보이게 둔다(아이콘만이 아니라 텍스트 포함, 호버 전용 아님). 구현 방식은 Cursor가 판단한다: 후보는 Sanity의 필드 컴포넌트(components.field 등)로 제목 줄을 확장하는 방식 또는 필드 액션(field actions) API이며, 공식 문서(https://www.sanity.io/docs/studio/field-actions, https://www.sanity.io/docs/studio/studio-components 등)와 설치된 sanity 5.x 타입으로 확인한 뒤, 제목 줄 오른쪽 끝에 텍스트 버튼을 상시 노출할 수 있는 방식을 고른다. 불가능하면 가장 가까운 대안(예: 본문 입력창 바로 위 줄)을 구현하고 이유를 result에 적는다. 장르의 body 필드에만 붙인다(다른 타입·필드 금지, 이후 확장하기 쉬운 구조는 환영하되 지금 확장하지 않는다). 버튼 근처에 '요약·본문·출처 초안을 만듭니다' 취지의 짧은 안내(툴팁이나 보조 텍스트)를 둔다. 버튼을 누르면 기존 대화창(미리보기·적용·취소·오류 처리)이 그대로 열린다. 대화창과 서버 로직은 재사용하고 바꾸지 않는다. 버튼을 옮기면서 문서 액션 방식은 제거한다: src/sanity/actions/aiWritingAction.tsx와 sanity.config.ts의 document.actions 설정에서 AI 액션을 제거하고, 다른 용도가 없으면 document.actions 설정 블록 자체를 원복한다(죽은 코드 남기지 않기). 파일 위치·이름은 정리해도 되지만 대화창 컴포넌트(AiWritingDialog)는 유지한다.\n[2] 적용 동작 유지: 적용은 지금처럼 문서에 미발행 초안 patch만 한다. 필드 안에서 문서 id·현재 summary/body/sources 값을 얻는 방법(useFormValue, useDocumentOperation 등)은 Cursor가 정한다. 다음 경계 상황을 처리하고 result에 확인 방법을 적는다: (a) 아직 저장 전인 새 문서에서 적용할 때 patch가 막히면 인라인 안내 문구('이름을 입력해 문서를 만든 뒤 사용하세요' 취지)를 보이고 문서를 망가뜨리지 않는다, (b) 읽기 전용이거나 권한이 없을 때 버튼은 비활성이고 이유를 보인다, (c) 발행된 문서(draft 없음)에서 적용하면 draft가 생겨 Publish가 활성화된다.\n[3] 서버 개선: src/app/api/studio-ai/generate/route.ts에서 인증(verifyStudioEditor)을 요청 본문 읽기·검증보다 먼저 수행한다. 인증 실패는 본문 검증 결과와 무관하게 401. 기존 한도(topic 500, extra 1000, 본문 16KB)와 응답 메시지는 유지한다. 라우트 위치 변경 금지.\n[4] AGENTS.md 규칙 추가(T-018 중 GEMINI_API_KEY 값이 셸 환경 덤프로 에이전트 로그에 노출됐을 수 있다고 보고됨): AGENTS.md의 Task handoff 섹션 끝에 다음 bullet을 추가한다. 기존 bullet과 nextjs-agent-rules 블록은 바꾸지 않는다. 추가 문구: '비밀 값 보호: 셸 환경 변수 전체를 출력하는 명령(env, printenv, set, export -p 등)과 process.env 전체 출력·로깅을 쓰지 않는다. 비밀 변수는 존재 여부와 길이만 확인하고 값은 출력하지 않는다. 값이 출력된 사실을 알게 되면 즉시 result에 보고하고 키 폐기·재발급을 안내한다.' 또한 result에 T-018에서 환경 덤프가 일어난 경위를 한 줄로 설명한다(어떤 명령이었는지, 무엇이 로그에 남았는지는 값을 적지 않고 설명).\n[5] 검증: Cursor는 로그인된 Studio를 못 쓰므로 코드 읽기와 npm run build/lint, /studio 200 확인까지 하고, 시각 확인은 JW가 한다. JW가 확인할 절차를 5줄 이내로 result에 적는다. 새 패키지는 설치하지 않는다. 이번 커밋에는 docs/tasks/T-018.json(보관), feature_list/STUDIO.json(플래너 수정, 내용 유지), TASK.json이 함께 들어간다.",
+  "scope": {
+    "in": [
+      "장르 body 필드 제목 줄 버튼(필드 컴포넌트 또는 필드 액션)과 관련 Studio 코드, 스키마 파일에서 해당 필드에 컴포넌트를 연결하는 설정 변경(필드 정의의 components 설정만)",
+      "aiWritingAction.tsx와 sanity.config.ts의 document.actions 정리",
+      "src/app/api/studio-ai/generate/route.ts의 검증 순서",
+      "AGENTS.md Task handoff 섹션에 bullet 1개 추가"
+    ],
+    "out": [
+      "대화창의 미리보기·적용·취소 흐름, 프롬프트, 모델, 변환 로직 변경",
+      "장르 외 타입·장르의 다른 필드에 버튼 추가, 재서술·다듬기 모드",
+      "스키마 필드의 이름·타입·검증 변경(필드의 components 연결 외)",
+      "Sanity 문서 직접 생성·수정·삭제 코드 실행, 쓰기 토큰, 자동 발행",
+      "GEMINI_API_KEY 값 출력·로깅, 셸 환경 전체 출력 명령 사용, .env.local 수정·출력·커밋",
+      "새 패키지 설치",
+      "웹훅 경로와 (site) 사이트 코드 수정, production 데이터셋 접근",
+      "AGENTS.md의 BEGIN/END:nextjs-agent-rules 블록 및 기존 bullet 수정"
+    ]
+  },
+  "done": [
+    "장르 body 필드 제목 줄 오른쪽 끝에 텍스트가 있는 'AI 글쓰기' 버튼이 항상 보이도록 구현되고(불가하면 대안과 이유 보고), 문서 상단 메뉴의 AI 액션과 미사용 코드가 제거됨. 구현 방식(필드 컴포넌트 vs 필드 액션)과 변경 파일 목록, JW의 확인 절차(5줄 이내)가 result에 있음",
+    "새 문서·읽기 전용·발행만 있는 문서에서의 동작(안내 문구, 비활성, draft 생성)을 코드 읽기로 점검한 결과가 result에 있음",
+    "generate 라우트가 본문을 읽기 전에 인증하고, 인증 없는 요청은 본문 내용과 상관없이 401임을 curl로 확인한 결과가 result에 있음(토큰 값 기록 금지)",
+    "AGENTS.md에 비밀 값 보호 bullet이 추가되고 기존 내용과 관리 블록은 바뀌지 않음(git diff 요약). T-018 환경 덤프 경위 한 줄이 result에 있음",
+    "npm run build, npm run lint 통과, /studio와 사이트 정상 로드"
+  ],
+  "status": "done",
+  "result": "## T-019 result\n\n### 구현 방식\n**components.field** (`GenreBodyAiField`) — 본문 필드 제목 줄 오른쪽에 텍스트 버튼 'AI 글쓰기' 상시 노출 + 안내 문구/툴팁. 근거: Sanity Form Components API (field가 라벨·입력 전체 래핑). 문서 액션 제거.\n\n### 변경 파일\n- `src/sanity/components/GenreBodyAiField.tsx` (신규)\n- `src/sanity/schemaTypes/genre.ts` — body `components.field`만\n- `src/sanity/actions/AiWritingDialog.tsx` 유지\n- `src/sanity/actions/aiWritingAction.tsx` **삭제**\n- `sanity.config.ts` — `document.actions` 블록 원복(제거)\n- `src/app/api/studio-ai/generate/route.ts` — **인증 먼저**\n- `AGENTS.md` — 비밀 값 보호 bullet 1개 추가(관리 블록·기존 bullet 미변경)\n\n### 경계 상황 (코드 읽기)\n| 상황 | 동작 |\n|---|---|\n| (a) 새 문서·이름 없음 | 클릭 시 인라인 '이름을 입력해 문서를 만든 뒤 사용하세요', patch 안 함 |\n| (b) 읽기 전용 | 버튼 disabled + 이유 문구/툴팁 |\n| (c) 발행만 있는 문서 | `patch.execute` → Studio가 draft 생성·Publish 활성화(기본 동작) |\n\n### curl (인증 우선)\n본문 type/길이 무관하게 무토큰 → **401** 확인(잘못된 type·501자 topic 포함).\n\n### T-018 환경 덤프 경위\nGemini 테스트 중 `source`로 env 파일을 셸에 넣은 뒤 환경이 통째로 로그에 덤프되며 `GEMINI_API_KEY` 값이 노출됐을 수 있음(값 미재기록). 키 폐기·재발급 권장.\n\n### JW 확인 절차\n1. `npm run dev` → /studio 로그인 → 장르 문서.\n2. 본문 필드 제목 줄 오른쪽에 'AI 글쓰기' 텍스트 버튼이 보이는지.\n3. 상단 ⋯ 메뉴에 AI 액션이 없는지.\n4. 버튼 → 기존 미리보기/적용 흐름이 되는지.\n5. 이름 없는 새 문서·읽기 전용에서 안내/비활성 확인.\n\n### lint / build\n통과. /studio·/genres 200.\n"
+}

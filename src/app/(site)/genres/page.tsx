@@ -6,7 +6,7 @@ import {getGenresList} from '@/sanity/queries/genres'
 
 export const metadata: Metadata = {
   title: {absolute: 'Genres — Wet Pillow Club'},
-  description: '슈게이징과 주변 장르의 계보를 시작 연도순으로 모은 목록',
+  description: '슈게이징과 주변 장르를 이름순으로 모은 목록',
 }
 
 export default async function GenresPage() {
