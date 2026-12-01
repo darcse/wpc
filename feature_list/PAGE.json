@@ -15,7 +15,7 @@
       "배포 환경에서 production 데이터셋의 장르를 발행하면 새로고침만으로 /genres에 반영되고, 삭제하면 목록에서 사라진다(웹훅 태그 'genre' 재검증)",
       "GROQ 쿼리 문자열은 src/sanity/queries 안에만 있고 컴포넌트에는 없으며, 목록 쿼리는 필요한 필드만 projection으로 가져오고 태그 'genre'를 단다"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "PAGE-002",
@@ -35,6 +35,6 @@
       "390 / 800 / 1024 / 1440px에서 가로 스크롤이 없고 긴 본문도 읽기 폭이 유지된다",
       "배포 환경에서 production의 장르를 수정·발행하면 새로고침만으로 상세에 반영된다(태그 'genre')"
     ],
-    "passes": false
+    "passes": true
   }
 ]
