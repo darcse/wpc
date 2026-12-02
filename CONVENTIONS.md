@@ -26,6 +26,13 @@ stacks/sanity.md
 
 ---
 
+## 회고 등급
+
+회고 등급: standard
+커밋 형식: scoped
+
+---
+
 ## 커밋 경로
 
 챗 모드에서 auto_commit 시 git add 대상: src public scripts (docs, feature_list, TASK.json은 항상 포함)
