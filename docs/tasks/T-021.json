@@ -1,0 +1,27 @@
+{
+  "id": "T-021",
+  "layer": "frontend",
+  "dataset": "development",
+  "goal": "개발 서버(next dev)에서는 Sanity 조회가 Next 데이터 캐시를 쓰지 않아 Studio에서 Publish한 내용이 새로고침만으로 사이트에 반영되게 한다. 배포·프로덕션 빌드 동작(태그 'genre' 등 + revalidate:false + 웹훅 재검증)은 그대로 유지한다.",
+  "context": "원인: src/sanity/lib/fetch.ts의 fetchWithTags가 항상 next:{tags, revalidate:false}로 조회해 캐시가 웹훅 재검증 전까지 영구 유지된다. 로컬 dev 서버는 Sanity 웹훅을 받을 수 없어 Publish해도 캐시가 비워지지 않는다(T-020 확인 중 /genres/shoegaze 본문이 안 나온 원인, 서버 재시작 후 정상). 결정(JW): 개발 서버에서는 캐시를 쓰지 않는다.\n\n구현 지침: fetchWithTags에서 process.env.NODE_ENV === 'development'일 때만 캐시를 끈다(Next 16의 fetch 옵션을 node_modules/next/dist/docs/에서 확인해 cache:'no-store' 등 올바른 방식을 고른다. next-sanity client.fetch의 두 번째 옵션 형태도 확인). production(NODE_ENV=production, next build·next start·Vercel)에서는 기존 옵션 {next:{tags, revalidate:false}} 그대로여야 한다. 분기는 이 헬퍼 한 곳에만 둔다. 호출부(src/sanity/queries/*)는 바꾸지 않는다. 헬퍼 상단 JSDoc 주석은 새 동작에 맞게 한두 줄로 고친다(기존 주석 갱신이므로 허용, 새 주석 추가는 최소). 변경은 src/sanity/lib/fetch.ts 한 파일에 한정한다.\n\n검증: Cursor는 코드 읽기와 npm run lint까지 한다. npm run build는 실행 중인 dev 서버의 .next를 덮어쓰므로 돌리지 않는다. dev 서버는 플래너가 띄워 둔 3001을 읽기 전용으로만 쓰고 종료·재시작하지 않는다. 동작 확인은 플래너가 한다.",
+  "scope": {
+    "in": [
+      "src/sanity/lib/fetch.ts의 fetchWithTags 분기와 JSDoc 문구"
+    ],
+    "out": [
+      "src/sanity/queries/* 호출부 변경",
+      "프로덕션 캐시 정책 변경(tags, revalidate:false, 웹훅 라우트 src/app/api/revalidate-tag)",
+      "새 패키지 설치, .env* 출력·커밋",
+      "Sanity 문서 생성·수정·삭제, production 데이터셋 접근",
+      "개발 서버 종료·재시작, npm run build 실행",
+      "AGENTS.md의 nextjs-agent-rules 블록 수정"
+    ]
+  },
+  "done": [
+    "fetchWithTags가 NODE_ENV가 development일 때만 데이터 캐시를 끄고, 그 외 환경에서는 기존 옵션(tags, revalidate:false)이 그대로임을 코드로 확인했고 result에 어떤 옵션을 왜 골랐는지 기록됨",
+    "변경 파일이 src/sanity/lib/fetch.ts 하나뿐이고 호출부·웹훅 라우트는 바뀌지 않음(git diff --stat)",
+    "npm run lint 통과, result에 변경 요약·건너뛴 항목·git diff --stat이 있음"
+  ],
+  "status": "done",
+  "result": "변경 요약: src/sanity/lib/fetch.ts의 fetchWithTags에서 process.env.NODE_ENV === 'development'일 때만 client.fetch(query, params, {cache: 'no-store'})로 조회하고, 그 외 환경은 기존 {next: {tags, revalidate: false}} 그대로 둔다. JSDoc 두 줄을 새 동작에 맞게 고쳤다. 옵션 선택 이유: Next 16 fetch 문서상 cache:'no-store'가 요청마다 원격 조회를 보장하는 옵션이다. 같은 문서에 {revalidate, cache:'no-store'} 충돌 조합은 둘 다 무시된다고 되어 있어 dev 분기에는 next 옵션(tags, revalidate)을 함께 넘기지 않았다. @sanity/client 타입(index.d.ts)에서 fetch 두 번째 옵션의 cache/next는 Next 타입이 있으면 RequestInit 형태로 열려 있어 {cache:'no-store'}가 유효하다. 호출부·웹훅 라우트는 변경 없음.\n건너뛴 항목: 없음.\n검증: npm run lint 통과(exit 0, 경고 출력 없음). npm run build·dev 서버 조작은 금지라 하지 않았다. 동작 확인(dev 3001에서 Publish 후 새로고침 반영)은 미확인(플래너 확인 대상).\ngit diff --stat: src/sanity/lib/fetch.ts 1개 파일 5 insertions, 1 deletion(+5/-1 수준). TASK.json은 이번 작업 전부터 수정 상태였고(T-021 교체분) 이번에 status/result만 갱신했다.\n리스크·참고(미반영): (1) Next dev의 serverComponentsHmrCache가 기본 켜져 있어 HMR 중에는 no-store도 캐시될 수 있으나 새로고침/네비게이션 시 비워진다고 문서에 있다. next.config 설정은 없고 범위 밖이라 건드리지 않았다. (2) dev 분기에서 tags가 빠지므로 dev에서는 revalidate-tag의 영향을 받지 않는다(의도된 동작). (3) 브라우저 캐시 비활성/강력 새로고침 시 dev에서는 cache-control:no-cache로 옵션이 모두 무시되어 원본 조회된다."
+}
