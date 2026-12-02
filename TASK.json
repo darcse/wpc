@@ -1,27 +1,33 @@
 {
-  "id": "T-021",
+  "id": "T-022",
+  "feature_id": "PAGE-003",
   "layer": "frontend",
   "dataset": "development",
-  "goal": "개발 서버(next dev)에서는 Sanity 조회가 Next 데이터 캐시를 쓰지 않아 Studio에서 Publish한 내용이 새로고침만으로 사이트에 반영되게 한다. 배포·프로덕션 빌드 동작(태그 'genre' 등 + revalidate:false + 웹훅 재검증)은 그대로 유지한다.",
-  "context": "원인: src/sanity/lib/fetch.ts의 fetchWithTags가 항상 next:{tags, revalidate:false}로 조회해 캐시가 웹훅 재검증 전까지 영구 유지된다. 로컬 dev 서버는 Sanity 웹훅을 받을 수 없어 Publish해도 캐시가 비워지지 않는다(T-020 확인 중 /genres/shoegaze 본문이 안 나온 원인, 서버 재시작 후 정상). 결정(JW): 개발 서버에서는 캐시를 쓰지 않는다.\n\n구현 지침: fetchWithTags에서 process.env.NODE_ENV === 'development'일 때만 캐시를 끈다(Next 16의 fetch 옵션을 node_modules/next/dist/docs/에서 확인해 cache:'no-store' 등 올바른 방식을 고른다. next-sanity client.fetch의 두 번째 옵션 형태도 확인). production(NODE_ENV=production, next build·next start·Vercel)에서는 기존 옵션 {next:{tags, revalidate:false}} 그대로여야 한다. 분기는 이 헬퍼 한 곳에만 둔다. 호출부(src/sanity/queries/*)는 바꾸지 않는다. 헬퍼 상단 JSDoc 주석은 새 동작에 맞게 한두 줄로 고친다(기존 주석 갱신이므로 허용, 새 주석 추가는 최소). 변경은 src/sanity/lib/fetch.ts 한 파일에 한정한다.\n\n검증: Cursor는 코드 읽기와 npm run lint까지 한다. npm run build는 실행 중인 dev 서버의 .next를 덮어쓰므로 돌리지 않는다. dev 서버는 플래너가 띄워 둔 3001을 읽기 전용으로만 쓰고 종료·재시작하지 않는다. 동작 확인은 플래너가 한다.",
+  "goal": "아티스트 목록 페이지 /artists를 구현한다. 발행된 아티스트를 이름순 카드로 보여주고(이름·다른 표기·구분·장르·요약·이미지), 빈 상태와 최소 문서에서도 깨지지 않으며, 카드는 /artists/{slug}로 링크한다.",
+  "context": "기능 스펙 원본은 feature_list/PAGE.json의 PAGE-003(steps 수정 금지). 검수 단계: 불필요(새 목록 페이지 하나, 공용 구조 변경 없음). PAGE-001(/genres)과 같은 구조를 따른다: src/sanity/queries/genres.ts(목록 쿼리·타입·getGenresList 패턴), src/components/genres/GenreCard·GenreList, src/app/(site)/genres/page.tsx. 갱신 방식은 확정: 웹훅 태그 재검증(src/sanity/lib/fetch.ts의 fetchWithTags). 웹훅 라우트(src/app/api/revalidate-tag/route.ts)는 이미 artist 타입을 허용하며 revalidateTag(type)을 호출하므로 쿼리 태그를 ['artist']로 달면 된다. 헤더 내비(src/lib/site.ts NAV_LINKS)에는 이미 /artists 링크가 있다.\n\n[스키마 확인 결과] artist(src/sanity/schemaTypes/artist.ts): name(필수), nameAlt, slug(필수), artistType(band→밴드, solo→솔로, duo→듀오, project→프로젝트, other→기타), summary(160자), image(hotspot, alt), genres(genre 참조 배열, strong, 비어 있을 수 있음), aiGenerated(필수). 이번 목록에서 쓰지 않는 필드(body, members, links, featuredAlbums, country 등)는 projection에 넣지 않는다.\n\n[구현 지침]\n(1) 쿼리: src/sanity/queries/artists.ts를 새로 만든다. 발행 문서만(draft 제외), slug가 있는 문서만, name 오름차순. genres는 ->로 풀어 name만(깨진 참조 null은 제거). 타입과 getArtistsList를 같은 파일에 둔다. tags는 ['artist'].\n(2) 컴포넌트: src/components/artists/ArtistCard.tsx, ArtistList.tsx. GenreCard·GenreList의 토큰 클래스·레이아웃(1열/2열/3열, 800·1024 기준)을 따르되 genres 컴포넌트를 import해 재사용하지는 않는다(공용화는 이번 범위 밖). artistType은 라벨 매핑을 컴포넌트 쪽 상수 한 곳에 둔다. 장르는 이름만 짧게 나열(링크 아님: 카드 전체가 하나의 링크이므로 중첩 링크 금지).\n(3) 페이지: src/app/(site)/genres/page.tsx와 같은 형태의 src/app/(site)/artists/page.tsx. metadata title은 'Artists — Wet Pillow Club' 형식(genres 페이지와 동일 패턴), description은 정렬 설명을 사실대로(이름순).\n(4) 빈 상태 문구: '아직 등록된 아티스트가 없습니다'. 이미지 없으면 bg-surface-hover 플레이스홀더. 이미지 alt가 비면 아티스트 이름.\n(5) 디자인: docs/design/README.md·DESIGN.md와 src/app/(site)/site.css 토큰만 사용, 색 코드 직접 사용 금지. 입력·본문 16px 이상, 메타 12px 이상, 터치 영역 44px 이상. docs/design/mockups/artist-list.html은 카드 구조 참고용이며 필터·정렬·통계·CSV·'Submit Dossier'·텔레메트리·가짜 문구·CDN은 가져오지 않는다. 필터와 페이지네이션은 이번 범위 밖이다.\n(6) 카드는 /artists/{slug}로 링크한다. 상세 페이지는 다음 작업(PAGE-004)이므로 지금은 404여도 된다.\n\n[검증] Cursor는 development 데이터셋의 실제 아티스트 문서로 /artists를 확인한다(문서가 없으면 빈 상태 확인까지만 하고 보고). 문서를 만들거나 고치지 않는다. 실행 중인 dev 서버(3001)는 읽기 전용으로만 쓰고 종료·재시작하지 않으며 npm run build는 돌리지 않는다. 검증은 npm run lint. 시각·반응형·웹훅 확인은 JW가 한다. JW 확인 절차를 5줄 이내로 result에 적는다. 이 타입을 읽는 GROQ 쿼리·컴포넌트 전수 목록을 result에 적는다.",
   "scope": {
     "in": [
-      "src/sanity/lib/fetch.ts의 fetchWithTags 분기와 JSDoc 문구"
+      "src/sanity/queries/artists.ts 신규(목록 쿼리·타입·getArtistsList)",
+      "src/components/artists/ 아래 ArtistCard·ArtistList 신규",
+      "src/app/(site)/artists/page.tsx 신규"
     ],
     "out": [
-      "src/sanity/queries/* 호출부 변경",
-      "프로덕션 캐시 정책 변경(tags, revalidate:false, 웹훅 라우트 src/app/api/revalidate-tag)",
+      "아티스트 상세 페이지·라우트, 앨범·아티클 페이지",
+      "필터·정렬 옵션·검색·페이지네이션",
+      "genres 컴포넌트·쿼리 수정 또는 공용화, 본문 렌더러 변경",
+      "스키마 파일 변경, Sanity 문서 직접 생성·수정·삭제, 쓰기 토큰, production 데이터셋 접근",
+      "웹훅 라우트·fetch 헬퍼·NAV_LINKS 수정",
       "새 패키지 설치, .env* 출력·커밋",
-      "Sanity 문서 생성·수정·삭제, production 데이터셋 접근",
       "개발 서버 종료·재시작, npm run build 실행",
       "AGENTS.md의 nextjs-agent-rules 블록 수정"
     ]
   },
   "done": [
-    "fetchWithTags가 NODE_ENV가 development일 때만 데이터 캐시를 끄고, 그 외 환경에서는 기존 옵션(tags, revalidate:false)이 그대로임을 코드로 확인했고 result에 어떤 옵션을 왜 골랐는지 기록됨",
-    "변경 파일이 src/sanity/lib/fetch.ts 하나뿐이고 호출부·웹훅 라우트는 바뀌지 않음(git diff --stat)",
-    "npm run lint 통과, result에 변경 요약·건너뛴 항목·git diff --stat이 있음"
+    "/artists가 발행된 아티스트를 이름순 카드로 보여주고 값이 있을 때만 다른 표기·구분 라벨·장르 이름·이미지를 표시하며, 빈 상태 문구와 이미지 없는 플레이스홀더가 구현됨",
+    "최소 아티스트(이름·슬러그만)와 깨진 장르 참조에서도 오류 없이 렌더되는 경로를 코드 읽기와 실제 요청으로 점검한 결과가 result에 있음",
+    "GROQ는 src/sanity/queries/artists.ts에만 있고 태그 'artist'를 달며 projection으로 필요한 필드만 가져옴",
+    "npm run lint 통과. result에 변경 요약·건너뛴 항목·GROQ/컴포넌트 전수 목록·git diff --stat·JW 확인 절차(5줄 이내)가 있음"
   ],
   "status": "done",
-  "result": "변경 요약: src/sanity/lib/fetch.ts의 fetchWithTags에서 process.env.NODE_ENV === 'development'일 때만 client.fetch(query, params, {cache: 'no-store'})로 조회하고, 그 외 환경은 기존 {next: {tags, revalidate: false}} 그대로 둔다. JSDoc 두 줄을 새 동작에 맞게 고쳤다. 옵션 선택 이유: Next 16 fetch 문서상 cache:'no-store'가 요청마다 원격 조회를 보장하는 옵션이다. 같은 문서에 {revalidate, cache:'no-store'} 충돌 조합은 둘 다 무시된다고 되어 있어 dev 분기에는 next 옵션(tags, revalidate)을 함께 넘기지 않았다. @sanity/client 타입(index.d.ts)에서 fetch 두 번째 옵션의 cache/next는 Next 타입이 있으면 RequestInit 형태로 열려 있어 {cache:'no-store'}가 유효하다. 호출부·웹훅 라우트는 변경 없음.\n건너뛴 항목: 없음.\n검증: npm run lint 통과(exit 0, 경고 출력 없음). npm run build·dev 서버 조작은 금지라 하지 않았다. 동작 확인(dev 3001에서 Publish 후 새로고침 반영)은 미확인(플래너 확인 대상).\ngit diff --stat: src/sanity/lib/fetch.ts 1개 파일 5 insertions, 1 deletion(+5/-1 수준). TASK.json은 이번 작업 전부터 수정 상태였고(T-021 교체분) 이번에 status/result만 갱신했다.\n리스크·참고(미반영): (1) Next dev의 serverComponentsHmrCache가 기본 켜져 있어 HMR 중에는 no-store도 캐시될 수 있으나 새로고침/네비게이션 시 비워진다고 문서에 있다. next.config 설정은 없고 범위 밖이라 건드리지 않았다. (2) dev 분기에서 tags가 빠지므로 dev에서는 revalidate-tag의 영향을 받지 않는다(의도된 동작). (3) 브라우저 캐시 비활성/강력 새로고침 시 dev에서는 cache-control:no-cache로 옵션이 모두 무시되어 원본 조회된다."
+  "result": "[플래너 검토 2026-12-02] 워커가 서버 부재로 미확인으로 둔 실요청을 플래너가 npm run build(실행 중인 dev 서버 없음 확인 후) + 별도 포트 next start로 확인: /artists 200, development에 아티스트 문서가 없어 빈 상태 문구만 확인됨(카드 렌더는 미확인), /genres 200 유지. 임시 서버는 종료함.\n\n변경 요약: PAGE-003 /artists 목록 구현. 신규 4파일 — src/sanity/queries/artists.ts(artistsListQuery·ArtistListItem·getArtistsList, tags=['artist'], draft 제외·slug 있음·name asc, genres[]->name 후 null 필터), src/components/artists/ArtistCard.tsx(ARTIST_TYPE_LABELS, 조건부 nameAlt·구분·장르 텍스트·요약·이미지/bg-surface-hover 플레이스홀더, /artists/{slug} 링크), ArtistList.tsx(빈 상태 '아직 등록된 아티스트가 없습니다', 1/2/3열 그리드), src/app/(site)/artists/page.tsx(metadata title absolute 'Artists — Wet Pillow Club', description 이름순).\n\n건너뛴 항목: 필터·정렬·페이지네이션·상세 페이지·genres 공용화·웹훅/NAV/스키마 변경(scope.out). 개발 서버 기동·npm run build·커밋/푸시 금지 준수.\n\n코드 경로 점검(최소 문서·깨진 장르): 선택 필드는 조건부 렌더; genres null/빈 배열·깨진 참조(-> null)는 getArtistsList에서 문자열만 남김; 이미지 asset 없으면 플레이스홀더, alt 비면 name. 실제 HTTP 요청 확인: 미확인 — 지시된 3001 서버가 꺼져 있었고 새로 띄우지 말라는 코디네이터 지시로 curl 미실시(플래너가 확인).\n\nGROQ(artist 읽는 쿼리 전수): src/sanity/queries/artists.ts → artistsListQuery 1건만.\n컴포넌트 전수: ArtistCard, ArtistList, app/(site)/artists/page.tsx.\n\n검증: npm run lint 통과(exit 0).\ngit diff --stat: TASK.json 30줄 변경; 미추적 신규 artists.ts(53)·ArtistCard.tsx(85)·ArtistList.tsx(23)·artists/page.tsx(28) 합 189줄.\n\nJW 확인 절차:\n1) Studio development에서 아티스트 0건/3건+ 발행 후 /artists 빈 상태·카드·이름순 확인\n2) nameAlt·artistType·genres·image·summary가 있을 때만 표시되는지, 최소(이름·슬러그)와 깨진 장르 참조 카드가 깨지지 않는지 확인\n3) 카드 클릭 → /artists/{slug}(상세 전 404 허용), 헤더 Artists 링크\n4) 390/800/1024/1440에서 열 수·가로 스크롤·터치 44px·본문 16·메타 12 확인\n5) 배포에서 artist 웹훅 재검증 반영은 production에서 별도 확인\n\n반박/리스크: GenreCard와 레이아웃·클래스가 거의 동일해 공용화가 자연스럽지만 scope.out이라 복제 유지. 카드에 구분 라벨과 장르가 같은 meta-timestamp 스타일이라 둘 다 있으면 계층이 약할 수 있음 — 상세(PAGE-004) 전에 디자인 조정이 필요하면 플래너 판단."
 }
