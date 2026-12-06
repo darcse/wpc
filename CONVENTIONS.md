@@ -26,6 +26,12 @@ stacks/sanity.md
 
 ---
 
+## 영역
+
+영역: 개인
+
+---
+
 ## 회고 등급
 
 회고 등급: standard
