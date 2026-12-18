@@ -1,0 +1,118 @@
+# 봇 쓰기 API (`POST /api/bot/documents`)
+
+헤르메스 봇이 아티스트·장르 문서를 JSON으로 보내면 서버가 검증·변환해 **development 데이터셋에 바로 발행**한다. 같은 `_type`·슬러그의 발행 문서가 있으면 보낸 필드만 갱신한다(BOT-001, T-023).
+
+코드: `src/app/api/bot/documents/route.ts`, `src/lib/bot/`
+
+## 환경변수 (`.env.local`, 서버 전용)
+
+| 이름 | 내용 |
+|------|------|
+| `BOT_WRITE_SECRET` | 봇 인증용 임의 문자열. 헤르메스 쪽에도 같은 값을 둔다. 예: `openssl rand -base64 32` |
+| `SANITY_API_WRITE_TOKEN` | Sanity API 토큰(Editor 권한). sanity.io/manage → API → Tokens |
+| `NEXT_PUBLIC_SANITY_DATASET` | `development`여야 동작한다 |
+
+`NEXT_PUBLIC_`을 붙이지 않는다. 값을 바꾸면 dev 서버가 다시 읽어야 반영된다.
+
+## 가드
+
+| 상황 | 응답 |
+|------|------|
+| dataset이 `development`가 아님, 시크릿 또는 토큰이 비어 있음 | 503 `{ok:false, message}` (쓰기 없음, 비밀 값 없음) |
+| `Authorization: Bearer <BOT_WRITE_SECRET>` 없음·불일치(상수 시간 비교) | 401 |
+| 본문 256KB 초과 | 413 |
+| JSON 오류·검증 실패 | 400 `{ok:false, errors:[{field, message}]}` (쓰기 없음) |
+| slug 없이 보냈는데 자동 슬러그가 이름이 다른 기존 발행 문서와 겹침 | 409 `{ok:false, message, existingId, slug}` (쓰기 없음) |
+| Sanity 쓰기 실패 | 502 |
+
+Vercel production 배포에도 라우트 파일은 올라가지만 dataset 가드 때문에 쓰기는 일어나지 않는다.
+
+## 요청
+
+```bash
+curl -X POST http://localhost:3000/api/bot/documents \
+  -H "Authorization: Bearer $BOT_WRITE_SECRET" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "type": "artist",
+    "data": {
+      "name": "Slowdive",
+      "slug": "slowdive",
+      "artistType": "band",
+      "summary": "영국 레딩 출신 슈게이즈 밴드",
+      "bodyMarkdown": "## 결성\n\n본문 …",
+      "genres": ["Shoegaze", "드림 팝"],
+      "country": "UK",
+      "activeFrom": 1989,
+      "links": [{"kind": "bandcamp", "url": "https://slowdive.bandcamp.com"}],
+      "sources": [{"title": "출처 제목", "url": "https://example.com"}],
+      "image": {"url": "https://example.com/slowdive.jpg", "alt": "Slowdive 공연 사진"}
+    }
+  }'
+```
+
+포트는 JW가 띄운 dev 서버 포트를 쓴다.
+
+## 응답
+
+```json
+{
+  "ok": true,
+  "action": "created",
+  "id": "Q0MtMdUhQJbOnGgzAh9pYB",
+  "slug": "slowdive",
+  "path": "/artists/slowdive",
+  "warnings": ["genres: '드림 팝' 장르를 찾지 못해 연결하지 않았습니다."]
+}
+```
+
+`action`은 `created` 또는 `updated`. 경고가 있어도 문서는 저장된 것이다.
+
+## 필드
+
+공통(artist·genre):
+
+| 필드 | 타입 | 규칙 |
+|------|------|------|
+| `name` | string | 필수 |
+| `nameAlt` | string | |
+| `slug` | string | 영문 소문자·숫자·하이픈, 96자 이내. upsert 기준. 없으면 `name`으로 생성하되, 이름에 한글 등 영문 외 문자가 있거나 슬러그가 96자를 넘으면 400(**한글 이름은 slug 필수**) |
+| `summary` | string | 160자 이내 |
+| `bodyMarkdown` | string | Studio AI 글쓰기와 같은 변환(`markdownToBodyBlocks`): h2/h3·목록·굵게·기울임·인용·링크. h1은 h2로, 표·이미지·코드 블록은 제거 |
+| `sources` | `[{title, url?}]` | title 필수, url은 http(s) |
+| `image` | `{url, alt?}` | url은 http(s). alt가 없으면 name |
+
+artist 전용:
+
+| 필드 | 타입 | 규칙 |
+|------|------|------|
+| `artistType` | string | `band` `solo` `duo` `project` `other` |
+| `genres` | string[] | 장르 이름 |
+| `country`, `city` | string | |
+| `activeFrom`, `activeTo` | number | 1900~2100 정수 |
+| `links` | `[{kind, url}]` | kind: `bandcamp` `website` `x` `instagram` `youtube` `other`, url은 http(s) |
+
+genre 전용:
+
+| 필드 | 타입 | 규칙 |
+|------|------|------|
+| `parentGenre` | string | 장르 이름 |
+| `relatedGenres` | string[] | 장르 이름 |
+
+`members`·`featuredAlbums`·`featuredArtists`·`featured`와 표에 없는 필드는 400으로 거절한다(Studio에서 입력).
+
+## 처리 규칙
+
+- **upsert**: 같은 `_type`·슬러그의 발행 문서가 있으면 그 문서에 보낸 필드만 `set`한다(보내지 않은 필드는 유지). 없으면 새로 발행한다. 배열 필드(sources·links·genres 등)는 보낸 값으로 통째로 바뀐다.
+- **자동 슬러그 보호**: slug를 보내지 않았을 때 같은 슬러그의 기존 문서가 있으면, 그 문서의 `name`·`nameAlt` 중 하나가 입력 `name`과 같을 때만(대소문자·앞뒤 공백 무시) 갱신하고 아니면 409. 기존 문서를 갱신하려면 slug를 명시한다.
+- `aiGenerated`는 항상 true로 저장된다.
+- 같은 슬러그의 `drafts.*` 문서는 건드리지 않고 경고만 돌려준다.
+- **장르 이름 해석**: 발행된 장르의 `name` 또는 `nameAlt`와 대소문자·앞뒤 공백 무시로 비교한다. 못 찾으면 만들지 않고 경고. 장르 문서가 자기 자신을 상위·관련 장르로 지정하면 제외하고 경고. 보낸 이름이 모두 해석 실패면 기존 값을 지우지 않는다(빈 배열을 보내면 비운다).
+- **이미지**: 서버가 내려받아 Sanity 에셋으로 올린다. http(s)만, 15초 타임아웃, 10MB 상한, `image/*`만. 리다이렉트는 최대 3번까지 직접 따라가며 매번 http(s)·localhost·사설 IP 리터럴을 검사해 거절한다(DNS 해석 결과는 검사하지 않음). 실패하면 이미지 없이 저장하고 경고(갱신이면 기존 이미지 유지).
+
+## 운영 전환 시 할 일
+
+1. 초안 모드: 발행 대신 `drafts.<id>`로 쓰도록 `src/lib/bot/upsert.ts`를 바꾸고, JW가 Studio에서 검토 후 발행한다.
+2. production 허용: `src/lib/bot/env.ts`의 dataset 가드를 바꾸기 전에 production 전용 토큰·시크릿을 새로 발급하고 Vercel 환경변수에만 둔다. development 토큰을 재사용하지 않는다.
+3. 이미지 SSRF: 서버가 외부에 노출되면 DNS 해석 결과까지 사설 주소 차단을 강화한다.
+4. 호출 빈도 제한(rate limit)과 요청 로그(비밀 제외)를 추가한다.

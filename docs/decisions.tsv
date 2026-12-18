@@ -1,0 +1,4 @@
+ID	날짜	내용	출처	결과	영향 대상
+D-001	2026-12-18	같은 새 슬러그로 동시 요청 시 문서 중복 생성 가능 — 봇 1개가 순차 호출하는 로컬 전용 경로라 결정적 id·createIfNotExists 도입을 미룸. 운영 전환(초안 모드·production) 때 재검토	codex 검수 T-023	보류	src/lib/bot/upsert.ts
+D-002	2026-12-18	Content-Length 없는 chunked 요청은 전체를 읽은 뒤 413 — 시크릿 인증 뒤의 로컬 봇 전용이라 스트림 누적 검사를 미룸	codex 검수 T-023	보류	src/app/api/bot/documents/route.ts
+D-003	2026-12-18	이미지 SSRF 중 리다이렉트 홉 검사는 반영하고, 공개 도메인이 사설 IP로 풀리는 DNS 우회 검증은 로컬 전용·시크릿 인증 전제로 미룸. production 공개 전 재검토	codex 검수 T-023	보류	src/lib/bot/image.ts
