@@ -22,11 +22,11 @@
 
 - `.env.local`에 `SANITY_API_WRITE_TOKEN`(Sanity 토큰 이름 `wpc-bot-dev`, Editor 권한)과 `BOT_WRITE_SECRET`이 있다. 값 출력 금지. Editor 토큰은 production에도 쓸 수 있으므로 `src/lib/bot/env.ts`의 dataset 가드를 약하게 만들지 않는다
 - dev 서버 포트는 3000(T-023 context의 3001은 오기)
-- development 데이터는 전부 테스트용: seed-test-artist-a~d, drafts.seed-test-artist-e, bot-test 장르·아티스트, 이미지 에셋 1개, Shoegaze22 장르, test 아티클. JW 승인으로 전부 삭제하기로 함(삭제 직전 목록을 JW에게 다시 보여주고 실행)
-- Sanity CLI는 `./node_modules/.bin/sanity`로 직접 실행(npx는 rtk가 npm run으로 바꿔 실패)
+- development 데이터셋은 2026-12-18 JW 승인으로 전부 삭제해 비어 있다(장르 0건). 헤르메스로 장르부터 채워야 아티스트 장르 연결이 된다
+- Sanity CLI는 `./node_modules/.bin/sanity`로 직접 실행(npx는 rtk가 npm run으로 바꿔 실패). 초안까지 보려면 `--api-version v2021-06-07`(기본 버전은 published만 조회)
 
 ## 다음 첫 액션
 
-1. development 문서 최종 목록 조회(`./node_modules/.bin/sanity documents query ... --dataset development`, drafts·이미지 에셋 포함) → JW 확인 → 삭제
-2. 헤르메스 스킬 작성(`~/.hermes/skills/` 아래): `http://localhost:3000/api/bot/documents`, `.env.local`의 BOT_WRITE_SECRET 읽기, slug 항상 명시, 장르 먼저 등록, 출처 필수·원문 복사·지어낸 인용 금지
-3. 헤르메스로 실제 장르·아티스트 채운 뒤 JW가 PAGE-003·BOT-001 확인 → passes 갱신 → PAGE-004(아티스트 상세) TASK 작성
+1. 헤르메스 스킬 작성(`~/.hermes/skills/` 아래, 기존 스킬 구조 먼저 확인): `http://localhost:3000/api/bot/documents`, `docs/bot-api.md` 기준 JSON, BOT_WRITE_SECRET은 wpc `.env.local`에서 읽기(값 출력 금지), slug 항상 명시, 장르 먼저 등록, 출처 필수·원문 장문 복사·지어낸 인용 금지, 응답 warnings·409 처리
+2. 헤르메스로 장르 몇 개 + 아티스트 10명 안팎(이미지 포함) 등록 → JW가 PAGE-003·BOT-001 확인 → passes 갱신
+3. 프론트 디자인 개편(JW 희망): 콘텐츠가 채워진 뒤, PAGE-004 전에 한다. `design-direction`(필요 시 `pick-prototype`)으로 방향 → 토큰·공통 레이아웃·기존 3페이지 적용 TASK → PAGE-004
