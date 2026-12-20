@@ -22,7 +22,7 @@
 
 ## 적용 스택 규칙
 
-stacks/sanity.md
+stacks/sanity.md, stacks/vercel.md
 
 ---
 
