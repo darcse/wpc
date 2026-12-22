@@ -39,12 +39,6 @@ stacks/sanity.md, stacks/vercel.md
 
 ---
 
-## 커밋 경로
-
-챗 모드에서 auto_commit 시 git add 대상: src public scripts (docs, feature_list, TASK.json은 항상 포함)
-
----
-
 ## 기술 스택
 
 - Framework: Next.js 16 (App Router), React 19, Tailwind CSS v4, TypeScript. Node.js `>=22.12`
@@ -116,13 +110,13 @@ wpc/
 
 ## 플래너(Claude Code) 규칙
 
-- 한 줄 수정 같은 작은 작업과 이 문서(`CONVENTIONS.md`) 수정은 직접 한다. 구현은 기본적으로 워커(Cursor 등)에게 넘긴다.
+- 한 줄 수정 같은 작은 작업과 이 문서(`CONVENTIONS.md`) 수정은 직접 한다. 구현은 기본적으로 워커에게 넘긴다.
 - 워커의 `result`는 자기 보고이므로 그대로 믿지 말고 직접 확인한다. 확인하지 못한 항목은 통과로 쓰지 않고 `미확인`과 이유를 적는다.
 - `passes`는 JW가 동작을 확인한 뒤에만 바꾸고, 저장 후 파일을 다시 읽어 확인한다.
 - 검증 결과를 남겨야 할 때는 `feedback.md`를 쓴다.
 - 별도 포트로 `next start`를 띄운 경우 끝나면 종료한다. JW가 켠 dev 서버는 건드리지 않는다.
 - 비밀값(`.env*`)·production 데이터가 걸리거나 force push·푸시된 이력 수정이 필요한 크리티컬 리스크가 있으면 먼저 묻는다.
-- 워커는 Orca 채팅형으로 플래너가 직접 띄운다(`worker-start --agent cursor --worktree current`). JW에게 전달을 맡기지 않는다.
+- 워커는 Orca 채팅형으로 플래너가 직접 띄운다(`worker-start --agent <에이전트> --worktree current`). JW에게 전달을 맡기지 않는다.
 - 검수 단계(선택): 플래너는 착수 전에 범위와 위험도를 판단하고, TASK를 쓸 때 JW에게 "검수 필요 여부와 이유"를 한 줄로 알린다. 아래 중 하나라도 해당하면 워커 완료 후 읽기 전용 검수자(Codex)를 한 번 더 둔다: 스키마 변경·데이터 이관 / 인증·권한·비밀값·웹훅 / 여러 타입이 함께 쓰는 공용 구조(본문 렌더러·쿼리 헬퍼·레이아웃) / 로컬에서 재현하기 어려운 캐시·재검증 동작. 검수자는 파일을 수정하지 않고 `파일:라인` 근거가 붙은 보고서만 낸다. 수정은 플래너가 워커에게 다시 보낸다. 플래너는 워커·검수자 보고를 diff로 확인한 뒤 JW에게 보고한다.
 
 ---
