@@ -3,6 +3,7 @@ import type {NextConfig} from 'next'
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID
 
 const nextConfig: NextConfig = {
+  distDir: process.env.BUILD_CHECK === 'true' ? '.next-buildcheck' : '.next',
   turbopack: {
     rules: {
       '*.css': {

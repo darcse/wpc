@@ -11,7 +11,7 @@
 
 이 절은 AGENTS.md·HARNESS.md와 충돌할 때 우선한다.
 
-- 검증 명령: 이 레포에는 `tsc`, `build:check`, `build:verify` 스크립트가 없다. `npm run lint`, `npm run build`를 쓴다(AGENTS.md의 `npm run build` 금지보다 우선). docs layer 작업은 빌드 검증을 요구하지 않는다. 워커 지시문의 검증도 이 두 명령이다.
+- 검증 명령: 이 레포에는 `tsc`, `build:verify` 스크립트가 없다. `npm run lint`, `npm run build:check`를 쓴다(`.next-buildcheck`에 빌드해 개발 서버의 `.next`를 덮지 않는다). docs layer 작업은 빌드 검증을 요구하지 않는다. 워커 지시문의 검증도 이 두 명령이다.
 - 커밋 메시지는 `feat|fix|chore|docs(T-NNN 또는 범위): 요약` 형식이다(시각 접두사 없음).
 - 이 프로젝트는 Sanity를 쓴다. HARNESS.md의 SQL·`docs/sql/` 규칙은 해당 없다.
 - TASK.json에는 `layer`·`dataset` 필드가 있다(아래 "TASK.json 확장 필드").
@@ -96,7 +96,7 @@ wpc/
 - 디자인: 기준은 `docs/design/README.md`·`DESIGN.md`. 색은 `src/app/(site)/site.css` 토큰에만 정의하고 컴포넌트에 색 코드를 직접 쓰지 않는다. `docs/design/mockups`의 가짜 문구·제외 요소·CDN 링크는 가져오지 않는다.
 - UI: `window.confirm/alert/prompt` 금지(인라인 확인 UI). 입력·본문 16px 이상, 메타·라벨 12px 이상, 터치 영역 44px 이상, 핀치 확대 허용. 반응형 확인 폭 390 / 800 / 1024 / 1440.
 - 비밀값: `.env*` 출력·커밋 금지, 서버 전용 키에 `NEXT_PUBLIC_` 금지, 환경변수 전체 출력 금지. 셸 환경변수 전체를 출력하는 명령(env, printenv, set, export -p 등)과 process.env 전체 출력·로깅을 쓰지 않는다. 비밀 변수는 존재 여부와 길이만 확인한다. 값이 출력된 사실을 알게 되면 즉시 result에 보고하고 키 폐기·재발급을 안내한다.
-- 검증 명령은 `npm run build`, `npm run lint`뿐이다(`tsc`, `build:verify` 없음).
+- 검증 명령은 `npm run build:check`, `npm run lint`뿐이다(`tsc`, `build:verify` 없음).
 - Next.js 16은 학습 지식과 다를 수 있으므로 코드 작성 전 `node_modules/next/dist/docs/`를 확인한다.
 
 ---
