@@ -7,8 +7,8 @@ export const AI_DISCLAIMER =
   '이 사이트의 콘텐츠는 AI의 도움을 받아 작성되며 사실과 다른 내용이 있을 수 있습니다'
 
 export const NAV_LINKS = [
-  {href: '/genres', label: 'Genres'},
-  {href: '/artists', label: 'Artists'},
-  {href: '/albums', label: 'Albums'},
-  {href: '/articles', label: 'Articles'},
+  {href: '/genres', label: '장르'},
+  {href: '/artists', label: '아티스트'},
+  {href: '/albums', label: '앨범'},
+  {href: '/articles', label: '글'},
 ] as const

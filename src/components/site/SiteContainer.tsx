@@ -1,7 +1,7 @@
 import type {ReactNode} from 'react'
 
 /**
- * Shared content width for site pages (72rem / ~1152px).
+ * Shared content width for site pages (1240px content + 24px side padding).
  * Padding matches header margin tokens.
  */
 export function SiteContainer({
@@ -13,7 +13,7 @@ export function SiteContainer({
 }) {
   return (
     <div
-      className={`mx-auto w-full max-w-6xl px-margin-mobile md:px-gutter ${className}`.trim()}
+      className={`mx-auto w-full max-w-site px-margin-mobile md:px-gutter ${className}`.trim()}
     >
       {children}
     </div>

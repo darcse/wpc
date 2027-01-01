@@ -19,6 +19,7 @@
     "@sanity/vision": "^5.31.2",
     "next": "16.4.5",
     "next-sanity": "^13.4.0",
+    "pretendard": "1.3.9",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "sanity": "^5.31.2",

@@ -26,16 +26,16 @@ function GenreLinkSection({
     <section aria-labelledby={id} className="space-y-space-sm">
       <h2
         id={id}
-        className="font-mono text-meta-badge uppercase tracking-widest text-text-subtle"
+        className="text-meta-code text-text-muted"
       >
         {title}
       </h2>
       <ul className="flex flex-wrap gap-space-sm">
         {genres.map((genre) => (
-          <li key={genre._id}>
+          <li key={genre._id} className="min-w-0 max-w-full">
             <Link
               href={`/genres/${genre.slug}`}
-              className={`inline-flex min-h-11 items-center border border-border bg-surface px-space-md text-body-md text-text transition-colors hover:bg-surface-hover hover:text-accent ${focusClassName}`}
+              className={`inline-flex min-h-11 max-w-full items-center rounded-md border border-border bg-surface px-space-md text-body-md text-text transition-colors duration-200 hover:bg-surface-hover hover:text-accent ${focusClassName}`}
             >
               {genre.name}
             </Link>
@@ -77,38 +77,33 @@ export function GenreDetail({
       <div className="space-y-space-lg">
         <Link
           href="/genres"
-          className={`inline-flex min-h-11 items-center font-mono text-meta-code text-text-muted transition-colors hover:text-accent ${focusClassName}`}
+          className={`inline-flex min-h-11 min-w-11 items-center text-meta-code text-text-muted transition-colors duration-200 hover:text-accent ${focusClassName}`}
         >
-          ← Genres
+          ← 장르
         </Link>
 
         <header className="max-w-3xl space-y-space-md">
-          <div className="flex flex-wrap items-center gap-space-sm">
-            <p className="font-mono text-meta-badge uppercase tracking-widest text-accent">
-              Genre
+          {genre.aiGenerated ? (
+            <p className="inline-flex rounded-md border border-border bg-surface px-space-sm text-meta-badge text-text-muted">
+              AI 작성
             </p>
-            {genre.aiGenerated ? (
-              <p className="border border-border bg-surface px-space-sm font-mono text-meta-badge text-text-muted">
-                AI 작성
-              </p>
-            ) : null}
-          </div>
+          ) : null}
           <h1 className="break-words font-display text-headline-lg-mobile text-text md:text-headline-lg">
             {genre.name}
           </h1>
           {genre.nameAlt ? (
-            <p className="break-words font-mono text-meta-code text-text-muted">
+            <p className="break-words text-meta-code text-text-muted">
               {genre.nameAlt}
             </p>
           ) : null}
           {genre.summary ? (
-            <p className="text-body-lg text-text-muted">{genre.summary}</p>
+            <p className="break-words text-body-lg text-text-muted">{genre.summary}</p>
           ) : null}
         </header>
       </div>
 
       {imageUrl ? (
-        <div className="relative aspect-[3/2] w-full max-w-3xl overflow-hidden border border-border bg-surface-canvas">
+        <div className="relative aspect-[3/2] w-full max-w-3xl overflow-hidden rounded-sm border border-border bg-surface-canvas">
           <Image
             src={imageUrl}
             alt={genre.image?.alt?.trim() || genre.name}

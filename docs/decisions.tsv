@@ -5,3 +5,7 @@ D-003	2026-12-18	이미지 SSRF 중 리다이렉트 홉 검사는 반영하고, 
 D-004	2027-01-01	디자인 방향을 앨범 커버 중심 다크 화면(proposals/myaudio-ref)으로 확정. 메인 항목 구성은 나중에 조정	JW	확정	docs/design/DESIGN.md
 D-005	2027-01-01	슈게이즈·드림 팝과 동떨어진 아티스트·장르(Michael Jackson, Oasis, ZARD, Blur 등)는 제외. development에서 아티스트 27팀 삭제(백업 docs/backups/270101_removed-artists.json). Sonic Youth·Slint·Bauhaus는 남김. 장르 문서는 아직 정리 안 함	JW	확정	Sanity artist·genre, 메인
 D-006	2027-01-01	동떨어진 아티스트·앨범·장르를 관리자와 헤르메스에서 제외하는 기능은 나중에 만든다. 플래너 제안: 삭제 대신 숨기기, 목록 읽기·숨기기·되돌리기 API + Studio 스위치, 헤르메스는 후보만 고르고 JW가 승인	JW	보류	src/app/api/bot, artist·genre·album 스키마, wpc-push 스킬
+D-007	2027-01-01	동떨어진 장르 문서(아티스트 0팀인 장르 20개 포함)는 지우지 않고 그대로 두며, D-006의 숨기기 기능을 만들 때 숨김으로 처리한다. Rock·Punk Rock 등은 남는 장르의 상위라 삭제하면 연결이 끊긴다	JW	확정	Sanity genre, D-006 숨기기 기능
+D-008	2027-01-01	/studio를 열 때 공개 사이트 서체 2개를 미리 받는 현상(루트 not-found가 SiteShell을 불러옴). T-024 이전부터 있던 구조이고 Studio 화면에 적용되지는 않아 미룸. 고치려면 404 화면의 레이아웃 구조를 나눠야 함	codex 검수 T-024	보류	src/app/not-found.tsx
+D-009	2027-01-01	본문 문장 속 링크의 터치 영역 44px 요구는 거절. 글줄 안 링크는 줄 높이를 따르며 44px로 키우면 줄 간격이 깨진다(메뉴·버튼은 44px 유지)	codex 검수 T-024	거절	src/components/genres/GenreBody.tsx
+D-010	2027-01-01	700.5px처럼 소수점 폭에서 열 수가 1px 늦게 바뀌는 지적은 거절. 화면이 깨지지 않고 확인 폭(390·800·1024·1440)에 영향이 없음	codex 검수 T-024	거절	GenreList.tsx, ArtistList.tsx

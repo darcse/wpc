@@ -41,12 +41,12 @@ const components: PortableTextComponents = {
     ),
     h1: () => null,
     h2: ({children}) => (
-      <h2 className="pt-space-md font-display text-headline-sm text-text">
+      <h2 className="pt-space-md font-sans text-headline-sm font-semibold text-text">
         {children}
       </h2>
     ),
     h3: ({children}) => (
-      <h3 className="pt-space-sm font-display text-title-editorial text-text">
+      <h3 className="pt-space-sm font-sans text-title-editorial font-semibold text-text">
         {children}
       </h3>
     ),
@@ -69,7 +69,7 @@ const components: PortableTextComponents = {
     ),
   },
   marks: {
-    strong: ({children}) => <strong className="font-bold">{children}</strong>,
+    strong: ({children}) => <strong className="font-semibold">{children}</strong>,
     em: ({children}) => <em className="italic">{children}</em>,
     link: ({children, value}) => {
       const href = (value as ExternalLinkMark | undefined)?.href
@@ -117,7 +117,7 @@ const components: PortableTextComponents = {
             width={width}
             height={height}
             sizes="(max-width: 768px) 100vw, 768px"
-            className="h-auto w-full border border-border"
+            className="h-auto w-full rounded-sm border border-border"
           />
         </figure>
       )

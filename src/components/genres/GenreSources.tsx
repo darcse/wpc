@@ -10,7 +10,7 @@ export function GenreSources({sources}: {sources: Source[]}) {
     <section aria-labelledby="genre-sources" className="space-y-space-md">
       <h2
         id="genre-sources"
-        className="font-mono text-meta-badge uppercase tracking-widest text-text-subtle"
+        className="text-meta-code text-text-muted"
       >
         출처
       </h2>
