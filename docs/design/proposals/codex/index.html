@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wet Pillow Club</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,600;0,700;1,900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{--paper:#fff;--surface:#eff2fc;--ink:#101938;--muted:#485473;--accent:#253ac1;--light:#96e3ee;--latin:'DM Sans',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 'Noto Sans KR',sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.025em}
+a,button{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
+button,input{font:inherit;letter-spacing:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+a:hover,button:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;box-shadow:0 0 0 4px var(--paper)}
+[hidden]{display:none!important}
+.wrap{width:min(87%,1240px);margin:auto}
+header,.tools,nav,.logo,.row,.path,.choices{display:flex;align-items:center}
+header,.row{justify-content:space-between}
+header{min-height:92px;position:relative;z-index:2}
+.logo{font:italic 900 clamp(24px,2.3vw,34px)/1 var(--latin);letter-spacing:-.075em;gap:10px}
+.mark{width:1.3em;transform:skew(-16deg)}
+nav{gap:clamp(20px,3.4vw,54px);font:600 17px var(--latin);letter-spacing:-.03em}
+nav [aria-current],.path a,.choices a,.textlink{color:var(--accent)}
+.tools button,.close{width:46px;justify-content:center}
+.menu{display:none}
+h1,h2,h3,p,blockquote,figure,dl,dd{margin:0}
+h1,h2,h3{letter-spacing:-.055em;line-height:1.28}
+h2{font-size:clamp(26px,2.5vw,36px)}
+h3{font-size:23px}
+.cover,.record{position:relative;overflow:hidden;isolation:isolate;background:var(--ink);color:var(--paper)}
+.print{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.cover:after,.record:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--ink) 78%,transparent) 43%,transparent 72%);opacity:.94}
+.cover .wrap{min-height:clamp(500px,41vw,680px);display:flex;align-items:center}
+.copy{width:53%;padding:58px 0}
+.kicker{display:flex;align-items:center;gap:12px;font-weight:500;font-size:15px}
+.kicker:before{content:"";width:32px;border-top:3px solid var(--light)}
+.cover h1{font-size:clamp(44px,4.75vw,74px);line-height:1.17;margin:24px 0;letter-spacing:-.075em}
+.cover p{font-size:18px;max-width:25em}
+.read{margin-top:32px;border-bottom:2px solid;gap:20px;font-weight:700}
+.band{background:var(--surface)}
+.tree{display:grid;grid-template-columns:1fr 2fr;align-items:center;padding:56px 0;gap:24px}
+.tree p,.small,dt,footer,figcaption{color:var(--muted);font-size:15px}
+.tree p{margin-top:8px}
+.branch{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;font:600 clamp(16px,1.5vw,23px) var(--latin);letter-spacing:-.04em}
+.line{border-top:2px solid var(--muted);margin:0 15px;opacity:.6}
+.branch a{background:var(--accent);color:var(--paper);padding:14px 27px;border-radius:50%}
+.stack{display:grid;gap:8px}
+.section{padding:76px 0}
+.grid,.names,.columns,.profile{display:grid;gap:28px;margin-top:30px}
+.names{grid-template-columns:repeat(2,1fr);gap:0 60px}
+.names>*{display:flex;align-items:center;gap:18px;padding:17px 0;font:600 clamp(21px,2.1vw,32px)/1.2 var(--latin);letter-spacing:-.045em}
+.names small{margin-left:auto;font-size:14px;color:var(--muted);letter-spacing:0}
+.names i{width:56px;flex:none;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(ellipse at 20% 80%,var(--accent) 0 4px,var(--light) 6px 9px);transform:rotate(var(--turn,0deg))}
+.names>:nth-child(2){--turn:85deg}
+.names>:nth-child(3){--turn:165deg}
+.names>:nth-child(4){--turn:230deg}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.record{aspect-ratio:1;display:flex;align-items:end;padding:8%;font:italic 900 clamp(24px,3vw,52px)/.95 var(--latin);letter-spacing:-.055em}
+.record:after{background:linear-gradient(transparent 10%,var(--ink) 78%)}
+.record .print{transform:rotate(var(--turn)) scale(1.55)}
+figure:nth-child(1){--turn:10deg}
+figure:nth-child(2){--turn:152deg;--accent:var(--muted)}
+figure:nth-child(3){--turn:280deg;--light:var(--paper)}
+figure:nth-child(4){--turn:65deg;--accent:var(--ink)}
+figcaption{padding-top:14px}
+figcaption b{display:block;color:var(--ink);font:700 21px var(--latin);letter-spacing:-.04em}
+.columns{grid-template-columns:repeat(3,1fr);gap:42px}
+.columns p{margin-top:14px;color:var(--muted)}
+footer{padding:44px 0;font-size:14px}
+footer strong{display:block;color:var(--ink);font:italic 900 22px var(--latin);letter-spacing:-.06em;margin-bottom:12px}
+.path,.choices{gap:8px 22px;flex-wrap:wrap;font-size:15px;font-weight:600}
+.path{padding-top:22px}
+.intro{padding:40px 0 64px}
+.intro h1{font:700 clamp(50px,7vw,108px)/.99 var(--latin);letter-spacing:-.075em;text-wrap:balance}
+.intro h1 span{display:block;font:700 24px 'Noto Sans KR',sans-serif;letter-spacing:-.05em;margin:14px 0}
+.intro p{font-size:clamp(19px,1.7vw,25px);max-width:34em;margin-top:26px;line-height:1.65}
+.profile{grid-template-columns:repeat(4,max-content);gap:16px 60px}
+dd{font-weight:600}
+.spread{display:grid;grid-template-columns:minmax(0,680px) minmax(240px,320px);justify-content:space-between;gap:8%}
+article{font-size:18px;line-height:1.95}
+article p,article ul{margin:20px 0}
+article ul{padding-left:1.3em}
+article h3{margin-top:44px}
+blockquote{margin:36px 0;border-left:5px solid var(--accent);padding-left:24px;font:600 25px/1.4 var(--latin)}
+blockquote a{display:flex;width:fit-content;font-size:15px;color:var(--accent)}
+aside h2,.sources h2{font-size:23px;margin-bottom:20px}
+aside h2:not(:first-child){margin-top:38px}
+aside dd{margin-bottom:16px}
+aside a,.sources a{display:flex;width:fit-content;color:var(--accent);font-weight:600}
+.sources{padding:50px 0}
+dialog{border:0;background:var(--paper);color:var(--ink);width:min(580px,92%);padding:28px}
+dialog::backdrop{background:var(--ink);opacity:.65}
+input{width:100%;border:2px solid var(--ink);padding:12px;margin:18px 0}
+#results>*{display:flex;align-items:center;min-height:48px}
+#results a{color:var(--accent);font-weight:700}
+@media(max-width:900px){
+.wrap{width:90%}
+header{min-height:72px}
+.menu{display:flex}
+nav{display:none;position:absolute;inset:100% -5.55% auto;background:var(--paper);padding:0 5% 18px;gap:0}
+nav.open{display:grid}
+.tree,.spread{grid-template-columns:1fr;gap:30px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.names{grid-template-columns:1fr}
+.columns{grid-template-columns:1fr;gap:36px}
+.cover:after{background:linear-gradient(90deg,var(--ink) 12%,color-mix(in srgb,var(--ink) 77%,transparent) 65%,transparent)}
+.copy{width:74%}
+.profile{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+.logo{font-size:22px;gap:6px}
+.cover .wrap{min-height:540px;align-items:end}
+.cover .print{height:80%;width:170%;left:-64%}
+.cover:after{background:linear-gradient(transparent 8%,var(--ink) 53%);opacity:1}
+.copy{width:100%;padding:180px 0 38px}
+.cover h1{font-size:clamp(34px,10.7vw,52px);margin:16px 0}
+.cover p{font-size:16px}
+.read{margin-top:18px}
+.section,.tree{padding:42px 0}
+.branch{grid-template-columns:1fr;justify-items:start;gap:8px;font-size:18px}
+.line{border-left:2px solid;height:16px}
+.stack{display:flex;gap:24px}
+.branch a{padding:10px 22px}
+.grid{gap:28px 14px}
+.names>*{gap:10px;font-size:19px}
+.names i{width:38px}
+.names small{font-size:12px}
+figcaption{font-size:13px}
+figcaption b{font-size:18px}
+article{font-size:17px}
+.intro{padding:24px 0 42px}
+.profile{gap:16px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14 6"/></filter>
+<filter id="grain"><feTurbulence baseFrequency=".51" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<g id="guitar">
+<path fill="var(--light)" d="M-590 -90Q-470 -400 -170 -244T200 -231Q420 -358 347 -219Q194 -114 237 -30Q162 125 378 176Q450 232 277 248Q142 258 75 206Q-12 147 -172 252Q-530 445 -590 110Z"/>
+<path fill="var(--accent)" d="M-354 -110Q-200 -303 124 -143L205 104Q-5 186 -208 133Z"/>
+<rect x="100" y="-82" width="1100" height="164" fill="var(--ink)"/>
+<path d="M160 -82v164m60 0V-82m68 0v164m76 0V-82m84 0v164m94 0V-82m104 0v164m115 0V-82" stroke="var(--light)" stroke-width="9"/>
+<rect x="-280" y="-110" width="58" height="220" rx="23" fill="var(--ink)"/>
+<rect x="-65" y="-105" width="65" height="210" rx="20" fill="var(--paper)"/>
+<circle cx="-187" cy="184" r="30" fill="var(--ink)"/>
+<path d="M-395 -59H980M-395 -36H980M-395 -12H980M-395 12H980M-395 36H980M-395 59H980" stroke="var(--paper)" stroke-width="4"/>
+</g>
+<symbol id="art" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice">
+<rect width="1440" height="600" fill="var(--accent)"/>
+<g transform="translate(974 364) rotate(-32) scale(1.24)">
+<use href="#guitar" filter="url(#blur)"/>
+<use href="#guitar" transform="translate(0 -39)" opacity=".32" filter="url(#blur)"/>
+<use href="#guitar" opacity=".21"/>
+</g>
+<path d="M0 0H840L465 600H0Z" fill="var(--ink)" filter="url(#blur)" opacity=".53"/>
+<rect width="1440" height="600" filter="url(#grain)" opacity=".42" style="mix-blend-mode:overlay"/>
+</symbol>
+</defs>
+</svg>
+<header class="wrap">
+<a class="logo" href="#home"><svg class="mark" viewBox="0 0 50 38" aria-hidden="true"><path d="M3 7Q13 1 24 7T47 7M3 18Q13 12 24 18T47 18M3 29Q13 23 24 29T47 29" fill="none" stroke="var(--accent)" stroke-width="7"/></svg>Wet Pillow Club</a>
+<div class="tools" style="order:2">
+<button id="search" aria-label="검색"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg></button>
+<button class="menu" aria-label="메뉴" aria-controls="nav" aria-expanded="false"><svg width="24" height="24" stroke="currentColor" stroke-width="2"><path d="M1 7h22M1 16h22"/></svg></button>
+</div>
+<nav id="nav" aria-label="주 메뉴"><a href="#genre">Genres</a><a href="#artist">Artists</a><a href="#albums">Albums</a><a href="#articles">Articles</a></nav>
+</header>
+<main>
+<div id="home">
+<section class="cover">
+<svg class="print" aria-hidden="true"><use href="#art" width="100%" height="100%"/></svg>
+<div class="wrap"><div class="copy">
+<div class="kicker">커버 스토리</div>
+<h1>기타가 번지는 밤,<br>슈게이즈를 듣다</h1>
+<p>목소리는 멀리서 들리고 기타는 귓가를 가득 채운다. 마이 블러디 발렌타인과 슬로다이브의 소리를 따라 슈게이즈에 입문한다.</p>
+<a class="read" href="#genre">슈게이즈 읽기</a>
+</div></div>
+</section>
+<section class="band"><div class="wrap tree">
+<div><h2>장르 계보</h2><p>슈게이즈에서 갈라져 나온 소리들</p></div>
+<div class="branch"><span>Alternative Rock</span><span class="line"></span><a href="#genre">Shoegaze</a><span class="line"></span><div class="stack"><span>Nu Gaze</span><span>Blackgaze</span></div></div>
+</div></section>
+<section class="wrap section"><h2>아티스트</h2><div class="names" data-names></div></section>
+<section class="band" id="albums"><div class="wrap section"><h2>앨범 아카이브</h2><div class="grid" data-records></div></div></section>
+<section id="articles" class="wrap section"><h2>최근 글</h2><div class="columns">
+<div><h3>《Loveless》에서 목소리를 찾는 법</h3><p>기타와 노래가 같은 높이에서 만날 때, 귀에 남는 것은 무엇일까.</p></div>
+<div><h3>슬로다이브가 남긴 여백</h3><p>《Souvlaki》의 긴 잔향을 따라 한 음이 사라지는 순간까지 들어본다.</p></div>
+<div><h3>드림 팝과 슈게이즈 사이</h3><p>콕토 트윈스와 러시를 나란히 놓고 두 장르의 접점을 짚는다.</p></div>
+</div></section>
+</div>
+<div id="genre" hidden>
+<div class="band"><div class="wrap">
+<div class="path"><a href="#home">홈</a>Genres</div>
+<div class="intro"><h1>Shoegaze<span>슈게이즈</span></h1>
+<p>여러 겹의 기타 사이로 목소리가 스며드는 록 음악. 1980년대 후반 영국에서 자라나 1990년대 초에 뚜렷한 모습을 갖췄다.</p>
+<div class="choices"><a href="#bands">대표 아티스트</a><a href="#canonical">대표 앨범</a><a href="#genre-sources">출처</a></div>
+</div></div></div>
+<div class="wrap section spread">
+<article>
+<h2>기타가 번지는 밤, 슈게이즈를 듣다</h2>
+<p>노래를 따라 부르려다가 어느새 기타 선율을 흥얼거리게 된다. 슈게이즈에서는 반주와 노래의 경계가 자주 흐려진다. 기타 한 대가 낸 음이 사라지기 전에 다음 소리가 그 위에 쌓이고, 목소리는 그 틈에서 들린다.</p>
+<h3>발끝을 내려다보는 사람들</h3>
+<p>슈게이즈라는 이름은 무대에서 발밑을 내려다보며 연주하는 모습과 연결된다. 기타 소리를 바꾸는 이펙트 페달이 발치에 놓여 있었다. 영국 음악지에서 쓰이기 시작한 이 이름은 이후 다양한 밴드를 아우르게 됐다.</p>
+<blockquote lang="en">“Shoegaze Music: 17 Songs That Chart the Genre’s History—and Its Future”<a href="https://www.berklee.edu/news/berklee-now/do-you-shoegaze-primer-underground-genre" lang="ko">버클리 음악대학 기사의 제목</a></blockquote>
+<h3>두 장의 음반으로 듣기</h3>
+<ul><li><strong>마이 블러디 발렌타인, 《Loveless》</strong><br>기타의 음높이가 살짝 흔들릴 때 보컬이 어디에서 들리는지 따라가 본다.</li>
+<li><strong>슬로다이브, 《Souvlaki》</strong><br>노래가 잠시 비는 자리에 기타의 잔향이 얼마나 길게 머무는지 들어본다.</li></ul>
+</article>
+<aside><h2>장르 계보</h2><dl><dt>상위 장르</dt><dd>Alternative Rock</dd><dt>하위 장르</dt><dd>Nu Gaze<br>Blackgaze</dd><dt>관련 장르</dt><dd>Dream Pop<br>Noise Rock<br>Indie Rock</dd></dl></aside>
+</div>
+<section class="band" id="bands"><div class="wrap section"><h2>대표 아티스트</h2><div class="names" data-names></div></div></section>
+<section class="wrap section" id="canonical"><h2>대표 앨범</h2><div class="grid" data-records></div></section>
+<section class="wrap sources" id="genre-sources"><h2>출처</h2>
+<a href="https://www.berklee.edu/news/berklee-now/do-you-shoegaze-primer-underground-genre">Berklee, Shoegaze Music</a>
+<a href="https://en.wikipedia.org/wiki/Shoegaze">Wikipedia, Shoegaze</a></section>
+</div>
+<div id="artist" hidden>
+<div class="band"><div class="wrap">
+<div class="path"><a href="#home">홈</a><a href="#genre">Shoegaze</a>Artists</div>
+<div class="intro"><h1>My Bloody Valentine<span>마이 블러디 발렌타인</span></h1>
+<p>아일랜드 더블린에서 결성된 밴드. 음높이가 휘어지는 기타와 나지막한 노래를 겹쳐 슈게이즈의 소리를 빚었다.</p>
+<dl class="profile"><div><dt>형태</dt><dd>밴드</dd></div><div><dt>국가</dt><dd>Ireland</dd></div><div><dt>도시</dt><dd>Dublin</dd></div><div><dt>활동 연도</dt><dd>1983년부터 (휴지기 포함)</dd></div></dl>
+</div></div></div>
+<div class="wrap section spread">
+<article><h2>흔들리는 음의 윤곽</h2>
+<p>케빈 실즈와 콜름 오코식은 1983년 더블린에서 마이 블러디 발렌타인을 시작했다. 이후 데비 구지와 빌린다 부처가 합류했다. 1988년 첫 정규 앨범 《Isn’t Anything》에서 네 사람의 연주는 거친 기타 소리와 부드러운 선율 사이를 오간다.</p>
+<h3>《Loveless》의 기타</h3>
+<p>실즈는 기타 줄을 치면서 트레몰로 암을 움직여 음높이를 흔들었다. 한 음이 다음 음으로 미끄러지는 듯한 이 연주가 1991년 발표한 《Loveless》 곳곳에 남아 있다.</p>
+<p>오랜 공백 뒤 밴드는 다시 무대에 올랐다. 2013년에는 세 번째 정규 앨범 《m b v》를 발표했다.</p>
+<div class="choices"><a href="#disc">디스코그래피 보기</a><a href="#artist-sources">출처 보기</a></div>
+</article>
+<aside><h2>멤버</h2><dl><dt>Kevin Shields</dt><dd>기타, 보컬</dd><dt>Bilinda Butcher</dt><dd>보컬, 기타</dd><dt>Debbie Googe</dt><dd>베이스</dd><dt>Colm Ó Cíosóig</dt><dd>드럼</dd></dl>
+<h2>장르</h2><a href="#genre">Shoegaze</a>
+<h2>외부 링크</h2><a href="https://mybloodyvalentine.org/">공식 사이트</a><a href="https://www.dominomusic.com/artists/my-bloody-valentine">Domino Records</a></aside>
+</div>
+<section class="band" id="disc"><div class="wrap section"><h2>디스코그래피</h2><p class="small">정규 앨범</p><div class="grid" data-records></div></div></section>
+<section class="wrap sources" id="artist-sources"><h2>출처</h2>
+<a href="https://en.wikipedia.org/wiki/My_Bloody_Valentine_(band)">Wikipedia, My Bloody Valentine</a>
+<a href="https://en.wikipedia.org/wiki/Loveless_(album)">Wikipedia, Loveless</a></section>
+</div>
+</main>
+<footer class="band"><div class="wrap"><strong>Wet Pillow Club</strong>이 사이트의 콘텐츠는 AI의 도움을 받아 작성되며 사실과 다른 내용이 있을 수 있습니다</div></footer>
+<dialog aria-labelledby="title"><div class="row"><h2 id="title">아카이브 검색</h2><button class="close" aria-label="닫기">닫기</button></div>
+<input type="search" placeholder="장르, 아티스트, 앨범, 글" aria-label="검색어" autofocus><div id="results" aria-live="polite"></div></dialog>
+<script>
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
+const artists=['My Bloody Valentine','Slowdive','Ride','Lush']
+const albums=[['Loveless',1991],['Souvlaki',1993],['Nowhere',1990],['Spooky',1992]]
+all('[data-names]').forEach(el=>el.innerHTML=artists.map((name,i)=>{
+ const tag=i?'div':'a'
+ return '<'+tag+(i?'':' href="#artist"')+'><i aria-hidden="true"></i>'+name+'<small>'+['Dublin','Reading','Oxford','London'][i]+'</small></'+tag+'>'
+}).join(''))
+all('[data-records]').forEach(el=>{
+ const solo=el.closest('#disc')
+ const list=solo?[['Isn’t Anything',1988],albums[0],['m b v',2013]]:albums
+ el.innerHTML=list.map(([title,year],i)=>`<figure><div class="record" aria-hidden="true"><svg class="print"><use href="#art" width="100%" height="100%"/></svg>${title}</div><figcaption><b>${title}</b>${solo?'':artists[i]+'<br>'}${year}</figcaption></figure>`).join('')
+})
+const menu=$('.menu'),nav=$('nav'),dialog=$('dialog'),input=$('input')
+function toggle(open){
+ nav.classList.toggle('open',open)
+ menu.setAttribute('aria-expanded',String(open))
+}
+menu.onclick=()=>{
+ const open=!nav.classList.contains('open')
+ toggle(open)
+ if(open)nav.querySelector('a').focus()
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}})
+function route(){
+ const el=document.getElementById(location.hash.slice(1))||$('#home')
+ const page=el.closest('main > div')||$('#home')
+ all('main > div').forEach(p=>p.hidden=p!==page)
+ all('nav a').forEach(a=>{a.removeAttribute('aria-current');if(a.hash==='#'+page.id||a.hash==='#'+el.id)a.setAttribute('aria-current','page')})
+ document.title=page.id==='home'?'Wet Pillow Club':page.querySelector('h1').firstChild.textContent+' | Wet Pillow Club'
+ const heading=el.querySelector('h1,h2')||page.querySelector('h1')
+ heading.tabIndex=-1
+ heading.focus({preventScroll:true})
+ if(el===page)window.scrollTo(0,0)
+ else el.scrollIntoView()
+}
+window.onhashchange=route
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a')
+ if(!a)return
+ toggle(false)
+ if(dialog.open)dialog.close()
+ if(a.hash&&a.hash===location.hash){e.preventDefault();route()}
+})
+if(location.hash)route()
+const entries=[['슈게이즈 Shoegaze','genre'],['마이 블러디 발렌타인 My Bloody Valentine','artist'],...artists.slice(1).map((n,i)=>[n+' '+['슬로다이브','라이드','러시'][i],'bands']),...albums.map(([n])=>[n,'albums']),['Isn’t Anything','disc'],['m b v','disc'],[$('.cover h1').textContent,'genre'],...all('.columns h3').map(h=>[h.textContent,'articles'])]
+const norm=s=>s.toLowerCase().replace(/\s/g,'')
+function results(){
+ const matches=entries.filter(([n])=>norm(n).includes(norm(input.value)))
+ $('#results').innerHTML=matches.map(([name,id])=>`<a href="#${id}">${name}</a>`).join('')||'<p>일치하는 항목이 없습니다.</p>'
+}
+$('#search').onclick=()=>{toggle(false);input.value='';results();dialog.showModal()}
+$('.close').onclick=()=>dialog.close()
+input.oninput=results
+</script>
+</body>
+</html>

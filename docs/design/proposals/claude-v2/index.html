@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="ko" style="color-scheme:dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wet Pillow Club 디자인 시안 2차</title>
+<meta name="theme-color" content="#131A2B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201%201%22%3E%3Cpath%20fill%3D%22%23E4E9F2%22%20d%3D%22M.04%20.01Q.5%20.075%20.96%20.01Q.995%20.005%20.99%20.04Q.945%20.5%20.99%20.96Q.995%20.995%20.96%20.99Q.5%20.925%20.04%20.99Q.005%20.995%20.01%20.96Q.055%20.5%20.01%20.04Q.005%20.005%20.04%20.01Z%22/%3E%3CclipPath%20id%3D%22c%22%3E%3Cpath%20d%3D%22M0%20.6Q.125%20.53%20.25%20.6T.5%20.6T.75%20.6T1%20.6V1H0Z%22/%3E%3C/clipPath%3E%3Cpath%20fill%3D%22%236FA6BC%22%20clip-path%3D%22url%28%23c%29%22%20d%3D%22M.04%20.01Q.5%20.075%20.96%20.01Q.995%20.005%20.99%20.04Q.945%20.5%20.99%20.96Q.995%20.995%20.96%20.99Q.5%20.925%20.04%20.99Q.005%20.995%20.01%20.96Q.055%20.5%20.01%20.04Q.005%20.005%20.04%20.01Z%22/%3E%3C/svg%3E">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* 1. 토큰: 색은 여기에서만 정의한다 */
+:root{
+  --color-bg:#131A2B;        /* 바탕: 한밤 */
+  --color-surface:#182136;   /* 면 1: 이불 속 */
+  --color-surface-2:#1E2842; /* 면 2: 커튼 */
+  --color-surface-3:#263150; /* 면 3: 동트기 전 */
+  --color-footer:#383C5C;    /* 바닥글: 첫 빛이 드는 방 */
+  --color-text:#E4E9F2;      /* 글자: 베갯잇 */
+  --color-muted:#B0BACD;     /* 보조 글자 */
+  --color-line:#56627F;      /* 선 */
+  --color-accent:#F2BFA8;    /* 포인트: 새벽빛 */
+  --color-wet:#6FA6BC;       /* 제호의 젖은 부분 */
+  --color-on-tone:#FFFFFF;   /* 색면 위 글자 */
+  --font-title:"Hahmlet","Nanum Myeongjo","AppleMyungjo",serif;
+  --font-text:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --gutter:clamp(20px,4.5vw,64px);
+  --space-sec:clamp(64px,8.5vw,120px);
+}
+/* 장르 색: 천의 바탕 / 번진 잉크 / 밝은 잉크 */
+.tone-rose{--t1:#5E1230;--t2:#B93A62;--t3:#F3B3C0}
+.tone-tide{--t1:#0F4A5C;--t2:#3F93A6;--t3:#CDEBEA}
+.tone-amber{--t1:#6E450C;--t2:#D0921F;--t3:#F7DE98}
+.tone-plum{--t1:#35264A;--t2:#7C5F9C;--t3:#E9C3D2}
+.tone-ash{--t1:#3E4654;--t2:#8590A3;--t3:#DDE3EA}
+.tone-cobalt{--t1:#1B3B86;--t2:#4F7CD6;--t3:#CCDBF8}
+/* 아래로 갈수록 밤이 옅어진다 */
+.step-1{background:var(--color-bg)}
+.step-2{background:var(--color-surface)}
+.step-3{background:var(--color-surface-2)}
+.step-4{background:var(--color-surface-3)}
+
+/* 2. 기본 */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font:400 17px/1.7 var(--font-text);word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,h4,p,ul,ol,dl,dd,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3,h4{font-family:var(--font-title);font-weight:600;line-height:1.3;letter-spacing:-.015em;text-wrap:balance}
+a{color:inherit;text-decoration:none;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration:underline}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--color-accent);outline-offset:3px}
+main:focus{outline:none}
+.genre-head :focus-visible{outline-color:var(--color-on-tone)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{padding-inline:max(var(--gutter),calc((100% - 1440px)/2 + var(--gutter)))}
+.sec{padding-block:var(--space-sec)}
+.ko{font-weight:500}
+.meta{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;font-size:14px;line-height:1.5;color:var(--color-muted)}
+.lede{font-size:clamp(18px,1.5vw,21px);line-height:1.7}
+.view[hidden]{display:none}
+
+/* 시안 전환용 막대. 실제 서비스에는 없다 */
+.proto{display:flex;justify-content:center;background:#B0BACD;color:#131A2B;font-size:14px}
+.proto a{display:flex;align-items:center;min-height:44px;padding-inline:16px}
+.proto a[aria-current]{background:#E4E9F2;font-weight:600}
+.proto :focus-visible{outline-color:#131A2B;outline-offset:-5px}
+
+/* 3. 머리글 */
+.site .wrap{display:flex;align-items:center;min-height:76px;column-gap:clamp(24px,4vw,56px)}
+.logo{display:flex;align-items:center;min-height:44px}
+.logo svg{display:block;width:212px;aspect-ratio:811/108}
+.wm-dry{fill:var(--color-text)}
+.wm-wet{fill:var(--color-wet)}
+.tagline{display:none}
+/* 홈에서는 제호가 잡지 표지처럼 커진다 */
+[data-view=home] .site .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(24px,4vw,56px);padding-top:clamp(20px,2.6vw,36px)}
+[data-view=home] .site .logo svg{width:min(100%,900px)}
+[data-view=home] .tagline{display:block;max-width:17em;align-self:end;padding-bottom:8px;font-size:16px;color:var(--color-muted)}
+[data-view=home] #menu{margin-left:-8px;padding-block:8px}
+#menu ul{display:flex;column-gap:clamp(8px,1.6vw,20px)}
+#menu a{display:flex;align-items:center;min-height:44px;padding-inline:8px;font-weight:500}
+#menu a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.45em;text-decoration-color:var(--color-accent)}
+.site button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 8px;border:0;background:none;font-weight:500}
+.search-open{margin-left:auto}
+.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.menu-btn{display:none!important}
+
+/* 4. 빈 이미지 판: 이름이 젖은 천에 번지고, 마르면서 가장자리에 물자국을 남긴다 */
+.plate{--ground:var(--t1);--spread:var(--t2);--ink:var(--t3);display:block;position:relative;overflow:hidden;background:var(--ground)}
+.plate.inv{--ground:var(--t2);--spread:var(--t3);--ink:var(--t1)} /* 같은 장르가 이어질 때의 변형 */
+.plate svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.plate::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath d='M0 .5H2M2 2.5H4' stroke='%23fff' stroke-opacity='.045'/%3E%3Cpath d='M.5 2V4M2.5 0V2' stroke='%23000' stroke-opacity='.09'/%3E%3C/svg%3E")} /* 천의 결 */
+.plate text{font-family:var(--font-title);font-weight:700;text-anchor:middle}
+.plate .far{fill:var(--spread);filter:url(#ink-far)}
+.plate.inv .far{opacity:.45}
+.plate .mid{fill:var(--ink);opacity:.85;filter:url(#ink)}
+.plate .ring{fill:var(--ink);opacity:.7;filter:url(#stain)}
+.pillow{clip-path:url(#pillow)} /* 아티스트 자리는 베개, 앨범 자리는 정사각형 커버 */
+
+/* 5. 대표 글 */
+.cover-story{background:var(--color-bg)}
+.plate.wide{height:clamp(220px,26vw,420px);-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.cover-text{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;padding-block:clamp(16px,2vw,28px) clamp(36px,4.5vw,64px)}
+.cover-text h2{grid-column:1/9;font-size:clamp(36px,5.2vw,76px);line-height:1.18;letter-spacing:-.03em}
+.cover-side{grid-column:9/13}
+.cover-side .meta{margin-top:16px}
+
+/* 6. 묶음 제목 */
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:baseline;margin-bottom:clamp(28px,3.5vw,48px)}
+.sec-head h2{font-size:clamp(28px,3vw,42px)}
+.sec-head p{grid-column:1;grid-row:2;max-width:36em;margin-top:10px;color:var(--color-muted)}
+.more{grid-column:2;grid-row:1;display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:underline;text-decoration-color:var(--color-accent)}
+.more:hover{text-decoration-thickness:2px}
+
+/* 7. 장르 계보: 좁은 화면은 들여쓰기, 넓은 화면은 옆으로 뻗는 가지 */
+.node{display:inline-flex;flex-wrap:wrap;align-items:baseline;align-content:center;column-gap:10px;min-height:44px;font-family:var(--font-title);font-weight:600;font-size:18px;line-height:1.3}
+.node .ko{font-family:var(--font-text);font-weight:400;font-size:14px;color:var(--color-muted)}
+.node.big{font-size:32px;color:var(--t3);letter-spacing:-.02em}
+.tree ul{margin-left:6px;padding-left:18px;border-left:1px solid var(--color-line)}
+@media (min-width:1180px){
+  .tree li{position:relative;display:flex;align-items:center}
+  .tree ul{position:relative;margin-left:22px;padding-left:0;border-left:0}
+  .tree ul::before{content:"";position:absolute;left:-22px;top:50%;width:22px;border-top:1px solid var(--color-line)}
+  .tree ul>li{padding-left:22px}
+  .tree ul>li::before{content:"";position:absolute;left:0;top:50%;width:14px;border-top:1px solid var(--color-line)}
+  .tree ul>li::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1px solid var(--color-line)}
+  .tree ul>li:first-child::after{top:50%}
+  .tree ul>li:last-child::after{bottom:50%}
+  .tree ul>li:only-child::after{display:none}
+  .node{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center;min-height:58px;white-space:nowrap}
+  .tree li:has(>ul)>.node{width:156px}
+  .tree li:has(>ul)>.node.big{width:190px}
+  .node.big{font-size:40px;line-height:1.1;padding-block:10px}
+}
+
+/* 8. 아티스트 목록 */
+.inline-links{display:flex;flex-wrap:wrap;column-gap:14px}
+.inline-links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;font-size:15px;font-weight:500;color:var(--color-accent)}
+.artists{display:grid;gap:clamp(28px,2.6vw,36px)}
+.artist{display:grid;grid-template-columns:132px minmax(0,4fr) minmax(0,5fr) minmax(0,2.4fr);column-gap:32px;align-items:center}
+.artist .plate{aspect-ratio:3/2}
+.artist h3{font-size:clamp(23px,2vw,29px);line-height:1.2}
+.artist h3 a{display:flex;flex-direction:column;justify-content:center;min-height:44px}
+.artist h3 .ko{font-family:var(--font-text);font-weight:400;font-size:15px;letter-spacing:0;color:var(--color-muted);margin-top:4px}
+.artist p{font-size:16px;line-height:1.65}
+
+/* 9. 앨범 */
+.albums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px}
+.cover{display:block}
+.cover .plate{aspect-ratio:1}
+.album h3,.album h4{margin-top:10px;font-size:19px}
+.album h3 a,.album h4 a{display:flex;align-items:center;min-height:44px;padding-block:4px}
+.album .meta a{display:inline-flex;align-items:center;min-height:44px}
+.album.first{grid-column:1/-1}
+.album.first h3{font-size:clamp(26px,2.6vw,36px)}
+.sub{margin-bottom:20px;font-size:22px}
+.albums+.sub{margin-top:56px}
+@media (min-width:800px){
+  .albums{gap:44px 24px}
+  .albums.lead{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .albums.lead .first{grid-column:1/3;grid-row:1/3}
+  .albums.row4,.albums.row6{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .albums.row3{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1100px){.albums.row6{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* 10. 글 목록 */
+.articles{display:grid;gap:clamp(40px,5vw,72px) clamp(32px,7vw,112px)}
+.article h3{font-size:clamp(23px,2.3vw,32px);line-height:1.35}
+.article h3 a{display:block;padding-block:4px}
+.article p{margin-top:8px;max-width:34em}
+.article .meta{margin-top:6px}
+.article .inline-links a{font-size:14px}
+@media (min-width:800px){.articles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 11. 장르 상세 */
+.genre-head{position:relative;background:var(--t1);color:var(--color-on-tone);overflow:hidden}
+.plate.side{position:absolute;inset:0 0 0 auto;width:56%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 42%);mask-image:linear-gradient(90deg,transparent,#000 42%)}
+.genre-head .wrap{position:relative;display:flex;align-items:flex-end;min-height:clamp(460px,42vw,600px);padding-block:32px clamp(36px,4vw,56px)}
+.genre-title{width:46%}
+.genre-title h1{font-size:clamp(46px,7.4vw,106px);line-height:1.05;letter-spacing:-.035em}
+.genre-title h1 .ko{display:block;margin-top:14px;font-size:clamp(22px,2.1vw,30px);line-height:1.3;letter-spacing:-.01em}
+.genre-title .lede{margin-top:20px}
+.genre-title .meta{margin-top:14px;color:inherit}
+.path ol{display:flex;flex-wrap:wrap}
+.path li{display:flex;align-items:center}
+.path li::after{content:"/";margin-inline:10px}
+.path a{display:flex;align-items:center;min-height:44px;text-decoration:underline}
+.relations{display:grid;gap:40px;padding-block:clamp(36px,4vw,56px)}
+.relations h2,.aside h2,.toc h2{font-size:20px;margin-bottom:10px}
+.rels{display:grid;gap:14px}
+.rel-name,.rel-list a{display:inline-flex;flex-wrap:wrap;align-items:baseline;align-content:center;column-gap:8px;min-height:44px;font-weight:600;color:var(--color-accent)}
+.rel-name .ko,.rel-list .ko{font-size:15px;font-weight:400;color:var(--color-muted)}
+.rels p{font-size:16px;line-height:1.6}
+.relations .rel-list{display:flex;flex-wrap:wrap;column-gap:24px}
+@media (min-width:900px){.relations{grid-template-columns:3fr 4fr 5fr;column-gap:clamp(32px,5vw,72px)}}
+
+/* 12. 읽기 */
+.reading{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding-block:var(--space-sec)}
+.toc{grid-column:1/4;position:sticky;top:32px;align-self:start}
+.toc a{display:flex;align-items:center;min-height:44px}
+.prose{grid-column:4/11;max-width:704px;font-size:18px;line-height:1.9}
+.prose>*+*{margin-top:1.3em}
+.prose h2{font-size:clamp(27px,2.5vw,34px);margin-top:2.1em}
+.prose h3{font-size:22px;margin-top:1.9em}
+.prose h2+h3{margin-top:1em}
+.prose h3+*,.prose h2+p{margin-top:.7em}
+.prose>:first-child{margin-top:0}
+.prose a{color:var(--color-accent);text-decoration:underline}
+.prose a:hover{text-decoration-thickness:2px}
+.prose ul,.prose ol{padding-left:1.4em}
+.prose ul{list-style:disc}.prose ol{list-style:decimal}
+.prose li+li{margin-top:.55em}
+.prose li::marker{color:var(--color-accent)}
+.prose strong{font-weight:600}
+.prose blockquote{margin-block:2em;padding-left:clamp(0px,5vw,64px)}
+.prose blockquote p{font-family:var(--font-title);font-weight:500;font-size:clamp(23px,2.1vw,28px);line-height:1.6;letter-spacing:-.015em}
+.prose blockquote footer{margin-top:12px;font-size:15px;line-height:1.6;color:var(--color-muted)}
+[id^="g-"]{scroll-margin-top:32px}
+.sources{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding-block:clamp(48px,5vw,72px) clamp(56px,6vw,88px)}
+.sources h2{grid-column:1/4;font-size:22px}
+.sources ul{grid-column:4/12}
+.sources a{display:flex;align-items:center;min-height:44px;padding-block:6px;font-size:16px;line-height:1.5;text-decoration:underline;text-decoration-color:var(--color-muted)}
+.sources a:hover{text-decoration-color:currentColor}
+
+/* 13. 아티스트 상세 */
+.artist-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;padding-top:clamp(16px,2.5vw,36px)}
+.artist-title{grid-column:1/8}
+.artist-head .portrait{grid-column:8/13;aspect-ratio:1}
+.artist-title h1{font-size:clamp(44px,7.4vw,106px);line-height:1.04;letter-spacing:-.035em}
+.artist-title h1 .ko{display:block;margin-top:16px;font-size:clamp(22px,2.1vw,30px);line-height:1.3;letter-spacing:-.01em}
+.artist-title .lede{max-width:34em;margin-top:24px}
+.facts{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:28px}
+.facts dt{font-size:14px;color:var(--color-muted)}
+.facts dd{font-weight:600}
+.artist-title .meta{margin-top:20px}
+.artist-body .prose{grid-column:1/8}
+.aside{grid-column:9/13;display:grid;gap:44px;align-content:start}
+.members{display:grid;gap:14px}
+.members li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;line-height:1.5}
+.members strong{grid-column:1/-1;font-weight:600}
+.members span{font-size:15px;color:var(--color-muted)}
+.ext{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+.ext a{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-color:var(--color-accent)}
+.names{display:flex;flex-wrap:wrap;gap:12px clamp(28px,4vw,56px)}
+.names a{display:flex;flex-direction:column;justify-content:center;min-height:44px;font-family:var(--font-title);font-weight:600;font-size:clamp(25px,3vw,42px);line-height:1.2;letter-spacing:-.02em}
+.names .ko{font-family:var(--font-text);font-weight:400;font-size:15px;letter-spacing:0;color:var(--color-muted);margin-top:4px}
+
+/* 14. 바닥글 */
+.foot{background:var(--color-footer)}
+.sign{display:flex;align-items:center;gap:18px}
+.mark{flex:none;width:52px;height:52px}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 48px;align-items:center;padding-block:clamp(44px,5vw,72px)}
+.foot ul{display:flex;flex-wrap:wrap;column-gap:20px}
+.foot a{display:flex;align-items:center;min-height:44px}
+.foot .logo{flex:1;min-width:0}
+.foot .logo svg{width:min(100%,400px)}
+.foot .about{grid-column:1;grid-row:2}
+.foot nav{grid-column:2;grid-row:1}
+.foot .notice{grid-column:1/-1;margin-top:24px;font-size:15px}
+
+/* 15. 검색, 알림 */
+.search{background:var(--color-surface-2);width:min(720px,100%);max-width:100%;max-height:100dvh;margin:0 auto;padding:20px clamp(20px,4vw,40px) 32px;border:0;color:var(--color-text);overflow:auto}
+.search::backdrop{background:rgb(8 12 22 / .72)}
+.search-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.search-top h2{font-size:26px}
+.search-close{min-height:44px;padding:0 8px;border:0;background:none;text-decoration:underline}
+.search label{display:block;font-size:15px;color:var(--color-muted)}
+.search input{width:100%;min-height:56px;padding:0;border:0;border-bottom:2px solid var(--color-text);border-radius:0;background:none;font-size:22px}
+.search input:focus-visible{outline:0;border-bottom-color:var(--color-accent);box-shadow:0 2px 0 var(--color-accent)}
+.search input::placeholder{color:var(--color-muted);opacity:1}
+.search-state{margin-top:16px;font-size:15px;color:var(--color-muted)}
+.results a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px}
+.results span{flex:none;font-size:14px;color:var(--color-muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 40px);padding:12px 18px;background:var(--color-text);color:var(--color-bg);font-size:15px}
+.toast:empty{display:none}
+
+/* 16. 좁은 화면 */
+@media (max-width:1023px){
+  .artist{grid-template-columns:108px minmax(0,1fr);column-gap:18px}
+  .artist p,.artist .inline-links{grid-column:2}
+  .artist p{margin-top:8px}
+  .toc{display:none}
+  .prose{grid-column:1/-1;max-width:704px}
+  .artist-body .prose{grid-column:1/-1}
+  .aside{grid-column:1/-1;margin-top:64px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+  .sources h2,.sources ul{grid-column:1/-1}
+  .sources h2{margin-bottom:10px}
+}
+@media (max-width:767px){
+  .site .wrap{flex-wrap:wrap;min-height:60px;column-gap:4px}
+  .logo svg{width:182px}
+  [data-view=home] .site .wrap{grid-template-columns:1fr auto;row-gap:0;padding-top:18px}
+  [data-view=home] .site .logo,[data-view=home] .tagline,[data-view=home] #menu{grid-column:1/-1}
+  [data-view=home] .tagline{max-width:none;margin-top:6px;padding-bottom:0}
+  [data-view=home] #menu{margin-left:0;padding-block:0 16px}
+  [data-view=home] .search-open{justify-self:start;margin-left:-8px}
+  [data-view=home] .menu-btn{margin-right:-8px}
+  [data-view=home] .search-open span{position:static;width:auto;height:auto;clip-path:none}
+  .menu-btn{display:flex!important}
+  .site button{padding-inline:8px}
+  .search-open span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #menu{order:3;flex-basis:100%;display:none;padding-bottom:16px}
+  #menu.open{display:block}
+  #menu ul{flex-direction:column}
+  #menu a{min-height:52px;padding-inline:0;font-family:var(--font-title);font-weight:600;font-size:24px}
+  .cover-text h2,.cover-side{grid-column:1/-1}
+  .cover-side{margin-top:16px}
+  .sec-head{grid-template-columns:minmax(0,1fr)}
+  .more{grid-column:1;grid-row:3;justify-self:start;margin-top:6px}
+  .artist{align-items:start}
+  .artist p,.artist .inline-links{grid-column:1/-1}
+  .genre-head{display:block}
+  .plate.side{position:relative;width:100%;height:230px;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+  .genre-head .wrap{min-height:0;padding-block:8px 36px}
+  .genre-title{width:100%}
+  .artist-head{padding-top:0}
+  .artist-title{grid-column:1/-1}
+  .artist-head .portrait{grid-column:1/-1;grid-row:1;aspect-ratio:3/2;margin:8px 0 28px}
+  .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prose{font-size:17px;line-height:1.85}
+  .foot .wrap{grid-template-columns:minmax(0,1fr)}
+  .foot .about,.foot nav{grid-column:1;grid-row:auto}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head>
+<body data-view="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<filter id="ink-far" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="ink" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="3.6"/></filter>
+<filter id="stain" x="-20%" y="-40%" width="140%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".014 .02" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="SourceGraphic" stdDeviation="6.5" result="b"/><feComponentTransfer in="b" result="ring"><feFuncA type="table" tableValues="0 0 .5 .16 .05 0 .26 .06 0 0 0 0 0"/></feComponentTransfer><feDisplacementMap in="ring" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation=".35"/></filter>
+<clipPath id="pillow" clipPathUnits="objectBoundingBox"><path d="M.04 .01Q.5 .075 .96 .01Q.995 .005 .99 .04Q.945 .5 .99 .96Q.995 .995 .96 .99Q.5 .925 .04 .99Q.005 .995 .01 .96Q.055 .5 .01 .04Q.005 .005 .04 .01Z"/></clipPath>
+<clipPath id="waterline"><path d="M-10 92q25.2 -5 50.4 0t50.4 0q25.2 -5 50.4 0t50.4 0q25.2 -5 50.4 0t50.4 0q25.2 -5 50.4 0t50.4 0q25.2 -5 50.4 0t50.4 0q25.2 -5 50.4 0t50.4 0q25.2 -5 50.4 0t50.4 0q25.2 -5 50.4 0t50.4 0V200H-10Z"/></clipPath>
+<symbol id="wordmark" viewBox="-2 2 811 108"><g class="wm-dry"><path transform="translate(60.1 85.2) rotate(2.2) translate(-60.1 0)" d="M36.8 -0.0Q35.9 -0.0 35.5 -0.9L8.7 -66.4Q8.1 -68.0 7.1 -68.8Q6.1 -69.5 4.7 -69.9L1.3 -70.5Q0.4 -70.8 0.4 -71.8L0.4 -73.9Q0.4 -74.9 1.4 -74.9L37.5 -74.9Q38.4 -74.9 38.4 -73.9L38.4 -71.7Q38.4 -70.8 37.4 -70.6L31.4 -69.7Q28.4 -69.2 27.8 -68.0Q27.2 -66.8 28.0 -64.3L46.8 -13.2L37.3 -7.4L59.8 -74.0Q60.1 -74.9 61.1 -74.9L66.7 -74.9Q67.6 -74.9 68.1 -74.0L89.8 -14.9L80.7 -7.6L100.7 -64.0Q101.7 -66.9 100.9 -68.1Q100.1 -69.2 97.6 -69.6L90.9 -70.6Q89.9 -70.8 89.9 -71.8L89.9 -73.9Q89.9 -74.9 90.9 -74.9L119.0 -74.9Q120.0 -74.9 120.0 -73.9L120.0 -71.7Q120.0 -70.8 119.0 -70.6L114.7 -69.8Q113.0 -69.5 112.1 -68.6Q111.2 -67.8 110.7 -66.4L86.8 -0.9Q86.5 -0.0 85.5 -0.0L79.9 -0.0Q79.0 -0.0 78.5 -0.9L58.7 -53.6L65.1 -63.1L43.8 -0.9Q43.4 -0.0 42.5 -0.0Z"/><path transform="translate(147.1 90.5) rotate(4.5) translate(-28.3 0)" d="M29.8 1.3Q22.9 1.3 17.0 -1.8Q11.1 -4.8 7.5 -10.6Q4.0 -16.5 4.0 -25.0Q4.0 -33.5 7.6 -39.3Q11.3 -45.0 17.3 -48.0Q23.3 -50.9 30.2 -50.9Q36.6 -50.9 41.7 -48.1Q46.8 -45.3 49.8 -40.2Q52.8 -35.1 52.8 -28.2Q52.8 -27.3 52.7 -26.3Q52.7 -25.3 52.6 -24.2Q52.4 -23.2 51.5 -23.2L18.2 -23.2L18.2 -30.1L41.7 -30.1L39.1 -28.6Q39.1 -29.1 39.1 -29.4Q39.1 -29.8 39.1 -30.2Q39.1 -33.6 37.8 -36.3Q36.6 -39.0 34.5 -40.6Q32.4 -42.2 29.7 -42.2Q24.8 -42.2 22.1 -38.0Q19.5 -33.9 19.5 -26.0Q19.5 -21.0 21.4 -17.0Q23.3 -13.0 26.8 -10.6Q30.2 -8.3 34.9 -8.3Q41.5 -8.3 46.6 -11.8Q47.5 -12.4 47.9 -11.5L49.4 -8.7Q49.8 -8.0 49.2 -7.1Q45.8 -3.2 40.7 -0.9Q35.6 1.3 29.8 1.3Z"/><path transform="translate(194.3 94.4) rotate(4.9) translate(-20.4 0)" d="M22.7 1.2Q14.9 1.2 11.4 -2.9Q7.9 -7.0 7.9 -16.0L7.9 -46.3L8.5 -49.7L8.5 -59.6Q8.5 -60.5 9.5 -60.8Q11.1 -61.3 13.6 -61.6Q16.0 -62.0 18.6 -62.3Q21.1 -62.6 22.8 -62.6Q23.8 -62.4 23.8 -61.5L23.8 -16.4Q23.8 -12.1 25.8 -10.3Q27.8 -8.5 32.6 -8.5Q33.7 -8.5 35.1 -8.6Q36.5 -8.8 38.1 -9.1Q39.0 -9.3 39.2 -8.3L39.4 -5.5Q39.6 -4.6 38.8 -3.9Q37.1 -2.5 34.3 -1.4Q31.5 -0.2 28.5 0.5Q25.5 1.2 22.7 1.2ZM2.2 -43.0Q1.3 -43.0 1.5 -44.0L2.3 -47.8Q2.5 -48.7 3.5 -48.9L8.5 -49.7L31.4 -49.7L38.8 -50.1Q39.8 -50.3 39.8 -49.2Q39.9 -47.9 39.8 -46.6Q39.7 -45.2 39.4 -43.9Q39.1 -43.0 38.1 -43.0Z"/><path transform="translate(270.1 100.6) rotate(4.2) translate(-35.1 0)" d="M13.2 -0.0L13.2 -74.9L30.1 -74.9L30.1 -0.0ZM3.7 -0.0Q2.7 -0.0 2.7 -1.0L2.7 -3.2Q2.7 -4.1 3.7 -4.4L10.7 -6.3Q12.4 -6.9 12.8 -7.5Q13.2 -8.1 13.2 -9.6L13.2 -20.7L30.1 -20.7L30.1 -10.2Q30.1 -8.5 30.6 -7.9Q31.1 -7.4 32.5 -7.1L44.2 -4.4Q45.2 -4.1 45.2 -3.1L45.2 -1.0Q45.2 -0.0 44.2 -0.0ZM2.7 -73.9Q2.7 -74.9 3.7 -74.9L30.1 -74.9L30.1 -54.2L13.2 -54.2L13.2 -65.3Q13.2 -66.8 12.8 -67.4Q12.4 -68.1 10.7 -68.6L3.7 -70.5Q2.7 -70.8 2.7 -71.7ZM30.1 -37.3Q31.5 -37.2 33.1 -37.1Q34.7 -37.0 36.3 -37.0Q44.0 -37.0 47.7 -40.8Q51.4 -44.6 51.4 -52.4Q51.4 -67.0 37.2 -67.0L30.1 -67.0L30.1 -74.9L39.0 -74.9Q52.9 -74.9 60.7 -68.9Q68.5 -63.0 68.5 -52.4Q68.5 -41.3 61.2 -35.2Q53.9 -29.1 40.6 -29.1Q38.0 -29.1 35.3 -29.2Q32.7 -29.4 30.1 -29.7Z"/><path transform="translate(321.4 103.8) rotate(2.9) translate(-17.7 0)" d="M9.9 -0.0L9.9 -31.2L25.8 -31.2L25.8 -0.0ZM5.3 -0.0Q4.4 -0.0 4.4 -1.0L4.4 -2.9Q4.4 -3.9 5.3 -4.2L7.4 -4.8Q9.2 -5.5 9.6 -6.0Q9.9 -6.4 9.9 -8.1L9.9 -18.0L25.8 -18.0L25.8 -8.3Q25.8 -6.5 26.2 -6.0Q26.5 -5.5 28.1 -5.0L32.1 -4.1Q33.0 -3.8 33.0 -2.8L33.0 -1.0Q33.0 -0.0 32.0 -0.0ZM9.9 -31.2L9.9 -46.2L11.8 -41.8L4.2 -43.5Q3.2 -43.7 3.2 -44.7L3.2 -46.9Q3.2 -48.0 4.2 -48.0L22.8 -50.8Q24.4 -51.1 25.1 -50.7Q25.8 -50.3 25.8 -48.8L25.8 -31.2ZM18.0 -57.4Q13.9 -57.4 11.5 -59.5Q9.0 -61.6 9.0 -65.2Q9.0 -68.7 11.5 -70.8Q13.9 -72.9 18.0 -72.9Q22.0 -72.9 24.5 -70.8Q26.9 -68.7 26.9 -65.2Q26.9 -61.6 24.5 -59.5Q22.0 -57.4 18.0 -57.4Z"/><path transform="translate(353.7 105.2) rotate(1.8) translate(-16.1 0)" d="M8.2 -0.0L8.2 -56.6L24.1 -56.6L24.1 -0.0ZM3.6 -0.0Q2.6 -0.0 2.6 -1.0L2.6 -2.9Q2.6 -3.9 3.6 -4.2L5.7 -4.8Q7.5 -5.5 7.8 -6.0Q8.2 -6.4 8.2 -8.1L8.2 -18.0L24.1 -18.0L24.1 -8.3Q24.1 -6.5 24.4 -6.0Q24.8 -5.5 26.4 -5.0L30.4 -4.1Q31.3 -3.8 31.3 -2.8L31.3 -1.0Q31.3 -0.0 30.3 -0.0ZM8.2 -56.5L8.2 -71.6L10.1 -67.1L2.4 -68.8Q1.5 -69.0 1.5 -70.0L1.5 -72.3Q1.5 -73.3 2.5 -73.3L21.1 -76.2Q22.7 -76.4 23.4 -76.0Q24.1 -75.6 24.1 -74.2L24.1 -56.5Z"/><path transform="translate(384.5 105.9) rotate(0.7) translate(-16.1 0)" d="M8.2 -0.0L8.2 -56.6L24.1 -56.6L24.1 -0.0ZM3.6 -0.0Q2.6 -0.0 2.6 -1.0L2.6 -2.9Q2.6 -3.9 3.6 -4.2L5.7 -4.8Q7.5 -5.5 7.8 -6.0Q8.2 -6.4 8.2 -8.1L8.2 -18.0L24.1 -18.0L24.1 -8.3Q24.1 -6.5 24.4 -6.0Q24.8 -5.5 26.4 -5.0L30.4 -4.1Q31.3 -3.8 31.3 -2.8L31.3 -1.0Q31.3 -0.0 30.3 -0.0ZM8.2 -56.5L8.2 -71.6L10.1 -67.1L2.4 -68.8Q1.5 -69.0 1.5 -70.0L1.5 -72.3Q1.5 -73.3 2.5 -73.3L21.1 -76.2Q22.7 -76.4 23.4 -76.0Q24.1 -75.6 24.1 -74.2L24.1 -56.5Z"/><path transform="translate(430.7 105.7) rotate(-1.0) translate(-31.6 0)" d="M31.5 1.3Q23.3 1.3 17.1 -2.0Q10.9 -5.3 7.4 -11.2Q4.0 -17.1 4.0 -24.9Q4.0 -32.6 7.4 -38.5Q10.9 -44.3 17.1 -47.6Q23.3 -50.9 31.5 -50.9Q39.8 -50.9 46.0 -47.7Q52.2 -44.4 55.7 -38.5Q59.2 -32.7 59.2 -24.9Q59.2 -17.1 55.7 -11.2Q52.2 -5.3 46.0 -2.0Q39.8 1.3 31.5 1.3ZM31.8 -7.6Q37.0 -7.6 39.9 -11.8Q42.9 -15.9 42.9 -24.3Q42.9 -30.1 41.4 -34.0Q39.9 -37.9 37.3 -40.0Q34.6 -42.0 31.2 -42.0Q26.0 -42.0 23.1 -37.9Q20.2 -33.8 20.2 -25.3Q20.2 -16.8 23.5 -12.2Q26.7 -7.6 31.8 -7.6Z"/><path transform="translate(502.4 102.9) rotate(-3.4) translate(-41.7 0)" d="M22.9 0.5Q22.0 0.5 21.5 -0.4L4.8 -41.8Q4.1 -43.4 3.2 -44.2Q2.2 -45.0 0.7 -45.3L-0.7 -45.6Q-1.7 -45.8 -1.7 -46.8L-1.7 -48.7Q-1.7 -49.7 -0.7 -49.7L27.6 -49.7Q28.6 -49.7 28.6 -48.7L28.6 -46.7Q28.6 -45.8 27.6 -45.7L25.4 -45.4Q22.3 -45.0 21.6 -43.9Q20.9 -42.7 21.8 -40.2L26.9 -25.5Q28.0 -22.0 29.0 -18.5Q29.9 -15.0 30.7 -11.4L24.6 -3.6L40.4 -48.8Q40.7 -49.7 41.7 -49.7L48.0 -49.7Q48.9 -49.7 49.2 -48.8L57.9 -25.5Q59.2 -22.1 60.1 -18.7Q61.1 -15.3 61.9 -11.8L56.7 -3.6L68.1 -40.2Q69.1 -43.1 68.2 -44.2Q67.4 -45.3 64.8 -45.5L62.5 -45.7Q61.6 -45.8 61.6 -46.8L61.6 -48.7Q61.6 -49.7 62.6 -49.7L83.4 -49.7Q84.3 -49.7 84.3 -48.7L84.3 -46.7Q84.3 -45.7 83.3 -45.6L81.5 -45.3Q79.8 -44.9 78.9 -44.0Q78.0 -43.2 77.5 -41.8L62.5 -0.4Q62.1 0.5 61.2 0.5L55.0 0.5Q54.1 0.5 53.7 -0.4L40.2 -36.1L44.9 -40.6L30.4 -0.4Q30.0 0.5 29.1 0.5Z"/><path transform="translate(605.3 94.9) rotate(-4.9) translate(-40.9 0)" d="M46.6 1.3Q34.6 1.3 25.5 -3.6Q16.3 -8.5 11.2 -17.2Q6.2 -26.0 6.2 -37.5Q6.2 -49.0 11.2 -57.7Q16.3 -66.4 25.5 -71.3Q34.6 -76.2 46.6 -76.2Q52.6 -76.2 57.3 -75.1Q62.0 -74.0 64.7 -73.1L69.3 -72.3Q70.8 -72.1 71.5 -71.7Q72.2 -71.2 72.5 -70.0Q72.8 -68.8 72.9 -66.2L74.0 -49.4Q74.1 -48.5 73.1 -48.3L69.2 -47.8Q68.2 -47.6 67.9 -48.6L64.0 -58.0Q63.3 -59.6 62.8 -60.4Q62.3 -61.2 61.3 -62.2Q58.5 -64.6 54.9 -65.8Q51.4 -67.0 47.1 -67.0Q40.1 -67.0 35.0 -63.5Q29.9 -60.0 27.2 -53.4Q24.5 -46.7 24.5 -37.5Q24.5 -28.3 27.1 -21.7Q29.8 -15.1 34.7 -11.5Q39.7 -7.9 46.4 -7.9Q50.9 -7.9 54.6 -9.0Q58.2 -10.2 61.1 -12.5Q62.4 -13.9 62.9 -14.6Q63.4 -15.4 63.9 -16.6L67.9 -26.3Q68.2 -27.3 69.2 -27.1L73.1 -26.6Q74.1 -26.4 74.0 -25.5L72.8 -6.6Q72.7 -5.1 72.3 -4.3Q72.0 -3.6 70.8 -3.1Q69.7 -2.7 67.1 -2.2L64.7 -1.8Q62.0 -0.9 57.3 0.2Q52.6 1.3 46.6 1.3Z"/><path transform="translate(660.8 90.3) rotate(-4.4) translate(-16.1 0)" d="M8.2 -0.0L8.2 -56.6L24.1 -56.6L24.1 -0.0ZM3.6 -0.0Q2.6 -0.0 2.6 -1.0L2.6 -2.9Q2.6 -3.9 3.6 -4.2L5.7 -4.8Q7.5 -5.5 7.8 -6.0Q8.2 -6.4 8.2 -8.1L8.2 -18.0L24.1 -18.0L24.1 -8.3Q24.1 -6.5 24.4 -6.0Q24.8 -5.5 26.4 -5.0L30.4 -4.1Q31.3 -3.8 31.3 -2.8L31.3 -1.0Q31.3 -0.0 30.3 -0.0ZM8.2 -56.5L8.2 -71.6L10.1 -67.1L2.4 -68.8Q1.5 -69.0 1.5 -70.0L1.5 -72.3Q1.5 -73.3 2.5 -73.3L21.1 -76.2Q22.7 -76.4 23.4 -76.0Q24.1 -75.6 24.1 -74.2L24.1 -56.5Z"/><path transform="translate(709.5 87.0) rotate(-3.4) translate(-34.0 0)" d="M58.9 -16.2L58.9 -4.4L57.0 -7.9L64.8 -5.2Q65.7 -4.8 65.7 -3.9L65.7 -1.9Q65.7 -1.0 64.7 -0.8L46.2 1.2Q45.0 1.3 44.4 1.0Q43.9 0.6 43.9 -0.3L43.9 -12.2L43.1 -13.6L43.1 -16.2ZM23.4 1.3Q15.5 1.3 11.9 -2.9Q8.2 -7.1 8.2 -16.3L8.2 -31.1L24.1 -31.1L24.1 -18.5Q24.1 -10.5 31.9 -10.5Q38.3 -10.5 44.7 -15.7L46.1 -13.0Q44.2 -9.1 40.8 -5.9Q37.4 -2.6 33.0 -0.6Q28.6 1.3 23.4 1.3ZM43.1 -16.2L43.1 -31.1L58.9 -31.1L58.9 -16.2ZM8.2 -31.1L8.2 -46.2L10.1 -41.7L2.5 -43.4Q1.5 -43.6 1.5 -44.6L1.5 -46.9Q1.5 -47.9 2.5 -48.0L21.1 -50.8Q22.7 -51.0 23.4 -50.6Q24.1 -50.2 24.1 -48.8L24.1 -31.1ZM43.1 -31.1L43.1 -46.2L45.0 -41.7L37.3 -43.4Q36.4 -43.6 36.4 -44.6L36.4 -46.9Q36.4 -47.9 37.4 -48.0L55.9 -50.8Q57.6 -51.0 58.3 -50.6Q58.9 -50.2 58.9 -48.8L58.9 -31.1Z"/><path transform="translate(774.1 84.3) rotate(-1.2) translate(-32.2 0)" d="M6.6 -56.6L22.5 -56.6L22.5 -9.3L13.0 0.6Q12.7 0.9 12.3 1.1Q11.9 1.3 11.4 1.3L7.5 1.3Q6.6 1.3 6.6 0.3ZM19.8 -11.0Q21.5 -9.6 24.1 -8.8Q26.7 -8.0 30.6 -8.0Q37.2 -8.0 40.8 -12.4Q44.4 -16.9 44.4 -24.9Q44.4 -31.8 41.4 -35.6Q38.4 -39.4 33.1 -39.4Q30.1 -39.4 27.1 -38.1Q24.1 -36.7 21.4 -34.1L20.3 -36.7Q22.9 -43.2 28.3 -47.0Q33.8 -50.9 40.1 -50.9Q46.3 -50.9 50.9 -47.9Q55.4 -44.9 57.9 -39.4Q60.4 -33.8 60.4 -26.3Q60.4 -17.8 57.3 -11.6Q54.2 -5.4 48.6 -2.0Q42.9 1.3 35.0 1.3Q29.0 1.3 24.5 -0.8Q20.0 -2.9 16.0 -7.5ZM6.6 -56.5L6.6 -71.6L8.5 -67.1L0.8 -68.8Q-0.1 -69.0 -0.1 -70.0L-0.1 -72.3Q-0.1 -73.3 0.9 -73.3L19.5 -76.2Q21.1 -76.4 21.8 -76.0Q22.5 -75.6 22.5 -74.2L22.5 -56.5Z"/></g><g class="wm-wet" clip-path="url(#waterline)"><path transform="translate(60.1 85.2) rotate(2.2) translate(-60.1 0)" d="M36.8 -0.0Q35.9 -0.0 35.5 -0.9L8.7 -66.4Q8.1 -68.0 7.1 -68.8Q6.1 -69.5 4.7 -69.9L1.3 -70.5Q0.4 -70.8 0.4 -71.8L0.4 -73.9Q0.4 -74.9 1.4 -74.9L37.5 -74.9Q38.4 -74.9 38.4 -73.9L38.4 -71.7Q38.4 -70.8 37.4 -70.6L31.4 -69.7Q28.4 -69.2 27.8 -68.0Q27.2 -66.8 28.0 -64.3L46.8 -13.2L37.3 -7.4L59.8 -74.0Q60.1 -74.9 61.1 -74.9L66.7 -74.9Q67.6 -74.9 68.1 -74.0L89.8 -14.9L80.7 -7.6L100.7 -64.0Q101.7 -66.9 100.9 -68.1Q100.1 -69.2 97.6 -69.6L90.9 -70.6Q89.9 -70.8 89.9 -71.8L89.9 -73.9Q89.9 -74.9 90.9 -74.9L119.0 -74.9Q120.0 -74.9 120.0 -73.9L120.0 -71.7Q120.0 -70.8 119.0 -70.6L114.7 -69.8Q113.0 -69.5 112.1 -68.6Q111.2 -67.8 110.7 -66.4L86.8 -0.9Q86.5 -0.0 85.5 -0.0L79.9 -0.0Q79.0 -0.0 78.5 -0.9L58.7 -53.6L65.1 -63.1L43.8 -0.9Q43.4 -0.0 42.5 -0.0Z"/><path transform="translate(147.1 90.5) rotate(4.5) translate(-28.3 0)" d="M29.8 1.3Q22.9 1.3 17.0 -1.8Q11.1 -4.8 7.5 -10.6Q4.0 -16.5 4.0 -25.0Q4.0 -33.5 7.6 -39.3Q11.3 -45.0 17.3 -48.0Q23.3 -50.9 30.2 -50.9Q36.6 -50.9 41.7 -48.1Q46.8 -45.3 49.8 -40.2Q52.8 -35.1 52.8 -28.2Q52.8 -27.3 52.7 -26.3Q52.7 -25.3 52.6 -24.2Q52.4 -23.2 51.5 -23.2L18.2 -23.2L18.2 -30.1L41.7 -30.1L39.1 -28.6Q39.1 -29.1 39.1 -29.4Q39.1 -29.8 39.1 -30.2Q39.1 -33.6 37.8 -36.3Q36.6 -39.0 34.5 -40.6Q32.4 -42.2 29.7 -42.2Q24.8 -42.2 22.1 -38.0Q19.5 -33.9 19.5 -26.0Q19.5 -21.0 21.4 -17.0Q23.3 -13.0 26.8 -10.6Q30.2 -8.3 34.9 -8.3Q41.5 -8.3 46.6 -11.8Q47.5 -12.4 47.9 -11.5L49.4 -8.7Q49.8 -8.0 49.2 -7.1Q45.8 -3.2 40.7 -0.9Q35.6 1.3 29.8 1.3Z"/><path transform="translate(194.3 94.4) rotate(4.9) translate(-20.4 0)" d="M22.7 1.2Q14.9 1.2 11.4 -2.9Q7.9 -7.0 7.9 -16.0L7.9 -46.3L8.5 -49.7L8.5 -59.6Q8.5 -60.5 9.5 -60.8Q11.1 -61.3 13.6 -61.6Q16.0 -62.0 18.6 -62.3Q21.1 -62.6 22.8 -62.6Q23.8 -62.4 23.8 -61.5L23.8 -16.4Q23.8 -12.1 25.8 -10.3Q27.8 -8.5 32.6 -8.5Q33.7 -8.5 35.1 -8.6Q36.5 -8.8 38.1 -9.1Q39.0 -9.3 39.2 -8.3L39.4 -5.5Q39.6 -4.6 38.8 -3.9Q37.1 -2.5 34.3 -1.4Q31.5 -0.2 28.5 0.5Q25.5 1.2 22.7 1.2ZM2.2 -43.0Q1.3 -43.0 1.5 -44.0L2.3 -47.8Q2.5 -48.7 3.5 -48.9L8.5 -49.7L31.4 -49.7L38.8 -50.1Q39.8 -50.3 39.8 -49.2Q39.9 -47.9 39.8 -46.6Q39.7 -45.2 39.4 -43.9Q39.1 -43.0 38.1 -43.0Z"/><path transform="translate(270.1 100.6) rotate(4.2) translate(-35.1 0)" d="M13.2 -0.0L13.2 -74.9L30.1 -74.9L30.1 -0.0ZM3.7 -0.0Q2.7 -0.0 2.7 -1.0L2.7 -3.2Q2.7 -4.1 3.7 -4.4L10.7 -6.3Q12.4 -6.9 12.8 -7.5Q13.2 -8.1 13.2 -9.6L13.2 -20.7L30.1 -20.7L30.1 -10.2Q30.1 -8.5 30.6 -7.9Q31.1 -7.4 32.5 -7.1L44.2 -4.4Q45.2 -4.1 45.2 -3.1L45.2 -1.0Q45.2 -0.0 44.2 -0.0ZM2.7 -73.9Q2.7 -74.9 3.7 -74.9L30.1 -74.9L30.1 -54.2L13.2 -54.2L13.2 -65.3Q13.2 -66.8 12.8 -67.4Q12.4 -68.1 10.7 -68.6L3.7 -70.5Q2.7 -70.8 2.7 -71.7ZM30.1 -37.3Q31.5 -37.2 33.1 -37.1Q34.7 -37.0 36.3 -37.0Q44.0 -37.0 47.7 -40.8Q51.4 -44.6 51.4 -52.4Q51.4 -67.0 37.2 -67.0L30.1 -67.0L30.1 -74.9L39.0 -74.9Q52.9 -74.9 60.7 -68.9Q68.5 -63.0 68.5 -52.4Q68.5 -41.3 61.2 -35.2Q53.9 -29.1 40.6 -29.1Q38.0 -29.1 35.3 -29.2Q32.7 -29.4 30.1 -29.7Z"/><path transform="translate(321.4 103.8) rotate(2.9) translate(-17.7 0)" d="M9.9 -0.0L9.9 -31.2L25.8 -31.2L25.8 -0.0ZM5.3 -0.0Q4.4 -0.0 4.4 -1.0L4.4 -2.9Q4.4 -3.9 5.3 -4.2L7.4 -4.8Q9.2 -5.5 9.6 -6.0Q9.9 -6.4 9.9 -8.1L9.9 -18.0L25.8 -18.0L25.8 -8.3Q25.8 -6.5 26.2 -6.0Q26.5 -5.5 28.1 -5.0L32.1 -4.1Q33.0 -3.8 33.0 -2.8L33.0 -1.0Q33.0 -0.0 32.0 -0.0ZM9.9 -31.2L9.9 -46.2L11.8 -41.8L4.2 -43.5Q3.2 -43.7 3.2 -44.7L3.2 -46.9Q3.2 -48.0 4.2 -48.0L22.8 -50.8Q24.4 -51.1 25.1 -50.7Q25.8 -50.3 25.8 -48.8L25.8 -31.2ZM18.0 -57.4Q13.9 -57.4 11.5 -59.5Q9.0 -61.6 9.0 -65.2Q9.0 -68.7 11.5 -70.8Q13.9 -72.9 18.0 -72.9Q22.0 -72.9 24.5 -70.8Q26.9 -68.7 26.9 -65.2Q26.9 -61.6 24.5 -59.5Q22.0 -57.4 18.0 -57.4Z"/><path transform="translate(353.7 105.2) rotate(1.8) translate(-16.1 0)" d="M8.2 -0.0L8.2 -56.6L24.1 -56.6L24.1 -0.0ZM3.6 -0.0Q2.6 -0.0 2.6 -1.0L2.6 -2.9Q2.6 -3.9 3.6 -4.2L5.7 -4.8Q7.5 -5.5 7.8 -6.0Q8.2 -6.4 8.2 -8.1L8.2 -18.0L24.1 -18.0L24.1 -8.3Q24.1 -6.5 24.4 -6.0Q24.8 -5.5 26.4 -5.0L30.4 -4.1Q31.3 -3.8 31.3 -2.8L31.3 -1.0Q31.3 -0.0 30.3 -0.0ZM8.2 -56.5L8.2 -71.6L10.1 -67.1L2.4 -68.8Q1.5 -69.0 1.5 -70.0L1.5 -72.3Q1.5 -73.3 2.5 -73.3L21.1 -76.2Q22.7 -76.4 23.4 -76.0Q24.1 -75.6 24.1 -74.2L24.1 -56.5Z"/><path transform="translate(384.5 105.9) rotate(0.7) translate(-16.1 0)" d="M8.2 -0.0L8.2 -56.6L24.1 -56.6L24.1 -0.0ZM3.6 -0.0Q2.6 -0.0 2.6 -1.0L2.6 -2.9Q2.6 -3.9 3.6 -4.2L5.7 -4.8Q7.5 -5.5 7.8 -6.0Q8.2 -6.4 8.2 -8.1L8.2 -18.0L24.1 -18.0L24.1 -8.3Q24.1 -6.5 24.4 -6.0Q24.8 -5.5 26.4 -5.0L30.4 -4.1Q31.3 -3.8 31.3 -2.8L31.3 -1.0Q31.3 -0.0 30.3 -0.0ZM8.2 -56.5L8.2 -71.6L10.1 -67.1L2.4 -68.8Q1.5 -69.0 1.5 -70.0L1.5 -72.3Q1.5 -73.3 2.5 -73.3L21.1 -76.2Q22.7 -76.4 23.4 -76.0Q24.1 -75.6 24.1 -74.2L24.1 -56.5Z"/><path transform="translate(430.7 105.7) rotate(-1.0) translate(-31.6 0)" d="M31.5 1.3Q23.3 1.3 17.1 -2.0Q10.9 -5.3 7.4 -11.2Q4.0 -17.1 4.0 -24.9Q4.0 -32.6 7.4 -38.5Q10.9 -44.3 17.1 -47.6Q23.3 -50.9 31.5 -50.9Q39.8 -50.9 46.0 -47.7Q52.2 -44.4 55.7 -38.5Q59.2 -32.7 59.2 -24.9Q59.2 -17.1 55.7 -11.2Q52.2 -5.3 46.0 -2.0Q39.8 1.3 31.5 1.3ZM31.8 -7.6Q37.0 -7.6 39.9 -11.8Q42.9 -15.9 42.9 -24.3Q42.9 -30.1 41.4 -34.0Q39.9 -37.9 37.3 -40.0Q34.6 -42.0 31.2 -42.0Q26.0 -42.0 23.1 -37.9Q20.2 -33.8 20.2 -25.3Q20.2 -16.8 23.5 -12.2Q26.7 -7.6 31.8 -7.6Z"/><path transform="translate(502.4 102.9) rotate(-3.4) translate(-41.7 0)" d="M22.9 0.5Q22.0 0.5 21.5 -0.4L4.8 -41.8Q4.1 -43.4 3.2 -44.2Q2.2 -45.0 0.7 -45.3L-0.7 -45.6Q-1.7 -45.8 -1.7 -46.8L-1.7 -48.7Q-1.7 -49.7 -0.7 -49.7L27.6 -49.7Q28.6 -49.7 28.6 -48.7L28.6 -46.7Q28.6 -45.8 27.6 -45.7L25.4 -45.4Q22.3 -45.0 21.6 -43.9Q20.9 -42.7 21.8 -40.2L26.9 -25.5Q28.0 -22.0 29.0 -18.5Q29.9 -15.0 30.7 -11.4L24.6 -3.6L40.4 -48.8Q40.7 -49.7 41.7 -49.7L48.0 -49.7Q48.9 -49.7 49.2 -48.8L57.9 -25.5Q59.2 -22.1 60.1 -18.7Q61.1 -15.3 61.9 -11.8L56.7 -3.6L68.1 -40.2Q69.1 -43.1 68.2 -44.2Q67.4 -45.3 64.8 -45.5L62.5 -45.7Q61.6 -45.8 61.6 -46.8L61.6 -48.7Q61.6 -49.7 62.6 -49.7L83.4 -49.7Q84.3 -49.7 84.3 -48.7L84.3 -46.7Q84.3 -45.7 83.3 -45.6L81.5 -45.3Q79.8 -44.9 78.9 -44.0Q78.0 -43.2 77.5 -41.8L62.5 -0.4Q62.1 0.5 61.2 0.5L55.0 0.5Q54.1 0.5 53.7 -0.4L40.2 -36.1L44.9 -40.6L30.4 -0.4Q30.0 0.5 29.1 0.5Z"/><path transform="translate(605.3 94.9) rotate(-4.9) translate(-40.9 0)" d="M46.6 1.3Q34.6 1.3 25.5 -3.6Q16.3 -8.5 11.2 -17.2Q6.2 -26.0 6.2 -37.5Q6.2 -49.0 11.2 -57.7Q16.3 -66.4 25.5 -71.3Q34.6 -76.2 46.6 -76.2Q52.6 -76.2 57.3 -75.1Q62.0 -74.0 64.7 -73.1L69.3 -72.3Q70.8 -72.1 71.5 -71.7Q72.2 -71.2 72.5 -70.0Q72.8 -68.8 72.9 -66.2L74.0 -49.4Q74.1 -48.5 73.1 -48.3L69.2 -47.8Q68.2 -47.6 67.9 -48.6L64.0 -58.0Q63.3 -59.6 62.8 -60.4Q62.3 -61.2 61.3 -62.2Q58.5 -64.6 54.9 -65.8Q51.4 -67.0 47.1 -67.0Q40.1 -67.0 35.0 -63.5Q29.9 -60.0 27.2 -53.4Q24.5 -46.7 24.5 -37.5Q24.5 -28.3 27.1 -21.7Q29.8 -15.1 34.7 -11.5Q39.7 -7.9 46.4 -7.9Q50.9 -7.9 54.6 -9.0Q58.2 -10.2 61.1 -12.5Q62.4 -13.9 62.9 -14.6Q63.4 -15.4 63.9 -16.6L67.9 -26.3Q68.2 -27.3 69.2 -27.1L73.1 -26.6Q74.1 -26.4 74.0 -25.5L72.8 -6.6Q72.7 -5.1 72.3 -4.3Q72.0 -3.6 70.8 -3.1Q69.7 -2.7 67.1 -2.2L64.7 -1.8Q62.0 -0.9 57.3 0.2Q52.6 1.3 46.6 1.3Z"/><path transform="translate(660.8 90.3) rotate(-4.4) translate(-16.1 0)" d="M8.2 -0.0L8.2 -56.6L24.1 -56.6L24.1 -0.0ZM3.6 -0.0Q2.6 -0.0 2.6 -1.0L2.6 -2.9Q2.6 -3.9 3.6 -4.2L5.7 -4.8Q7.5 -5.5 7.8 -6.0Q8.2 -6.4 8.2 -8.1L8.2 -18.0L24.1 -18.0L24.1 -8.3Q24.1 -6.5 24.4 -6.0Q24.8 -5.5 26.4 -5.0L30.4 -4.1Q31.3 -3.8 31.3 -2.8L31.3 -1.0Q31.3 -0.0 30.3 -0.0ZM8.2 -56.5L8.2 -71.6L10.1 -67.1L2.4 -68.8Q1.5 -69.0 1.5 -70.0L1.5 -72.3Q1.5 -73.3 2.5 -73.3L21.1 -76.2Q22.7 -76.4 23.4 -76.0Q24.1 -75.6 24.1 -74.2L24.1 -56.5Z"/><path transform="translate(709.5 87.0) rotate(-3.4) translate(-34.0 0)" d="M58.9 -16.2L58.9 -4.4L57.0 -7.9L64.8 -5.2Q65.7 -4.8 65.7 -3.9L65.7 -1.9Q65.7 -1.0 64.7 -0.8L46.2 1.2Q45.0 1.3 44.4 1.0Q43.9 0.6 43.9 -0.3L43.9 -12.2L43.1 -13.6L43.1 -16.2ZM23.4 1.3Q15.5 1.3 11.9 -2.9Q8.2 -7.1 8.2 -16.3L8.2 -31.1L24.1 -31.1L24.1 -18.5Q24.1 -10.5 31.9 -10.5Q38.3 -10.5 44.7 -15.7L46.1 -13.0Q44.2 -9.1 40.8 -5.9Q37.4 -2.6 33.0 -0.6Q28.6 1.3 23.4 1.3ZM43.1 -16.2L43.1 -31.1L58.9 -31.1L58.9 -16.2ZM8.2 -31.1L8.2 -46.2L10.1 -41.7L2.5 -43.4Q1.5 -43.6 1.5 -44.6L1.5 -46.9Q1.5 -47.9 2.5 -48.0L21.1 -50.8Q22.7 -51.0 23.4 -50.6Q24.1 -50.2 24.1 -48.8L24.1 -31.1ZM43.1 -31.1L43.1 -46.2L45.0 -41.7L37.3 -43.4Q36.4 -43.6 36.4 -44.6L36.4 -46.9Q36.4 -47.9 37.4 -48.0L55.9 -50.8Q57.6 -51.0 58.3 -50.6Q58.9 -50.2 58.9 -48.8L58.9 -31.1Z"/><path transform="translate(774.1 84.3) rotate(-1.2) translate(-32.2 0)" d="M6.6 -56.6L22.5 -56.6L22.5 -9.3L13.0 0.6Q12.7 0.9 12.3 1.1Q11.9 1.3 11.4 1.3L7.5 1.3Q6.6 1.3 6.6 0.3ZM19.8 -11.0Q21.5 -9.6 24.1 -8.8Q26.7 -8.0 30.6 -8.0Q37.2 -8.0 40.8 -12.4Q44.4 -16.9 44.4 -24.9Q44.4 -31.8 41.4 -35.6Q38.4 -39.4 33.1 -39.4Q30.1 -39.4 27.1 -38.1Q24.1 -36.7 21.4 -34.1L20.3 -36.7Q22.9 -43.2 28.3 -47.0Q33.8 -50.9 40.1 -50.9Q46.3 -50.9 50.9 -47.9Q55.4 -44.9 57.9 -39.4Q60.4 -33.8 60.4 -26.3Q60.4 -17.8 57.3 -11.6Q54.2 -5.4 48.6 -2.0Q42.9 1.3 35.0 1.3Q29.0 1.3 24.5 -0.8Q20.0 -2.9 16.0 -7.5ZM6.6 -56.5L6.6 -71.6L8.5 -67.1L0.8 -68.8Q-0.1 -69.0 -0.1 -70.0L-0.1 -72.3Q-0.1 -73.3 0.9 -73.3L19.5 -76.2Q21.1 -76.4 21.8 -76.0Q22.5 -75.6 22.5 -74.2L22.5 -56.5Z"/></g></symbol>
+<symbol id="mark" viewBox="0 0 1 1"><path class="wm-dry" d="M.04 .01Q.5 .075 .96 .01Q.995 .005 .99 .04Q.945 .5 .99 .96Q.995 .995 .96 .99Q.5 .925 .04 .99Q.005 .995 .01 .96Q.055 .5 .01 .04Q.005 .005 .04 .01Z"/><g clip-path="url(#mark-water)"><path class="wm-wet" d="M.04 .01Q.5 .075 .96 .01Q.995 .005 .99 .04Q.945 .5 .99 .96Q.995 .995 .96 .99Q.5 .925 .04 .99Q.005 .995 .01 .96Q.055 .5 .01 .04Q.005 .005 .04 .01Z"/></g></symbol>
+<clipPath id="mark-water"><path d="M0 .6Q.125 .53 .25 .6T.5 .6T.75 .6T1 .6V1H0Z"/></clipPath>
+</defs></svg>
+<nav class="proto" aria-label="시안 화면 전환"><a href="#home">홈</a><a href="#genre">장르 상세</a><a href="#artist">아티스트 상세</a></nav>
+<header class="site"><div class="wrap">
+<a class="logo" href="#home" aria-label="Wet Pillow Club 홈"><svg viewBox="0 0 811 108" aria-hidden="true" focusable="false"><use href="#wordmark"/></svg></a>
+<p class="tagline">잠이 오지 않는 밤에 듣는 슈게이징과 드림 팝, 그 주변의 음악을 기록합니다.</p>
+<nav id="menu" aria-label="주 메뉴"><ul><li><a href="#genre" data-nav="genre" lang="en">Genres</a></li><li><a href="#artist" data-nav="artist" lang="en">Artists</a></li><li><a href="#" data-nav="" lang="en">Albums</a></li><li><a href="#" data-nav="" lang="en">Articles</a></li></ul></nav>
+<button class="search-open" type="button" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>검색</span></button>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">메뉴</button>
+</div></header>
+<main id="home" class="view" tabindex="-1" aria-label="홈">
+<h1 class="sr">Wet Pillow Club</h1>
+<article class="cover-story">
+<span class="plate tone-rose wide" aria-hidden="true"><svg viewBox="0 0 320 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(160 85) scale(1.5 1)"><text class="far" font-size="150">Loveless</text></g><g transform="translate(160 83) scale(1.25 1)"><text class="mid" font-size="104">Loveless</text></g><g transform="translate(160 83) scale(1.25 1)"><text class="ring" font-size="104">Loveless</text></g></svg></span>
+<div class="wrap cover-text">
+<h2><a href="#">잡음 아래에서 멜로디가 들릴 때까지</a></h2>
+<div class="cover-side"><p>처음에는 흐리고, 여러 번 들으면 또렷해진다. 보컬을 낮추고 기타를 겹쳐 쌓은 My Bloody Valentine의 1991년 앨범 <i lang="en">Loveless</i>를 믹스의 순서대로 따라 듣는다.</p>
+<p class="meta"><span>칼럼</span><time datetime="2026-12-28">2026년 12월 28일</time></p></div>
+</div></article>
+
+<section class="wrap sec step-1" aria-labelledby="h-genre"><div class="sec-head"><h2 id="h-genre">장르 계보</h2><p>왼쪽에서 오른쪽으로 갈수록 나중에 갈라져 나온 장르입니다. 처음이라면 크게 적힌 두 장르부터 읽어 보세요.</p><a class="more" href="#">장르 전체 보기</a></div>
+<nav aria-label="장르 계보"><ul class="tree"><li><a class="node" href="#"><span class="en" lang="en">Rock</span> <span class="ko">록</span></a><ul><li><a class="node" href="#"><span class="en" lang="en">Alternative Rock</span> <span class="ko">얼터너티브 록</span></a><ul><li><a class="node big tone-rose" href="#genre"><span class="en" lang="en">Shoegaze</span> <span class="ko">슈게이즈</span></a><ul><li><a class="node" href="#"><span class="en" lang="en">Nu Gaze</span> <span class="ko">누 게이즈</span></a></li><li><a class="node" href="#"><span class="en" lang="en">Grungegaze</span> <span class="ko">그런지게이즈</span></a></li></ul></li><li><a class="node big tone-tide" href="#"><span class="en" lang="en">Dream Pop</span> <span class="ko">드림 팝</span></a></li><li><a class="node" href="#"><span class="en" lang="en">Noise Pop</span> <span class="ko">노이즈 팝</span></a></li><li><a class="node" href="#"><span class="en" lang="en">Indie Rock</span> <span class="ko">인디 록</span></a><ul><li><a class="node" href="#"><span class="en" lang="en">Slowcore</span> <span class="ko">슬로우코어</span></a></li></ul></li><li><a class="node" href="#"><span class="en" lang="en">Post-Rock</span> <span class="ko">포스트 록</span></a></li><li><a class="node" href="#"><span class="en" lang="en">Britpop</span> <span class="ko">브릿팝</span></a></li></ul></li><li><a class="node" href="#"><span class="en" lang="en">Punk Rock</span> <span class="ko">펑크 록</span></a><ul><li><a class="node" href="#"><span class="en" lang="en">Post-punk</span> <span class="ko">포스트펑크</span></a><ul><li><a class="node" href="#"><span class="en" lang="en">Gothic Rock</span> <span class="ko">고딕 록</span></a><ul><li><a class="node" href="#"><span class="en" lang="en">Ethereal Wave</span> <span class="ko">이시리얼 웨이브</span></a></li></ul></li></ul></li></ul></li><li><a class="node" href="#"><span class="en" lang="en">Heavy Metal</span> <span class="ko">헤비 메탈</span></a><ul><li><a class="node" href="#"><span class="en" lang="en">Black Metal</span> <span class="ko">블랙 메탈</span></a><ul><li><a class="node" href="#"><span class="en" lang="en">Blackgaze</span> <span class="ko">블랙게이즈</span></a></li></ul></li></ul></li></ul></li></ul></nav></section>
+
+<section class="step-2" aria-labelledby="h-artist"><div class="wrap sec"><div class="sec-head"><h2 id="h-artist">아티스트</h2><a class="more" href="#">아티스트 전체 보기</a></div>
+<ul class="artists">
+<li class="artist"><span class="plate tone-rose pillow" aria-hidden="true"><svg viewBox="0 0 150 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(93 85) scale(1.5 1)"><text class="far" font-size="150">Valentine</text></g><g transform="translate(93 83) scale(1.25 1)"><text class="mid" font-size="104">Valentine</text></g><g transform="translate(93 83) scale(1.25 1)"><text class="ring" font-size="104">Valentine</text></g></svg></span>
+<h3><a href="#artist"><span class="en" lang="en">My Bloody Valentine</span> <span class="ko">마이 블러디 발렌타인</span></a></h3>
+<p>1983년 더블린에서 결성된 아일랜드 록 밴드. 왜곡된 기타 질감, 낮게 깔린 보컬, 비전형적인 프로덕션으로 슈게이즈의 선구자로 꼽힌다.</p>
+<ul class="inline-links"><li><a href="#genre" lang="en">Shoegaze</a></li><li><a href="#" lang="en">Dream Pop</a></li></ul></li>
+<li class="artist"><span class="plate tone-tide pillow" aria-hidden="true"><svg viewBox="0 0 150 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(55 85) scale(1.5 1)"><text class="far" font-size="150">Cocteau</text></g><g transform="translate(55 83) scale(1.25 1)"><text class="mid" font-size="104">Cocteau</text></g><g transform="translate(55 83) scale(1.25 1)"><text class="ring" font-size="104">Cocteau</text></g></svg></span>
+<h3><a href="#"><span class="en" lang="en">Cocteau Twins</span> <span class="ko">콕토 트윈스</span></a></h3>
+<p>1979년 스코틀랜드 그랜지머스에서 결성된 록 밴드. Elizabeth Fraser의 소프라노 보컬과 Robin Guthrie의 이펙트 기타로 드림 팝을 개척했다.</p>
+<ul class="inline-links"><li><a href="#" lang="en">Dream Pop</a></li><li><a href="#" lang="en">Ethereal Wave</a></li></ul></li>
+<li class="artist"><span class="plate tone-rose inv pillow" aria-hidden="true"><svg viewBox="0 0 150 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(45 85) scale(1.5 1)"><text class="far" font-size="150">Slowdive</text></g><g transform="translate(45 83) scale(1.25 1)"><text class="mid" font-size="104">Slowdive</text></g><g transform="translate(45 83) scale(1.25 1)"><text class="ring" font-size="104">Slowdive</text></g></svg></span>
+<h3><a href="#"><span class="en" lang="en">Slowdive</span> <span class="ko">슬로우다이브</span></a></h3>
+<p>1989년 잉글랜드 레딩에서 결성된 슈게이즈·드림 팝 밴드. 1995년 활동을 멈췄다가 2014년 재결성했고, 2023년 정규 5집까지 발표했다.</p>
+<ul class="inline-links"><li><a href="#genre" lang="en">Shoegaze</a></li><li><a href="#" lang="en">Dream Pop</a></li></ul></li>
+<li class="artist"><span class="plate tone-amber pillow" aria-hidden="true"><svg viewBox="0 0 150 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(85 85) scale(1.5 1)"><text class="far" font-size="150">Jesus</text></g><g transform="translate(85 83) scale(1.25 1)"><text class="mid" font-size="104">Jesus</text></g><g transform="translate(85 83) scale(1.25 1)"><text class="ring" font-size="104">Jesus</text></g></svg></span>
+<h3><a href="#"><span class="en" lang="en">The Jesus and Mary Chain</span> <span class="ko">더 지저스 앤 메리 체인</span></a></h3>
+<p>스코틀랜드 이스트킬브라이드의 록 밴드. 1985년 데뷔 앨범 Psychocandy로 팝 멜로디와 기타 노이즈를 겹친 노이즈 팝의 원형을 만들었다.</p>
+<ul class="inline-links"><li><a href="#" lang="en">Noise Pop</a></li><li><a href="#" lang="en">Post-punk</a></li></ul></li>
+<li class="artist"><span class="plate tone-ash pillow" aria-hidden="true"><svg viewBox="0 0 150 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(75 85) scale(1.5 1)"><text class="far" font-size="150">Low</text></g><g transform="translate(75 83) scale(1.25 1)"><text class="mid" font-size="104">Low</text></g><g transform="translate(75 83) scale(1.25 1)"><text class="ring" font-size="104">Low</text></g></svg></span>
+<h3><a href="#"><span class="en" lang="en">Low</span> <span class="ko">로우</span></a></h3>
+<p>미네소타 덜루스의 인디 록 3인조. 볼륨을 낮추고 템포를 늦춘 연주로 슬로우코어의 원형을 만들었다.</p>
+<ul class="inline-links"><li><a href="#" lang="en">Slowcore</a></li><li><a href="#" lang="en">Dream Pop</a></li></ul></li>
+<li class="artist"><span class="plate tone-plum pillow" aria-hidden="true"><svg viewBox="0 0 150 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(15 85) scale(1.5 1)"><text class="far" font-size="150">Deafheaven</text></g><g transform="translate(15 83) scale(1.25 1)"><text class="mid" font-size="104">Deafheaven</text></g><g transform="translate(15 83) scale(1.25 1)"><text class="ring" font-size="104">Deafheaven</text></g></svg></span>
+<h3><a href="#"><span class="en" lang="en">Deafheaven</span> <span class="ko">데프헤븐</span></a></h3>
+<p>2010년 미국 샌프란시스코에서 결성된 블랙게이즈 밴드. 블랙 메탈과 슈게이즈·포스트록을 결합한 사운드로 블랙게이즈를 대중화했다.</p>
+<ul class="inline-links"><li><a href="#" lang="en">Blackgaze</a></li><li><a href="#genre" lang="en">Shoegaze</a></li></ul></li>
+</ul></div></section>
+
+<section class="wrap sec step-3" aria-labelledby="h-album"><div class="sec-head"><h2 id="h-album">앨범</h2><p>불을 끄고 처음부터 끝까지 들어 볼 만한 음반을 모았습니다.</p><a class="more" href="#">앨범 전체 보기</a></div>
+<ul class="albums lead">
+<li class="album first"><a class="cover" href="#" tabindex="-1" aria-hidden="true"><span class="plate tone-rose " aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(10 85) scale(1.5 1)"><text class="far" font-size="150">Souvlaki</text></g><g transform="translate(10 83) scale(1.25 1)"><text class="mid" font-size="104">Souvlaki</text></g><g transform="translate(10 83) scale(1.25 1)"><text class="ring" font-size="104">Souvlaki</text></g></svg></span></a><h3 lang="en"><a href="#">Souvlaki</a></h3><p class="meta"><a href="#" lang="en">Slowdive</a> <span>1993</span></p></li>
+<li class="album "><a class="cover" href="#" tabindex="-1" aria-hidden="true"><span class="plate tone-tide " aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(110 85) scale(1.5 1)"><text class="far" font-size="150">Heaven</text></g><g transform="translate(110 83) scale(1.25 1)"><text class="mid" font-size="104">Heaven</text></g><g transform="translate(110 83) scale(1.25 1)"><text class="ring" font-size="104">Heaven</text></g></svg></span></a><h3 lang="en"><a href="#">Heaven or Las Vegas</a></h3><p class="meta"><a href="#" lang="en">Cocteau Twins</a> <span>1990</span></p></li>
+<li class="album "><a class="cover" href="#" tabindex="-1" aria-hidden="true"><span class="plate tone-rose inv " aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(140 85) scale(1.5 1)"><text class="far" font-size="150">Nowhere</text></g><g transform="translate(140 83) scale(1.25 1)"><text class="mid" font-size="104">Nowhere</text></g><g transform="translate(140 83) scale(1.25 1)"><text class="ring" font-size="104">Nowhere</text></g></svg></span></a><h3 lang="en"><a href="#">Nowhere</a></h3><p class="meta"><a href="#" lang="en">Ride</a> <span>1990</span></p></li>
+<li class="album "><a class="cover" href="#" tabindex="-1" aria-hidden="true"><span class="plate tone-amber " aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(20 85) scale(1.5 1)"><text class="far" font-size="150">Psychocandy</text></g><g transform="translate(20 83) scale(1.25 1)"><text class="mid" font-size="104">Psychocandy</text></g><g transform="translate(20 83) scale(1.25 1)"><text class="ring" font-size="104">Psychocandy</text></g></svg></span></a><h3 lang="en"><a href="#">Psychocandy</a></h3><p class="meta"><a href="#" lang="en">The Jesus and Mary Chain</a> <span>1985</span></p></li>
+<li class="album "><a class="cover" href="#" tabindex="-1" aria-hidden="true"><span class="plate tone-plum " aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(70 85) scale(1.5 1)"><text class="far" font-size="150">Sunbather</text></g><g transform="translate(70 83) scale(1.25 1)"><text class="mid" font-size="104">Sunbather</text></g><g transform="translate(70 83) scale(1.25 1)"><text class="ring" font-size="104">Sunbather</text></g></svg></span></a><h3 lang="en"><a href="#">Sunbather</a></h3><p class="meta"><a href="#" lang="en">Deafheaven</a> <span>2013</span></p></li>
+<li class="album "><a class="cover" href="#" tabindex="-1" aria-hidden="true"><span class="plate tone-rose inv " aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(70 85) scale(1.5 1)"><text class="far" font-size="150">Spooky</text></g><g transform="translate(70 83) scale(1.25 1)"><text class="mid" font-size="104">Spooky</text></g><g transform="translate(70 83) scale(1.25 1)"><text class="ring" font-size="104">Spooky</text></g></svg></span></a><h3 lang="en"><a href="#">Spooky</a></h3><p class="meta"><a href="#" lang="en">Lush</a> <span>1992</span></p></li>
+<li class="album "><a class="cover" href="#" tabindex="-1" aria-hidden="true"><span class="plate tone-ash " aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(0 85) scale(1.5 1)"><text class="far" font-size="150">Things</text></g><g transform="translate(0 83) scale(1.25 1)"><text class="mid" font-size="104">Things</text></g><g transform="translate(0 83) scale(1.25 1)"><text class="ring" font-size="104">Things</text></g></svg></span></a><h3 lang="en"><a href="#">Things We Lost in the Fire</a></h3><p class="meta"><a href="#" lang="en">Low</a> <span>2001</span></p></li>
+<li class="album "><a class="cover" href="#" tabindex="-1" aria-hidden="true"><span class="plate tone-rose " aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(-40 85) scale(1.5 1)"><text class="far" font-size="150">Whirlpool</text></g><g transform="translate(-40 83) scale(1.25 1)"><text class="mid" font-size="104">Whirlpool</text></g><g transform="translate(-40 83) scale(1.25 1)"><text class="ring" font-size="104">Whirlpool</text></g></svg></span></a><h3 lang="en"><a href="#">Whirlpool</a></h3><p class="meta"><a href="#" lang="en">Chapterhouse</a> <span>1991</span></p></li>
+<li class="album "><a class="cover" href="#" tabindex="-1" aria-hidden="true"><span class="plate tone-cobalt " aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(100 85) scale(1.5 1)"><text class="far" font-size="150">Parklife</text></g><g transform="translate(100 83) scale(1.25 1)"><text class="mid" font-size="104">Parklife</text></g><g transform="translate(100 83) scale(1.25 1)"><text class="ring" font-size="104">Parklife</text></g></svg></span></a><h3 lang="en"><a href="#">Parklife</a></h3><p class="meta"><a href="#" lang="en">Blur</a> <span>1994</span></p></li>
+</ul></section>
+
+<section class="wrap sec step-4" aria-labelledby="h-article"><div class="sec-head"><h2 id="h-article">최근 글</h2><a class="more" href="#">글 전체 보기</a></div>
+<ul class="articles">
+<li class="article"><h3><a href="#">드림 팝과 슈게이즈는 어디에서 갈라지나</a></h3><p>둘은 자주 섞여 쓰이지만 기타와 보컬의 자리가 다르다. 같은 해에 나온 앨범 두 장을 나란히 놓고 비교한다.</p><div class="meta"><span>칼럼</span><time datetime="2026-12-21">2026년 12월 21일</time><ul class="inline-links"><li><a href="#" lang="en">Dream Pop</a></li><li><a href="#genre" lang="en">Shoegaze</a></li></ul></div></li>
+<li class="article"><h3><a href="#">Souvlaki를 처음 듣는 사람에게</a></h3><p>발매 당시보다 훗날 더 많이 불린 앨범. 어느 곡에서 시작하면 좋을지, 무엇을 들으면 좋을지 적었다.</p><div class="meta"><span>리뷰</span><time datetime="2026-12-14">2026년 12월 14일</time><ul class="inline-links"><li><a href="#genre" lang="en">Shoegaze</a></li></ul></div></li>
+<li class="article"><h3><a href="#">조롱으로 시작된 이름, 슈게이징</a></h3><p>1991년 영국 음악 언론이 비꼬듯 쓰던 말이 어떻게 장르의 이름으로 남았는지 살펴본다.</p><div class="meta"><span>칼럼</span><time datetime="2026-12-07">2026년 12월 7일</time><ul class="inline-links"><li><a href="#genre" lang="en">Shoegaze</a></li></ul></div></li>
+<li class="article"><h3><a href="#">블랙 메탈이 분홍색 커버를 입었을 때</a></h3><p>Deafheaven의 Sunbather가 블랙게이즈를 더 넓은 청중에게 데려간 과정을 정리한다.</p><div class="meta"><span>칼럼</span><time datetime="2026-11-30">2026년 11월 30일</time><ul class="inline-links"><li><a href="#" lang="en">Blackgaze</a></li><li><a href="#" lang="en">Black Metal</a></li></ul></div></li>
+</ul></section>
+</main>
+<main id="genre" class="view" tabindex="-1" aria-label="장르 상세 Shoegaze">
+<header class="genre-head tone-rose">
+<span class="plate tone-rose side" aria-hidden="true"><svg viewBox="0 0 170 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(79 85) scale(1.5 1)"><text class="far" font-size="150">gaze</text></g><g transform="translate(79 83) scale(1.25 1)"><text class="mid" font-size="104">gaze</text></g><g transform="translate(79 83) scale(1.25 1)"><text class="ring" font-size="104">gaze</text></g></svg></span>
+<div class="wrap"><div class="genre-title">
+<nav class="path" aria-label="장르 위치"><ol><li><a href="#" lang="en">Rock</a></li><li><a href="#" lang="en">Alternative Rock</a></li></ol></nav>
+<h1><span class="en" lang="en">Shoegaze</span> <span class="ko">슈게이즈</span></h1>
+<p class="lede">겹겹의 기타 이펙트와 묻힌 보컬로 “소리의 벽”을 만드는 인디·얼터너티브 록의 하위 장르. 1980년대 후반~90년대 초 영국을 중심으로 형성됐다.</p>
+<p class="meta">AI 작성</p>
+</div></div></header>
+
+<section class="step-2" aria-label="이어지는 장르"><div class="wrap relations">
+<div><h2>상위 장르</h2><ul class="rels"><li><a class="rel-name" href="#"><span class="en" lang="en">Alternative Rock</span> <span class="ko">얼터너티브 록</span></a><p>펑크 이후 인디 레이블과 대학 라디오의 언더그라운드에서 출발한 록.</p></li></ul></div>
+<div><h2>하위 장르</h2><ul class="rels"><li><a class="rel-name" href="#"><span class="en" lang="en">Nu Gaze</span> <span class="ko">누 게이즈</span></a><p>2000년대 이후 슈게이즈를 다시 꺼내 든 밴드들의 흐름.</p></li><li><a class="rel-name" href="#"><span class="en" lang="en">Grungegaze</span> <span class="ko">그런지게이즈</span></a><p>그런지의 무게와 슈게이즈의 질감을 합친 2010년대의 갈래.</p></li></ul></div>
+<div><h2>관련 장르</h2><ul class="rel-list"><li><a href="#"><span class="en" lang="en">Dream Pop</span> <span class="ko">드림 팝</span></a></li><li><a href="#"><span class="en" lang="en">Noise Rock</span> <span class="ko">노이즈 록</span></a></li><li><a href="#"><span class="en" lang="en">Post-Rock</span> <span class="ko">포스트 록</span></a></li><li><a href="#"><span class="en" lang="en">Indie Rock</span> <span class="ko">인디 록</span></a></li><li><a href="#"><span class="en" lang="en">Grunge</span> <span class="ko">그런지</span></a></li><li><a href="#"><span class="en" lang="en">Britpop</span> <span class="ko">브릿팝</span></a></li><li><a href="#"><span class="en" lang="en">J-Rock</span> <span class="ko">제이록</span></a></li></ul></div>
+</div></section>
+
+<div class="wrap reading">
+<nav class="toc" aria-label="본문 차례"><h2>차례</h2><ul><li><a href="#g-sound">소리의 특징</a></li><li><a href="#g-history">역사</a></li><li><a href="#g-dream">드림 팝과의 차이</a></li><li><a href="#g-artists">대표 아티스트</a></li><li><a href="#g-albums">대표 앨범</a></li><li><a href="#g-sources">출처</a></li></ul></nav>
+<article class="prose">
+<h2 id="g-sound">소리의 특징</h2>
+<p>슈게이즈는 왜곡과 벤딩, 플랜저를 건 기타를 여러 겹 쌓아 개별 악기를 구분하기 어려운 소리의 덩어리를 만든다. 보컬은 앞으로 나서지 않고 믹스 안쪽으로 묻혀 하나의 악기처럼 들린다. 가사를 또렷이 전하는 것보다 목소리의 결을 남기는 쪽에 가깝다.</p>
+<h3>자주 쓰는 재료</h3>
+<ul>
+<li><strong>리버브와 딜레이.</strong> 소리의 꼬리를 늘여 앞 음과 뒤 음을 겹친다.</li>
+<li><strong>트레몰로와 코러스.</strong> 음정과 음량을 조금씩 흔들어 윤곽을 흐린다.</li>
+<li><strong>디스토션.</strong> 겹친 음을 한 덩어리로 뭉친다.</li>
+</ul>
+<p>무대에서 움직임이 적고 기타리스트가 발밑의 이펙터 페달을 내려다본다는 점에서 이름이 붙었다. 앨범 아트워크와 영상에서도 사물을 극단적으로 확대해 윤곽이 사라지는 추상적인 이미지를 즐겨 썼다.</p>
+<h2 id="g-history">역사</h2>
+<h3>뿌리와 확립</h3>
+<p>Phil Spector의 월 오브 사운드, 1960년대 사이키델릭 팝, The Velvet Underground가 먼 뿌리로 꼽힌다. 가까운 선구로는 <a href="#">Cocteau Twins</a>와 <a href="#">The Jesus and Mary Chain</a>이 있다. 1988년 <a href="#artist">My Bloody Valentine</a>이 <i lang="en">You Made Me Realise</i> EP와 <i lang="en">Isn’t Anything</i>을 내면서 장르의 틀이 잡혔다.</p>
+<h3>짧은 전성기</h3>
+<p>1989년부터 1991년 사이 Ride, Slowdive, Lush, Chapterhouse, Swervedriver가 런던과 템스 밸리를 중심으로 활동했다. ‘슈게이징’은 1991년 영국 음악 언론이 조롱조로 쓰기 시작한 말이다. 같은 해 11월 <i lang="en">Loveless</i>로 정점에 이른 뒤 미국의 그런지와 영국의 브릿팝에 밀려났다.</p>
+<h3>다시 듣기</h3>
+<p>2000년대 이후 인터넷을 통해 새로운 청중이 이 음반들을 찾아냈다. 2007년 My Bloody Valentine의 재결합 소식 이후 다른 밴드들도 차례로 돌아왔고, 블랙 메탈이나 그런지와 섞인 새로운 갈래도 생겼다.</p>
+<h2 id="g-dream">드림 팝과의 차이</h2>
+<p>두 말은 자주 섞여 쓰이고, 1990년대 미국에서는 드림 팝이 슈게이징까지 아우르는 이름이었다. Galaxie 500의 Dean Wareham은 둘을 이렇게 구분했다.</p>
+<blockquote><p>슈게이즈는 “더 공격적인 소리의 벽”, 드림 팝은 “멜로디와 대선율의 여지가 더 큰 것”.</p><footer>Dean Wareham, Wikipedia ‘Dream pop’ 문서에서 재인용</footer></blockquote>
+<p>처음 듣는다면 다음 순서가 무난하다.</p>
+<ol><li>드림 팝에 가까운 <i lang="en">Souvlaki</i>로 귀를 익힌다.</li><li><i lang="en">Nowhere</i>에서 기타의 속도감을 듣는다.</li><li><i lang="en">Loveless</i>로 넘어가 겹친 소리 속에서 멜로디를 찾는다.</li></ol>
+</article></div>
+
+<section class="step-2" aria-labelledby="g-artists"><div class="wrap sec"><div class="sec-head"><h2 id="g-artists">대표 아티스트</h2></div>
+<ul class="artists">
+<li class="artist"><span class="plate tone-rose pillow" aria-hidden="true"><svg viewBox="0 0 150 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(93 85) scale(1.5 1)"><text class="far" font-size="150">Valentine</text></g><g transform="translate(93 83) scale(1.25 1)"><text class="mid" font-size="104">Valentine</text></g><g transform="translate(93 83) scale(1.25 1)"><text class="ring" font-size="104">Valentine</text></g></svg></span>
+<h3><a href="#artist"><span class="en" lang="en">My Bloody Valentine</span> <span class="ko">마이 블러디 발렌타인</span></a></h3>
+<p>1983년 더블린에서 결성된 아일랜드 록 밴드. 왜곡된 기타 질감, 낮게 깔린 보컬, 비전형적인 프로덕션으로 슈게이즈의 선구자로 꼽힌다.</p>
+<ul class="inline-links"><li><a href="#genre" lang="en">Shoegaze</a></li><li><a href="#" lang="en">Dream Pop</a></li></ul></li>
+<li class="artist"><span class="plate tone-rose inv pillow" aria-hidden="true"><svg viewBox="0 0 150 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(45 85) scale(1.5 1)"><text class="far" font-size="150">Slowdive</text></g><g transform="translate(45 83) scale(1.25 1)"><text class="mid" font-size="104">Slowdive</text></g><g transform="translate(45 83) scale(1.25 1)"><text class="ring" font-size="104">Slowdive</text></g></svg></span>
+<h3><a href="#"><span class="en" lang="en">Slowdive</span> <span class="ko">슬로우다이브</span></a></h3>
+<p>1989년 잉글랜드 레딩에서 결성된 슈게이즈·드림 팝 밴드. 1995년 활동을 멈췄다가 2014년 재결성했고, 2023년 정규 5집까지 발표했다.</p>
+<ul class="inline-links"><li><a href="#genre" lang="en">Shoegaze</a></li><li><a href="#" lang="en">Dream Pop</a></li></ul></li>
+<li class="artist"><span class="plate tone-rose pillow" aria-hidden="true"><svg viewBox="0 0 150 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(95 85) scale(1.5 1)"><text class="far" font-size="150">Ride</text></g><g transform="translate(95 83) scale(1.25 1)"><text class="mid" font-size="104">Ride</text></g><g transform="translate(95 83) scale(1.25 1)"><text class="ring" font-size="104">Ride</text></g></svg></span>
+<h3><a href="#"><span class="en" lang="en">Ride</span> <span class="ko">라이드</span></a></h3>
+<p>1988년 옥스퍼드에서 결성된 영국 밴드. 1990년 EP 세 장과 데뷔 앨범 Nowhere로 슈게이즈의 중심에 섰고 2014년 재결성해 지금도 활동한다.</p>
+<ul class="inline-links"><li><a href="#genre" lang="en">Shoegaze</a></li><li><a href="#" lang="en">Dream Pop</a></li></ul></li>
+<li class="artist"><span class="plate tone-rose inv pillow" aria-hidden="true"><svg viewBox="0 0 150 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(59 85) scale(1.5 1)"><text class="far" font-size="150">Lush</text></g><g transform="translate(59 83) scale(1.25 1)"><text class="mid" font-size="104">Lush</text></g><g transform="translate(59 83) scale(1.25 1)"><text class="ring" font-size="104">Lush</text></g></svg></span>
+<h3><a href="#"><span class="en" lang="en">Lush</span> <span class="ko">러시</span></a></h3>
+<p>1987년 런던에서 결성된 영국 밴드. 4AD에서 슈게이즈와 드림 팝의 대표작을 남기고 브릿팝 쪽으로 이동한 뒤 1998년 해체했다.</p>
+<ul class="inline-links"><li><a href="#genre" lang="en">Shoegaze</a></li><li><a href="#" lang="en">Britpop</a></li></ul></li>
+</ul></div></section>
+<section class="wrap sec step-3" aria-labelledby="g-albums"><div class="sec-head"><h2 id="g-albums">대표 앨범</h2></div>
+<ul class="albums row4">
+<li class="album "><a class="cover" href="#" tabindex="-1" aria-hidden="true"><span class="plate tone-rose " aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(80 85) scale(1.5 1)"><text class="far" font-size="150">Loveless</text></g><g transform="translate(80 83) scale(1.25 1)"><text class="mid" font-size="104">Loveless</text></g><g transform="translate(80 83) scale(1.25 1)"><text class="ring" font-size="104">Loveless</text></g></svg></span></a><h3 lang="en"><a href="#">Loveless</a></h3><p class="meta"><a href="#artist" lang="en">My Bloody Valentine</a> <span>1991</span></p></li>
+<li class="album "><a class="cover" href="#" tabindex="-1" aria-hidden="true"><span class="plate tone-rose " aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(10 85) scale(1.5 1)"><text class="far" font-size="150">Souvlaki</text></g><g transform="translate(10 83) scale(1.25 1)"><text class="mid" font-size="104">Souvlaki</text></g><g transform="translate(10 83) scale(1.25 1)"><text class="ring" font-size="104">Souvlaki</text></g></svg></span></a><h3 lang="en"><a href="#">Souvlaki</a></h3><p class="meta"><a href="#" lang="en">Slowdive</a> <span>1993</span></p></li>
+<li class="album "><a class="cover" href="#" tabindex="-1" aria-hidden="true"><span class="plate tone-rose inv " aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(140 85) scale(1.5 1)"><text class="far" font-size="150">Nowhere</text></g><g transform="translate(140 83) scale(1.25 1)"><text class="mid" font-size="104">Nowhere</text></g><g transform="translate(140 83) scale(1.25 1)"><text class="ring" font-size="104">Nowhere</text></g></svg></span></a><h3 lang="en"><a href="#">Nowhere</a></h3><p class="meta"><a href="#" lang="en">Ride</a> <span>1990</span></p></li>
+<li class="album "><a class="cover" href="#" tabindex="-1" aria-hidden="true"><span class="plate tone-rose inv " aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(70 85) scale(1.5 1)"><text class="far" font-size="150">Spooky</text></g><g transform="translate(70 83) scale(1.25 1)"><text class="mid" font-size="104">Spooky</text></g><g transform="translate(70 83) scale(1.25 1)"><text class="ring" font-size="104">Spooky</text></g></svg></span></a><h3 lang="en"><a href="#">Spooky</a></h3><p class="meta"><a href="#" lang="en">Lush</a> <span>1992</span></p></li>
+</ul></section>
+<section class="wrap sources step-4" aria-labelledby="g-sources"><h2 id="g-sources">출처</h2><ul>
+<li><a href="https://en.wikipedia.org/wiki/Shoegaze">Shoegaze, Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Dream_pop">Dream pop, Wikipedia</a></li>
+<li><a href="#">Shoegaze Music: 17 Songs That Chart the Genre’s History—and Its Future, Berklee</a></li>
+<li><a href="#">A legacy of sonic bliss and exploration: a brief history of shoegaze, Mixdown</a></li>
+</ul></section>
+</main>
+<main id="artist" class="view" tabindex="-1" aria-label="아티스트 상세 My Bloody Valentine">
+<header class="wrap artist-head">
+<div class="artist-title"><h1><span class="en" lang="en">My Bloody Valentine</span> <span class="ko">마이 블러디 발렌타인</span></h1>
+<p class="lede">1983년 더블린에서 결성된 아일랜드 록 밴드. 왜곡된 기타 질감, 낮게 깔린 보컬, 비전형적인 프로덕션으로 슈게이즈의 선구자로 꼽힌다.</p>
+<dl class="facts"><div><dt>형태</dt><dd>밴드</dd></div><div><dt>국가</dt><dd lang="en">Ireland</dd></div><div><dt>도시</dt><dd lang="en">Dublin</dd></div><div><dt>활동</dt><dd>1983년부터 현재</dd></div></dl>
+<p class="meta">AI 작성</p></div>
+<span class="plate tone-rose portrait pillow" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(68 85) scale(1.5 1)"><text class="far" font-size="150">Valentine</text></g><g transform="translate(68 83) scale(1.25 1)"><text class="mid" font-size="104">Valentine</text></g><g transform="translate(68 83) scale(1.25 1)"><text class="ring" font-size="104">Valentine</text></g></svg></span>
+</header>
+<div class="wrap reading artist-body">
+<article class="prose">
+<h2>더블린에서 런던으로</h2>
+<p>My Bloody Valentine은 1983년 더블린에서 Kevin Shields와 Colm Ó Cíosóig를 중심으로 시작했다. 초기에는 포스트펑크와 고딕 록의 영향이 짙었고, 유럽을 거쳐 런던에 자리 잡으면서 조금씩 소리를 바꿔 갔다. 베이스의 Debbie Googe와 보컬·기타의 Bilinda Butcher가 합류하며 지금 알려진 네 사람이 모였다.</p>
+<h2>두 장의 앨범이 만든 기준</h2>
+<p>1988년 Creation에서 낸 <i lang="en">You Made Me Realise</i> EP와 첫 정규 앨범 <i lang="en">Isn’t Anything</i>은 <a href="#genre">슈게이즈</a>의 틀을 만든 음반으로 꼽힌다. 1991년의 <i lang="en">Loveless</i>는 여러 스튜디오를 옮겨 다니며 오래 녹음한 끝에 나왔고, 이후 이 장르를 이야기할 때 가장 먼저 불리는 앨범이 됐다.</p>
+<h3>흔들리는 기타</h3>
+<p>Shields는 기타의 트레몰로 암을 쥔 채 코드를 쳐서 음정이 미끄러지듯 흔들리게 했다. 흔히 ‘글라이드 기타’라고 부르는 연주법이다. 여기에 낮게 섞은 두 사람의 목소리가 겹쳐, 어느 것이 기타이고 어느 것이 목소리인지 구분하기 어려운 순간이 생긴다.</p>
+<h2>긴 공백과 복귀</h2>
+<p><i lang="en">Loveless</i> 이후 밴드는 새 정규 앨범을 내지 못한 채 1990년대 후반 사실상 활동을 멈췄다. 2007년 재결합을 알리고 이듬해 무대로 돌아왔으며, 2013년 세 번째 정규 앨범 <i lang="en">m b v</i>를 직접 발표했다.</p>
+</article>
+<aside class="aside" aria-label="아티스트 정보">
+<section><h2>멤버</h2><ul class="members"><li><strong lang="en">Kevin Shields</strong><span>보컬, 기타</span><span>1983년부터</span></li><li><strong lang="en">Colm Ó Cíosóig</strong><span>드럼</span><span>1983년부터</span></li><li><strong lang="en">Debbie Googe</strong><span>베이스</span><span>1985년부터</span></li><li><strong lang="en">Bilinda Butcher</strong><span>보컬, 기타</span><span>1987년부터</span></li></ul></section>
+<section><h2>장르</h2><ul class="rel-list"><li><a href="#genre"><span class="en" lang="en">Shoegaze</span> <span class="ko">슈게이즈</span></a></li><li><a href="#"><span class="en" lang="en">Dream Pop</span> <span class="ko">드림 팝</span></a></li></ul></section>
+<section><h2>외부 링크</h2><ul class="ext"><li><a href="#">홈페이지</a></li><li><a href="#">밴드캠프</a></li><li><a href="#">유튜브</a></li><li><a href="#">인스타그램</a></li></ul></section>
+</aside></div>
+<section class="step-2" aria-labelledby="a-disc"><div class="wrap sec"><div class="sec-head"><h2 id="a-disc">디스코그래피</h2></div>
+<h3 class="sub">정규</h3><ul class="albums row3">
+<li class="album "><a class="cover" href="#" tabindex="-1" aria-hidden="true"><span class="plate tone-rose inv " aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(-20 85) scale(1.5 1)"><text class="far" font-size="150">Anything</text></g><g transform="translate(-20 83) scale(1.25 1)"><text class="mid" font-size="104">Anything</text></g><g transform="translate(-20 83) scale(1.25 1)"><text class="ring" font-size="104">Anything</text></g></svg></span></a><h4 lang="en"><a href="#">Isn’t Anything</a></h4><p class="meta"><span>1988</span></p></li>
+<li class="album "><a class="cover" href="#" tabindex="-1" aria-hidden="true"><span class="plate tone-rose " aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(80 85) scale(1.5 1)"><text class="far" font-size="150">Loveless</text></g><g transform="translate(80 83) scale(1.25 1)"><text class="mid" font-size="104">Loveless</text></g><g transform="translate(80 83) scale(1.25 1)"><text class="ring" font-size="104">Loveless</text></g></svg></span></a><h4 lang="en"><a href="#">Loveless</a></h4><p class="meta"><span>1991</span></p></li>
+<li class="album "><a class="cover" href="#" tabindex="-1" aria-hidden="true"><span class="plate tone-rose inv " aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(66 85) scale(1.5 1)"><text class="far" font-size="150">mbv</text></g><g transform="translate(66 83) scale(1.25 1)"><text class="mid" font-size="104">mbv</text></g><g transform="translate(66 83) scale(1.25 1)"><text class="ring" font-size="104">mbv</text></g></svg></span></a><h4 lang="en"><a href="#">m b v</a></h4><p class="meta"><span>2013</span></p></li></ul>
+<h3 class="sub">EP</h3><ul class="albums row6">
+<li class="album "><a class="cover" href="#" tabindex="-1" aria-hidden="true"><span class="plate tone-rose " aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(70 85) scale(1.5 1)"><text class="far" font-size="150">Realise</text></g><g transform="translate(70 83) scale(1.25 1)"><text class="mid" font-size="104">Realise</text></g><g transform="translate(70 83) scale(1.25 1)"><text class="ring" font-size="104">Realise</text></g></svg></span></a><h4 lang="en"><a href="#">You Made Me Realise</a></h4><p class="meta"><span>1988</span></p></li>
+<li class="album "><a class="cover" href="#" tabindex="-1" aria-hidden="true"><span class="plate tone-rose inv " aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(26 85) scale(1.5 1)"><text class="far" font-size="150">Kiss</text></g><g transform="translate(26 83) scale(1.25 1)"><text class="mid" font-size="104">Kiss</text></g><g transform="translate(26 83) scale(1.25 1)"><text class="ring" font-size="104">Kiss</text></g></svg></span></a><h4 lang="en"><a href="#">Feed Me with Your Kiss</a></h4><p class="meta"><span>1988</span></p></li>
+<li class="album "><a class="cover" href="#" tabindex="-1" aria-hidden="true"><span class="plate tone-rose inv " aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(10 85) scale(1.5 1)"><text class="far" font-size="150">Glider</text></g><g transform="translate(10 83) scale(1.25 1)"><text class="mid" font-size="104">Glider</text></g><g transform="translate(10 83) scale(1.25 1)"><text class="ring" font-size="104">Glider</text></g></svg></span></a><h4 lang="en"><a href="#">Glider</a></h4><p class="meta"><span>1990</span></p></li>
+<li class="album "><a class="cover" href="#" tabindex="-1" aria-hidden="true"><span class="plate tone-rose " aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(94 85) scale(1.5 1)"><text class="far" font-size="150">Tremolo</text></g><g transform="translate(94 83) scale(1.25 1)"><text class="mid" font-size="104">Tremolo</text></g><g transform="translate(94 83) scale(1.25 1)"><text class="ring" font-size="104">Tremolo</text></g></svg></span></a><h4 lang="en"><a href="#">Tremolo</a></h4><p class="meta"><span>1991</span></p></li></ul></div></section>
+<section class="wrap sec step-3" aria-labelledby="a-near"><div class="sec-head"><h2 id="a-near">같은 장르의 아티스트</h2></div>
+<ul class="names"><li><a href="#"><span class="en" lang="en">Slowdive</span> <span class="ko">슬로우다이브</span></a></li><li><a href="#"><span class="en" lang="en">Ride</span> <span class="ko">라이드</span></a></li><li><a href="#"><span class="en" lang="en">Lush</span> <span class="ko">러시</span></a></li><li><a href="#"><span class="en" lang="en">Chapterhouse</span> <span class="ko">챕터하우스</span></a></li><li><a href="#"><span class="en" lang="en">Swervedriver</span> <span class="ko">스워브드라이버</span></a></li><li><a href="#"><span class="en" lang="en">Slow Crush</span> <span class="ko">슬로우 크러시</span></a></li></ul></section>
+<section class="wrap sources step-4" aria-labelledby="a-sources"><h2 id="a-sources">출처</h2><ul>
+<li><a href="https://en.wikipedia.org/wiki/My_Bloody_Valentine_(band)">My Bloody Valentine (band), Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Loveless_(album)">Loveless (album), Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Shoegaze">Shoegaze, Wikipedia</a></li></ul></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="sign"><svg class="mark" viewBox="0 0 1 1" aria-hidden="true" focusable="false"><use href="#mark"/></svg><p class="logo"><span class="sr" lang="en">Wet Pillow Club</span><svg viewBox="0 0 811 108" aria-hidden="true" focusable="false"><use href="#wordmark"/></svg></p></div>
+<p class="about">슈게이징·드림팝과 주변 장르를 다루는 한국어 매거진이자 아카이브.</p>
+<nav aria-label="바닥글 메뉴"><ul><li><a href="#genre" data-foot="genre" lang="en">Genres</a></li><li><a href="#artist" data-foot="artist" lang="en">Artists</a></li><li><a href="#" data-foot="" lang="en">Albums</a></li><li><a href="#" data-foot="" lang="en">Articles</a></li></ul></nav>
+<p class="notice">이 사이트의 콘텐츠는 AI의 도움을 받아 작성되며 사실과 다른 내용이 있을 수 있습니다</p>
+</div></footer>
+<dialog class="search" aria-labelledby="s-title"><div class="search-top"><h2 id="s-title">검색</h2><button type="button" class="search-close">닫기</button></div>
+<label for="q">장르, 아티스트, 앨범 이름</label><input id="q" type="search" autocomplete="off" placeholder="예: 슬로우다이브">
+<p class="search-state" role="status"></p><ul class="results"></ul></dialog>
+<p class="toast" role="status"></p>
+<script>
+const views=[...document.querySelectorAll('.view')];
+const menu=document.getElementById('menu'),menuBtn=document.querySelector('.menu-btn');
+const setMenu=o=>{menu.classList.toggle('open',o);menuBtn.setAttribute('aria-expanded',o);menuBtn.textContent=o?'닫기':'메뉴'};
+function route(first){
+  const id=location.hash.slice(1)||'home';
+  const target=document.getElementById(id),view=target?.closest('.view')||views[0];
+  views.forEach(v=>v.hidden=v!==view);
+  document.querySelectorAll('.proto a,[data-nav]').forEach(a=>{
+    if((a.dataset.nav||a.hash.slice(1))===view.id&&a.hash!=='')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.body.dataset.view=view.id;
+  setMenu(false);
+  if(target&&target!==view)target.scrollIntoView();
+  else{scrollTo({top:0,behavior:'instant'});if(!first)view.focus({preventScroll:true})}
+}
+addEventListener('hashchange',()=>route(false));route(true);
+menuBtn.addEventListener('click',()=>setMenu(menuBtn.getAttribute('aria-expanded')!=='true'));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);menuBtn.focus()}});
+
+const toast=document.querySelector('.toast');let timer;
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a');if(!a)return;
+  if(dialog.open&&dialog.contains(a))dialog.close();
+  if(a.getAttribute('href')==='#'){e.preventDefault();toast.textContent='이 시안에는 없는 화면입니다.';clearTimeout(timer);timer=setTimeout(()=>toast.textContent='',2400)}
+});
+
+const dialog=document.querySelector('.search'),q=document.getElementById('q'),list=document.querySelector('.results'),state=document.querySelector('.search-state');
+const data=[['Shoegaze','슈게이즈','장르','#genre'],['Dream Pop','드림 팝','장르'],['Slowcore','슬로우코어','장르'],['Blackgaze','블랙게이즈','장르'],['Noise Pop','노이즈 팝','장르'],['Post-Rock','포스트 록','장르'],['Ethereal Wave','이시리얼 웨이브','장르'],
+['My Bloody Valentine','마이 블러디 발렌타인','아티스트','#artist'],['Slowdive','슬로우다이브','아티스트'],['Ride','라이드','아티스트'],['Lush','러시','아티스트'],['Cocteau Twins','콕토 트윈스','아티스트'],['The Jesus and Mary Chain','더 지저스 앤 메리 체인','아티스트'],['Deafheaven','데프헤븐','아티스트'],['Low','로우','아티스트'],
+['Loveless','','앨범'],['Souvlaki','','앨범'],['Nowhere','','앨범'],['Heaven or Las Vegas','','앨범'],['Psychocandy','','앨범'],['Sunbather','','앨범'],['Spooky','','앨범']];
+const norm=s=>s.toLowerCase().replace(/\s/g,'');
+function render(){
+  const k=norm(q.value);
+  const hit=k?data.filter(d=>norm(d[0]+' '+d[1]).includes(k)):[data[0],data[1],data[7],data[11]];
+  state.textContent=!k?'무엇부터 들을지 모르겠다면 여기서 시작해 보세요.':hit.length?`${hit.length}개를 찾았습니다.`:`‘${q.value.trim()}’에 맞는 기록이 아직 없습니다. 영문 이름이나 한글 표기로 다시 찾아보세요.`;
+  list.replaceChildren(...hit.map(([en,ko,type,href='#'])=>{
+    const li=document.createElement('li'),a=document.createElement('a'),n=document.createElement('strong'),t=document.createElement('span');
+    a.href=href;n.textContent=ko?`${en} ${ko}`:en;t.textContent=type;a.append(n,t);li.append(a);return li}));
+}
+document.querySelector('.search-open').addEventListener('click',()=>{q.value='';render();dialog.showModal();q.focus()});
+document.querySelector('.search-close').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+q.addEventListener('input',render);
+</script>
+</body></html>

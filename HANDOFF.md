@@ -7,28 +7,37 @@
 
 ## 현재 상태
 
-- 직전 기능: T-023 · BOT-001 — 봇 쓰기 API `POST /api/bot/documents` (사용법 `docs/bot-api.md`)
-- 2027-01-01: 헤르메스 신비 프로필에 `wpc-push` 스킬 작성(레포 밖, `~/.hermes/profiles/sinbi/skills/note-taking/wpc-push/`). 볼트의 reviewed 노트(장르 34·아티스트 46)를 API로 보낸다. dry-run 80건 변환 OK, 실전송 2건(shoegaze, my-bloody-valentine) 생성·갱신·화면 표시 확인
-- development 데이터: 장르 34·아티스트 46 발행(신비 wpc-push, 2027-01-01, 로그 `~/.hermes/logs/wpc-push/20270101_222158.json`)
-- PAGE-003·BOT-001 passes true(JW 확인 2027-01-01, 신비가 reviewed 80건 등록 후). 미커밋 변경: 없음(`.claude/`만 미추적)
+- 진행 중: 프론트 디자인 개편의 **방향 탐색 단계**(아직 TASK.json 없음. TASK.json은 직전 T-023 그대로)
+- 직전 기능: T-023 · BOT-001 (봇 쓰기 API, `docs/bot-api.md`). PAGE-003·BOT-001 passes true
+- development 데이터: 장르 34·아티스트 46 발행(신비 wpc-push)
+- 시안 비교 자료 `docs/design/proposals/`:
+  - `current/` — 현재 적용 디자인 실제 화면 캡처(1440·390) 모음 `index.html`
+  - `codex/` — GPT-6.3-Astra "겹쳐 찍은 기타"(흰 바탕·군청 기타 판화)
+  - `claude/` — Opus 5.6 1차 "초점 밖의 이름"(밝은 푸른 회색, 이름을 흐린 판으로)
+  - `claude-v2/` — Opus 5.6 2차(다크 남색, 젖은 천 번짐, 물에 잠긴 워드마크)
+  - 각 폴더 `DESIGN-PROPOSAL.md`에 색·서체·원칙·지어 넣은 문구 목록
+- 미커밋 변경: 없음(`.claude/`만 미추적)
 
-## 핵심 결정
+## 핵심 결정 (JW 2027-01-01)
 
-- 봇이 웹 조사로 바로 쓰지 않고, 엄지→신비 검수를 거친 볼트 reviewed 노트를 올린다(품질·출처 검수 재사용). 매핑은 `music_archive.py` wpc_export 재사용
-- 담당 봇은 신비(JW 2027-01-01). 신비 SOUL.md의 "Sanity 직접 쓰기 금지"를 "wpc-push로 development에 직접 쓸 수 있다"로 변경(백업 `SOUL.md.bak-20270101`). 으나·엄지는 그대로 금지
-- 실행 계기는 JW 지시("wpc에 올려"). 검수 후 자동 등록은 아님
-- 테스트 단계라 바로 발행. 운영 전환 시 초안 모드·decisions.tsv D-001~003 재검토
+- 컨셉: 불특정 다수가 읽는 **고품격 장르 매거진**(팬 사이트 아님). 의뢰문은 위 폴더 시안들이 같은 의뢰로 만들어짐
+- Codex 시안: "너무 뻔하다"로 탈락
+- Claude 1차의 핵심 아이디어(글자는 또렷, 이미지 자리는 이름을 흐린 판)를 골라 디벨롭 지시. 요청: ① Wet Pillow Club 정체성이 더 살아나게 ② **다크 톤**
+- Claude 2차: **"최악"으로 탈락**. JW 지적: Wet Pillow Club의 의미를 잘못 이해했고, 워드마크(물에 잠긴 굵은 세리프 제호)가 명랑해 보인다
+  - 에이전트가 가정한 의미("잠 못 드는 밤·젖은 베개·새벽빛")가 틀렸다. 2차의 정체성 해석·밝은 살구 포인트·통통한 제호 톤은 버린다
+- 다크 톤 선호는 유효. 기존 `docs/design/DESIGN.md`(다크+보라, Stitch)는 아직 교체하지 않음
 
 ## 주의사항
 
-- `.env.local`의 `SANITY_API_WRITE_TOKEN`·`BOT_WRITE_SECRET` 값 출력 금지. `src/lib/bot/env.ts`의 dataset 가드를 약하게 만들지 않는다
-- wpc-push는 dev 서버(localhost:3000)가 켜져 있어야 한다. 꺼져 있으면 봇은 멈추고 보고한다
-- API가 members·featured·이미지를 받지 않아 아티스트 멤버는 본문 "## 멤버"로만, 이미지는 없음. 아티스트 상세 페이지(PAGE-004) 없음
-- Sanity CLI는 `./node_modules/.bin/sanity`로 직접 실행. 초안까지 보려면 `--api-version v2021-06-07`
+- **Wet Pillow Club의 의미를 추측하지 말 것.** 새 시안 의뢰 전에 JW에게 이름의 의미·정서(어떤 분위기여야 하고 무엇이면 안 되는지)를 먼저 묻는다
+- 명랑·귀여운·장난스러운 인상(둥글고 통통한 제호, 말장난 문구) 금지로 본다
+- 시안 워커는 Orca로 띄움(`--worktree current`, 전용 출력 폴더 지정, 브라우저 금지). 화면 확인은 플래너가 에고 라이트로. 풀페이지 캡처는 clip 대신 뷰포트 높이를 문서 높이로 늘려 찍어야 빈 화면이 안 나온다
+- `.env.local`의 `SANITY_API_WRITE_TOKEN`·`BOT_WRITE_SECRET` 값 출력 금지. `src/lib/bot/env.ts` dataset 가드 약화 금지
+- dev 서버는 localhost:3000(JW가 띄움). 아티스트 상세(PAGE-004)·앨범·글 페이지는 아직 없음(404)
 - rtk가 curl 출력을 자르므로 HTML grep은 `rtk proxy curl`로
 
 ## 다음 첫 액션
 
-1. (완료) 신비 wpc-push로 80건 등록, 실패·경고 0
-2. (완료) PAGE-003·BOT-001 passes true
-3. 다음: 프론트 디자인 개편: `design-direction`(필요 시 `pick-prototype`) → 토큰·공통 레이아웃·기존 3페이지 적용 TASK → PAGE-004
+1. JW에게 묻는다: Wet Pillow Club 이름의 의미와 원하는 정서, 피해야 할 인상, 참고할 레퍼런스(있으면 `myinspo` 활용 여부)
+2. 답을 바탕으로 의뢰문을 다시 써서 새 시안 요청(모델·개수는 JW 지시). 기준선은 `claude/` 1차 아이디어 + 다크 톤
+3. 방향 확정 후 `docs/design/DESIGN.md` 교체 → 토큰·공통 레이아웃·기존 3페이지 적용 TASK → PAGE-004
