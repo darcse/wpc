@@ -137,7 +137,7 @@ export type GenreDetail = {
 export const getGenreBySlug = cache(async (slug: string) => {
   const genre = await fetchWithTags<GenreDetail | null>(genreDetailQuery, {
     params: {slug},
-    tags: ['genre'],
+    tags: ['genre', 'artist'],
   })
   if (!genre) return null
   return {

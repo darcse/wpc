@@ -1,16 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import {ARTIST_TYPE_LABELS} from '@/lib/artist'
 import {urlFor} from '@/sanity/lib/image'
 import type {ArtistListItem} from '@/sanity/queries/artists'
-
-const ARTIST_TYPE_LABELS: Record<string, string> = {
-  band: '밴드',
-  solo: '솔로',
-  duo: '듀오',
-  project: '프로젝트',
-  other: '기타',
-}
 
 export function ArtistCard({artist}: {artist: ArtistListItem}) {
   const hasImage = Boolean(artist.image?.asset?._ref)

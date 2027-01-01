@@ -3,7 +3,7 @@
 > 갱신은 기능 단위 커밋·푸시 또는 기기·에이전트 전환 시점에만 한다. 통째로 덮어쓰고 누적하지 않는다. 50~100줄 이내.
 > 순서: TASK.json 갱신 → 이 파일 덮어쓰기 → 같은 커밋·푸시. 상태값·명세는 적지 않고 TASK id·feature id·경로로 가리킨다.
 
-- 갱신: 2027-01-01 / 기기: 맥미니 / 에이전트: claude
+- 갱신: 2027-01-02 / 기기: 맥미니 / 에이전트: claude
 
 ## 현재 상태
 
@@ -11,6 +11,7 @@
 - BOT-002는 Studio 화면까지 확인해 통과 처리했다. 에고 라이트에 Sanity 로그인이 되어 있다
 - development 데이터: 장르 34·아티스트 19·앨범 18 발행. 커버 18장 모두 열림. 이미지 에셋 0개
 - T-026(PAGE-005)로 커버 중심 메인(/)을 만들었다. 쿼리는 `src/sanity/queries/home.ts`, 계산은 `src/components/home/compute.ts`. development에서 대표 앨범 6장에 featured를 켰다
+- T-027(PAGE-004)로 아티스트 상세(/artists/[slug])를 만들었다. 본문·출처 표시는 `src/components/content/`로 옮겨 장르와 함께 쓴다. passes는 배포 확인이 남아 false다
 - 미커밋 변경: 없음(`.claude/`만 미추적)
 
 ## 핵심 결정 (JW 2027-01-01)
@@ -33,11 +34,13 @@
 - Tailwind v4의 `scale-*` 전환은 `transition-[scale,filter]`로 쓴다
 - 명랑·귀여운·장난스러운 인상과 둥글고 통통한 제호 금지
 - `.env.local` 값 출력 금지. `src/lib/bot/env.ts` dataset 가드 약화 금지
-- dev 서버는 localhost:3000(JW가 띄움). 아티스트 상세(PAGE-004)·앨범·글 페이지는 아직 없음(404)
+- dev 서버는 localhost:3000(JW가 띄움). 앨범·글 페이지는 아직 없음(404)
+- dev 서버가 고친 파일의 옛 버전을 계속 내보낸 적이 있다(T-027, ArtistDetail). 화면이 코드와 다르면 `build:check` 후 `BUILD_CHECK=true npx next start -p 3187`로 확인하고 끈다
+- 화면의 빈 값 확인용 Sanity 문서를 만들지 않는다(stacks/sanity.md). 임시 미리보기 화면에 가짜 값을 넣어 보고 지운다
 - rtk가 curl 출력을 자르므로 HTML grep은 `rtk proxy curl`로
 
 ## 다음 첫 액션
 
-1. PAGE-004 아티스트 상세 TASK를 쓴다. 메인·목록의 아티스트 링크가 지금 404다. 앨범이 생겼으니 그 아티스트의 앨범 커버를 넣을지 steps를 먼저 손본다
-2. 앨범 상세·/albums(메인 메뉴의 앨범이 404)
+1. JW가 배포 사이트에서 아티스트를 수정·발행해 상세에 바로 반영되는지 확인하면 PAGE-004 passes를 true로 바꾼다
+2. 앨범 상세·/albums TASK를 쓴다(메인 메뉴의 앨범이 404). 만들면 `ContentBody.tsx`의 INTERNAL_LINK_PATHS에 album을 추가하고, 아티스트 상세·메인의 앨범 카드를 앨범 상세로 연결할지 정한다
 3. 나중: 숨기기 기능(D-006·D-007), /studio 서체 미리 받기(D-008), 헤르메스 앨범 전송

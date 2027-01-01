@@ -17,3 +17,7 @@ D-015	2027-01-01	Apple CDN의 비정상 응답 가정(Content-Type 없는 204, �
 D-016	2027-01-01	메인 검수 지적 중 이론상 경우는 반영하지 않음: 순환 계보의 순서 의존, 12단계 계보의 390px 넘침, 잘못된 asset._ref, 1900·2100년대 라벨, 대표 목록 재전달 시 index. 현재 데이터와 입력 경로에서 생기지 않는다	codex 검수 T-026	거절	src/components/home/compute.ts, HomeLineage.tsx, HomeFeatured.tsx
 D-017	2027-01-01	이름이 같은 장르 두 개를 한 버튼으로 묶는 지적은 거절. 같은 이름의 장르를 둘 만들지 않는다. 공용 바닥글의 커버 출처 문구는 앞으로 다른 화면도 커버를 쓰므로 모든 화면에 둔다	codex 검수 T-026	거절	src/components/home/compute.ts, SiteFooter.tsx
 D-018	2027-01-01	메인의 Apple Music 표시는 공식 배지 그림이 아니라 글자 링크로 둔다. Apple 문서는 승인된 배지를 요구하므로 운영 사이트에 커버를 공개하기 전에 공식 배지로 바꿀지 JW가 정한다	플래너	보류	src/components/home, D-012
+D-019	2027-01-02	아티스트 상세 검수 지적 중 정상 입력으로 생기지 않는 경우는 반영하지 않음: 출처 배열의 null, 잘못되거나 삭제된 이미지 asset._ref. Studio·봇은 만들지 않는다	codex 검수 T-027	거절	src/components/content/ContentSources.tsx, ArtistDetail.tsx
+D-020	2027-01-02	http://music.apple.com 주소를 링크로 쓰자는 지적은 거절. 메인과 같은 https 전용 검사를 쓰며 development에 http 주소가 0건이고 봇은 https로 바꿔 저장한다	codex 검수 T-027	거절	src/components/home/compute.ts
+D-021	2027-01-02	아티스트 상세의 표시 방식 지적은 거절: 본문이 없을 때 옆 정보가 본문 자리에 오는 것, title 뒤 사이트 이름(장르와 같은 방식), 공동 아티스트가 길면 말줄임(메인 격자와 같은 방식)	codex 검수 T-027	거절	src/components/artists/ArtistDetail.tsx, ArtistAlbumGrid.tsx
+D-022	2027-01-02	같은 종류의 외부 링크가 둘 이상이면 이름이 같아 구분되지 않는 문제는 미룸. 지금 그런 아티스트가 0팀이며, 생기면 주소의 도메인을 함께 표시한다	codex 검수 T-027	보류	src/components/artists/ArtistDetail.tsx

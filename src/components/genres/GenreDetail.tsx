@@ -1,12 +1,11 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import {ContentBody} from '@/components/content/ContentBody'
+import {ContentSources} from '@/components/content/ContentSources'
 import {SiteContainer} from '@/components/site/SiteContainer'
 import {urlFor} from '@/sanity/lib/image'
 import type {GenreDetail as GenreDetailData, GenreLink} from '@/sanity/queries/genres'
-
-import {GenreBody} from './GenreBody'
-import {GenreSources} from './GenreSources'
 
 const focusClassName =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
@@ -115,7 +114,7 @@ export function GenreDetail({
         </div>
       ) : null}
 
-      {hasBody ? <GenreBody value={genre.body!} /> : null}
+      {hasBody ? <ContentBody value={genre.body!} /> : null}
 
       {hasLineage ? (
         <div className="max-w-3xl space-y-space-lg">
@@ -136,7 +135,7 @@ export function GenreDetail({
       ) : null}
 
       {genre.sources && genre.sources.length > 0 ? (
-        <GenreSources sources={genre.sources} />
+        <ContentSources sources={genre.sources} />
       ) : null}
     </SiteContainer>
   )
