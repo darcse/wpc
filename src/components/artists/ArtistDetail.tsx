@@ -201,7 +201,7 @@ export function ArtistDetail({artist}: {artist: ArtistDetailData}) {
                         {member.href ? (
                           <Link
                             href={member.href}
-                            className={`inline-flex min-h-11 items-center text-body-md text-accent transition-colors duration-200 hover:text-accent-hover ${focusClassName}`}
+                            className={`inline-flex min-h-11 min-w-11 items-center text-body-md text-accent transition-colors duration-200 hover:text-accent-hover ${focusClassName}`}
                           >
                             {member.displayName}
                           </Link>
@@ -236,7 +236,7 @@ export function ArtistDetail({artist}: {artist: ArtistDetailData}) {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`${link.label} (새 탭)`}
-                          className={`inline-flex min-h-11 items-center text-body-md text-accent underline underline-offset-4 hover:text-accent-hover ${focusClassName}`}
+                          className={`inline-flex min-h-11 min-w-11 items-center text-body-md text-accent underline underline-offset-4 hover:text-accent-hover ${focusClassName}`}
                         >
                           {link.label}
                         </a>
