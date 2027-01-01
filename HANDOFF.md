@@ -8,7 +8,7 @@
 ## 현재 상태
 
 - T-025(BOT-002)로 봇 API가 앨범을 받는다. Apple Music 앨범 주소를 보내면 커버 주소만 `album.coverUrl`에 저장한다
-- BOT-002 passes가 false인 이유: Studio의 커버 주소 칸·검증 오류를 못 봤다(Studio 로그인 필요, JW 확인 대상)
+- BOT-002는 Studio 화면까지 확인해 통과 처리했다. 에고 라이트에 Sanity 로그인이 되어 있다
 - development 데이터: 장르 34·아티스트 19·앨범 18 발행. 커버 18장 모두 열림. 이미지 에셋 0개
 - 메인(/)은 임시 화면이다. 커버 중심 메인은 아직 없다. 시안은 `docs/design/proposals/myaudio-ref/index.html`
 - 미커밋 변경: 없음(`.claude/`만 미추적)
@@ -39,6 +39,5 @@
 ## 다음 첫 액션
 
 1. 메인 TASK를 쓴다. feature_list/PAGE.json에 메인 항목을 먼저 추가하고, 시안과 `docs/design/DESIGN.md`를 기준으로 앨범 쿼리와 커버 격자를 만든다. Apple Music 링크 모양을 이때 정한다
-2. JW가 Studio에서 커버 주소 칸을 확인하면 BOT-002 passes를 바꾼다
-3. PAGE-004 아티스트 상세
-4. 나중: 숨기기 기능(D-006·D-007), /studio 서체 미리 받기(D-008), 헤르메스 앨범 전송
+2. PAGE-004 아티스트 상세
+3. 나중: 숨기기 기능(D-006·D-007), /studio 서체 미리 받기(D-008), 헤르메스 앨범 전송

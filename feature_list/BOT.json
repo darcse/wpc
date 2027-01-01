@@ -35,6 +35,6 @@
       "Studio 앨범 화면에 커버 주소 칸이 보이고 mzstatic.com이 아닌 주소는 검증 오류가 난다",
       "기존 아티스트·장르 등록은 전과 똑같이 동작한다"
     ],
-    "passes": false
+    "passes": true
   }
 ]
