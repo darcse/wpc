@@ -3,4 +3,5 @@ D-001	2026-12-18	같은 새 슬러그로 동시 요청 시 문서 중복 생성 
 D-002	2026-12-18	Content-Length 없는 chunked 요청은 전체를 읽은 뒤 413 — 시크릿 인증 뒤의 로컬 봇 전용이라 스트림 누적 검사를 미룸	codex 검수 T-023	보류	src/app/api/bot/documents/route.ts
 D-003	2026-12-18	이미지 SSRF 중 리다이렉트 홉 검사는 반영하고, 공개 도메인이 사설 IP로 풀리는 DNS 우회 검증은 로컬 전용·시크릿 인증 전제로 미룸. production 공개 전 재검토	codex 검수 T-023	보류	src/lib/bot/image.ts
 D-004	2027-01-01	디자인 방향을 앨범 커버 중심 다크 화면(proposals/myaudio-ref)으로 확정. 메인 항목 구성은 나중에 조정	JW	확정	docs/design/DESIGN.md
-D-005	2027-01-01	슈게이즈·드림 팝과 동떨어진 아티스트·장르(Michael Jackson, Oasis, ZARD, Blur 등)는 제외. 데이터 삭제 여부와 정확한 경계는 JW 확인 대기	JW	확정	Sanity artist·genre, 메인
+D-005	2027-01-01	슈게이즈·드림 팝과 동떨어진 아티스트·장르(Michael Jackson, Oasis, ZARD, Blur 등)는 제외. development에서 아티스트 27팀 삭제(백업 docs/backups/270101_removed-artists.json). Sonic Youth·Slint·Bauhaus는 남김. 장르 문서는 아직 정리 안 함	JW	확정	Sanity artist·genre, 메인
+D-006	2027-01-01	동떨어진 아티스트·앨범·장르를 관리자와 헤르메스에서 제외하는 기능은 나중에 만든다. 플래너 제안: 삭제 대신 숨기기, 목록 읽기·숨기기·되돌리기 API + Studio 스위치, 헤르메스는 후보만 고르고 JW가 승인	JW	보류	src/app/api/bot, artist·genre·album 스키마, wpc-push 스킬

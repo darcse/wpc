@@ -9,7 +9,7 @@
 
 - 디자인 방향 확정. 기준은 `docs/design/DESIGN.md`, 화면은 `docs/design/proposals/myaudio-ref/index.html`
 - 실제 사이트에는 아직 적용하지 않았다(TASK.json은 직전 T-023 그대로)
-- development 데이터: 장르 34·아티스트 46 발행. 이미지가 있는 문서는 0개, 앨범·글 문서도 없음
+- development 데이터: 장르 34·아티스트 19 발행. 이미지가 있는 문서는 0개, 앨범·글 문서도 없음
 - 미커밋 변경: 없음(`.claude/`만 미추적)
 
 ## 핵심 결정 (JW 2027-01-01)
@@ -22,7 +22,8 @@
 
 ## 주의사항
 
-- 제외 대상의 Sanity 문서는 지우지 않았다. 삭제는 JW 확인 후에만 한다
+- 아티스트 27팀은 JW 승인으로 삭제했다. 백업은 `docs/backups/270101_removed-artists.json`(문서 원본이라 그대로 create하면 복구된다)
+- 장르 문서 34개는 그대로다. 아티스트가 0팀인 장르가 20개이고 J-Rock·Britpop은 남은 팀이 쓴다. Rock·Punk Rock·Heavy Metal·Black Metal은 남는 장르의 상위라 지우기 전에 연결을 풀어야 한다
 - 시안의 커버는 iTunes Search API에서 이름으로 찾은 Apple 주소다. 공개 적용 전 사용 조건 확인 필요. Ride·Low는 못 찾음
 - 명랑·귀여운·장난스러운 인상과 둥글고 통통한 제호 금지
 - myinspo의 조합 초안 `dark-music-genre-magazine`은 쓰지 않는다
@@ -33,6 +34,7 @@
 
 ## 다음 첫 액션
 
-1. JW에게 제외 대상 데이터 처리(삭제 또는 화면에서만 숨김)와 범위 경계를 확인한다
-2. 색·서체 토큰, 머리글·바닥글, 기존 3페이지(장르 목록·상세, 아티스트 목록)에 `DESIGN.md`를 적용하는 TASK를 쓴다. 파일이 4개 이상이라 워커에게 맡긴다
+1. 색·서체 토큰(`src/app/(site)/site.css`, `src/lib/fonts.ts`), 머리글·바닥글, 기존 3페이지(장르 목록·상세, 아티스트 목록)에 `docs/design/DESIGN.md`를 적용하는 TASK를 쓴다. T-023은 `docs/tasks/`로 보관. 파일이 4개 이상이라 워커에게 맡긴다
+2. 동떨어진 장르 문서 정리 여부를 JW에게 확인한다(아티스트 27팀만 지시받아 장르는 남겨 둠)
 3. 커버를 Sanity에 어떻게 둘지 정한 뒤 메인과 PAGE-004로 간다
+4. 나중: 관리자·헤르메스 제외 기능(`docs/decisions.tsv` D-006)
