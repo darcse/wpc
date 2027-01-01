@@ -9,8 +9,8 @@
 
 - 직전 기능: T-023 · BOT-001 — 봇 쓰기 API `POST /api/bot/documents` (사용법 `docs/bot-api.md`)
 - 2027-01-01: 헤르메스 신비 프로필에 `wpc-push` 스킬 작성(레포 밖, `~/.hermes/profiles/sinbi/skills/note-taking/wpc-push/`). 볼트의 reviewed 노트(장르 34·아티스트 46)를 API로 보낸다. dry-run 80건 변환 OK, 실전송 2건(shoegaze, my-bloody-valentine) 생성·갱신·화면 표시 확인
-- development 데이터: 위 2건만 있음(bot-test-*는 이미 없음)
-- PAGE-003·BOT-001 passes false(JW 확인 전). 미커밋 변경: 없음(`.claude/`만 미추적)
+- development 데이터: 장르 34·아티스트 46 발행(신비 wpc-push, 2027-01-01, 로그 `~/.hermes/logs/wpc-push/20270101_222158.json`)
+- PAGE-003·BOT-001 passes true(JW 확인 2027-01-01, 신비가 reviewed 80건 등록 후). 미커밋 변경: 없음(`.claude/`만 미추적)
 
 ## 핵심 결정
 
@@ -29,6 +29,6 @@
 
 ## 다음 첫 액션
 
-1. JW: dev 서버(3000)를 켠 뒤 Discord에서 신비에게 "wpc에 전체 올려" → 결과(created/failed/WARN) 확인. 봇이 새 SOUL·스킬을 못 읽으면 신비 세션·게이트웨이 재시작이 필요할 수 있음(JW 판단)
-2. 등록 후 JW가 PAGE-003(/artists)·BOT-001 확인 → passes 갱신
-3. 프론트 디자인 개편: `design-direction`(필요 시 `pick-prototype`) → 토큰·공통 레이아웃·기존 3페이지 적용 TASK → PAGE-004
+1. (완료) 신비 wpc-push로 80건 등록, 실패·경고 0
+2. (완료) PAGE-003·BOT-001 passes true
+3. 다음: 프론트 디자인 개편: `design-direction`(필요 시 `pick-prototype`) → 토큰·공통 레이아웃·기존 3페이지 적용 TASK → PAGE-004
