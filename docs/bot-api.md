@@ -4,6 +4,8 @@
 
 코드: `src/app/api/bot/documents/route.ts`, `src/lib/bot/`
 
+헤르메스 쪽: 신비 프로필의 `wpc-push` 스킬(`~/.hermes/profiles/sinbi/skills/note-taking/wpc-push/`). 볼트 `20_Music_Archive`의 reviewed 장르·아티스트 노트를 `music_archive.py`의 `wpc_export` 매핑으로 변환해 이 API로 보낸다(장르 상위부터 → 미해결 장르 재전송 → 아티스트). 멤버·대표 아티스트/앨범·이미지는 보내지 않는다. 로그 `~/.hermes/logs/wpc-push/`.
+
 ## 환경변수 (`.env.local`, 서버 전용)
 
 | 이름 | 내용 |
