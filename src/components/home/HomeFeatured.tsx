@@ -105,23 +105,11 @@ function HomeFeatured({
 
       <div className="mt-2.5 grid gap-5 min-[701px]:grid-cols-[300px_minmax(0,1fr)] min-[701px]:gap-9 min-[1101px]:grid-cols-[380px_minmax(0,1fr)]">
         <div className="home-hero-cover relative aspect-square w-full overflow-hidden rounded-sm min-[701px]:w-[300px] min-[1101px]:w-[380px]">
-          {album.appleMusic ? (
-            <a
-              href={album.appleMusic}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={appleLabel(album.title)}
-              className="relative block h-full w-full"
-            >
-              <Cover
-                key={album.id}
-                src={album.cover.src}
-                alt={album.cover.alt}
-                sizes={HERO_SIZES}
-                eager
-              />
-            </a>
-          ) : (
+          <Link
+            href={`/albums/${album.slug}`}
+            aria-label={`${album.title} 앨범 상세`}
+            className="relative block h-full w-full focus-visible:after:absolute focus-visible:after:inset-0 focus-visible:after:border-2 focus-visible:after:border-accent"
+          >
             <Cover
               key={album.id}
               src={album.cover.src}
@@ -129,11 +117,18 @@ function HomeFeatured({
               sizes={HERO_SIZES}
               eager
             />
-          )}
+          </Link>
         </div>
 
         <div className="min-w-0">
-          <h3 className="home-hero-title font-display text-text">{album.title}</h3>
+          <h3 className="home-hero-title font-display text-text">
+            <Link
+              href={`/albums/${album.slug}`}
+              className="block min-h-11 transition-colors duration-200 hover:text-accent"
+            >
+              {album.title}
+            </Link>
+          </h3>
           {album.artists.length > 0 ? (
             <p className="mt-3.5 text-[19px] text-text">
               {album.artists.map((artist, artistIndex) => (

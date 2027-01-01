@@ -1,8 +1,34 @@
 import {cache} from 'react'
 import type {PortableTextBlock} from 'next-sanity'
 
+import {compareAlbums} from '@/components/home/compute'
+
 import {fetchWithTags} from '../lib/fetch'
 import type {HomeAlbum, HomeAlbumArtist, HomeGenreRef} from './home'
+
+export const albumsListQuery = `*[
+  _type == "album" &&
+  !(_id in path("drafts.**")) &&
+  defined(slug.current)
+]{
+  _id,
+  title,
+  "slug": slug.current,
+  releaseDate,
+  cover{
+    asset,
+    hotspot,
+    crop,
+    alt
+  },
+  coverUrl,
+  "appleMusic": links.appleMusic,
+  "artists": artists[]->{
+    _id,
+    name,
+    "slug": slug.current
+  }
+}`
 
 export const albumDetailQuery = `*[
   _type == "album" &&
@@ -109,3 +135,19 @@ export const getAlbumBySlug = cache(async (slug: string) => {
     ),
   }
 })
+
+export async function getAlbumsList() {
+  const albums = await fetchWithTags<HomeAlbum[]>(albumsListQuery, {
+    tags: ['album', 'artist'],
+  })
+  return (albums ?? [])
+    .filter((album) => Boolean(album?._id && album.title && album.slug))
+    .map((album) => ({
+      ...album,
+      artists: (album.artists ?? []).filter(isAlbumArtist).map((artist) => ({
+        ...artist,
+        genres: (artist.genres ?? []).filter(isHomeGenreRef),
+      })),
+    }))
+    .sort(compareAlbums)
+}

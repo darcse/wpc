@@ -47,7 +47,7 @@ export default async function HomePage() {
       ) : null}
       <SiteContainer className="flex flex-1 flex-col pb-space-xl">
         {gridAlbums.length > 0 ? (
-          <HomeAlbumGrid albums={gridAlbums} chips={chips} />
+          <HomeAlbumGrid albums={gridAlbums} chips={chips} total={albums.length} />
         ) : null}
         <HomeLineage columns={lineage} />
         <HomeArtistCards artists={homeArtists} total={artists.length} />

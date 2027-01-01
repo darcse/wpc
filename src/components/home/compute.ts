@@ -36,6 +36,7 @@ export type IntroView = {
 export type AlbumView = {
   id: string
   title: string
+  slug: string
   year: string | null
   artists: {name: string; slug: string}[]
   artistLabel: string
@@ -134,7 +135,7 @@ function appleMusicHref(value?: string | null): string | null {
     if (url.protocol !== 'https:' || url.hostname.toLowerCase() !== 'music.apple.com') {
       return null
     }
-    return raw
+    return url.href
   } catch {
     return null
   }
@@ -173,6 +174,7 @@ export function toAlbumView(album: HomeAlbum): AlbumView {
   return {
     id: album._id,
     title: album.title,
+    slug: album.slug,
     year: albumYear(album.releaseDate),
     artists,
     artistLabel: artists.map((artist) => artist.name).join(', '),
