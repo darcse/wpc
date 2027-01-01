@@ -12,6 +12,7 @@ import {
   formatActivePeriod,
   formatMemberPeriod,
 } from '@/lib/artist'
+import {httpHref} from '@/lib/http-href'
 import {urlFor} from '@/sanity/lib/image'
 import type {getArtistBySlug} from '@/sanity/queries/artists'
 
@@ -24,18 +25,6 @@ const focusClassName =
 
 const HEADER_SIZES =
   '(max-width: 700px) 200px, (max-width: 1100px) 220px, 320px'
-
-function httpHref(value?: string | null): string | null {
-  const raw = value?.trim()
-  if (!raw) return null
-  try {
-    const url = new URL(raw)
-    if (url.protocol !== 'http:' && url.protocol !== 'https:') return null
-    return raw
-  } catch {
-    return null
-  }
-}
 
 export function ArtistDetail({artist}: {artist: ArtistDetailData}) {
   const albums = [...artist.albums].sort(compareAlbums).map(toAlbumView)

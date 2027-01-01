@@ -22,6 +22,7 @@ type BodyImage = {
 const INTERNAL_LINK_PATHS: Record<string, (slug: string) => string> = {
   genre: (slug) => `/genres/${slug}`,
   artist: (slug) => `/artists/${slug}`,
+  album: (slug) => `/albums/${slug}`,
 }
 
 const IMAGE_REF_DIMENSIONS = /-(\d+)x(\d+)-[a-z0-9]+$/

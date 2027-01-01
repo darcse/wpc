@@ -21,3 +21,7 @@ D-019	2027-01-02	아티스트 상세 검수 지적 중 정상 입력으로 생�
 D-020	2027-01-02	http://music.apple.com 주소를 링크로 쓰자는 지적은 거절. 메인과 같은 https 전용 검사를 쓰며 development에 http 주소가 0건이고 봇은 https로 바꿔 저장한다	codex 검수 T-027	거절	src/components/home/compute.ts
 D-021	2027-01-02	아티스트 상세의 표시 방식 지적은 거절: 본문이 없을 때 옆 정보가 본문 자리에 오는 것, title 뒤 사이트 이름(장르와 같은 방식), 공동 아티스트가 길면 말줄임(메인 격자와 같은 방식)	codex 검수 T-027	거절	src/components/artists/ArtistDetail.tsx, ArtistAlbumGrid.tsx
 D-022	2027-01-02	같은 종류의 외부 링크가 둘 이상이면 이름이 같아 구분되지 않는 문제는 미룸. 지금 그런 아티스트가 0팀이며, 생기면 주소의 도메인을 함께 표시한다	codex 검수 T-027	보류	src/components/artists/ArtistDetail.tsx
+D-023	2027-01-02	Studio에서 슬러그에 / 나 ?를 직접 넣으면 내부 링크가 어긋나는 지적은 미룸. 장르·아티스트에도 같은 구조이고 자동 생성과 봇은 이런 슬러그를 만들지 않는다. 고친다면 링크마다가 아니라 스키마의 슬러그 검증에서 막는다	codex 검수 T-028	보류	src/sanity/schemaTypes
+D-024	2027-01-02	Studio에서 Apple Music 주소만 지우고 Apple 커버를 남기면 커버 옆 링크가 사라지는 지적은 미룸. 현재 18장 모두 주소가 있고 봇은 둘을 함께 저장한다. 공식 배지를 정할 때(D-018) 스키마 경고와 함께 다룬다	codex 검수 T-028	보류	src/sanity/schemaTypes/album.ts, AlbumDetail.tsx
+D-025	2027-01-02	제목·이름이 공백뿐인 문서 지적은 거절. 봇은 거절하고 Studio에서 일부러 공백만 넣어야 생긴다	codex 검수 T-028	거절	src/sanity/queries/albums.ts
+D-026	2027-01-02	글자 없는 소제목(##)만 있는 본문 지적은 거절. 정상 원고에서 생기지 않고 화면이 깨지지 않는다	codex 검수 T-028	거절	src/components/albums/AlbumDetail.tsx
