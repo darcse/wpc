@@ -89,6 +89,7 @@ Studio 라벨과 검증 메시지는 한국어, 필드명은 아래 영문명을
 | `summary` | | string, 160자 이내 |
 | `body` | | blockContent |
 | `cover` | | image + alt |
+| `coverUrl` | | url, 선택. 라벨 'Apple Music 커버 주소'. https이고 호스트가 `mzstatic.com` 또는 그 하위 도메인일 때만 통과. 이미지는 저장하지 않고 이 주소에서 불러온다. `cover`를 직접 올리면 그것이 우선한다. Apple에 없는 앨범은 `cover`를 쓴다 |
 | `genres` | | genre 참조 배열(strong), 선택. 비면 프론트가 소속 아티스트의 장르를 따름 |
 | `tracks` | | string 배열(곡 타입 없음, 가사 없음) |
 | `musicVideoUrl` | | URL, 유튜브 1개 |

@@ -43,6 +43,9 @@ export async function POST(req: NextRequest) {
 
   try {
     const result = await upsertDocument(env.client, validated.value)
+    if (result.action === 'invalid') {
+      return NextResponse.json({ok: false, errors: result.errors}, {status: 400})
+    }
     if (result.action === 'conflict') {
       return NextResponse.json(
         {

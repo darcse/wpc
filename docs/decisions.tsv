@@ -9,3 +9,8 @@ D-007	2027-01-01	동떨어진 장르 문서(아티스트 0팀인 장르 20개 �
 D-008	2027-01-01	/studio를 열 때 공개 사이트 서체 2개를 미리 받는 현상(루트 not-found가 SiteShell을 불러옴). T-024 이전부터 있던 구조이고 Studio 화면에 적용되지는 않아 미룸. 고치려면 404 화면의 레이아웃 구조를 나눠야 함	codex 검수 T-024	보류	src/app/not-found.tsx
 D-009	2027-01-01	본문 문장 속 링크의 터치 영역 44px 요구는 거절. 글줄 안 링크는 줄 높이를 따르며 44px로 키우면 줄 간격이 깨진다(메뉴·버튼은 44px 유지)	codex 검수 T-024	거절	src/components/genres/GenreBody.tsx
 D-010	2027-01-01	700.5px처럼 소수점 폭에서 열 수가 1px 늦게 바뀌는 지적은 거절. 화면이 깨지지 않고 확인 폭(390·800·1024·1440)에 영향이 없음	codex 검수 T-024	거절	GenreList.tsx, ArtistList.tsx
+D-011	2027-01-01	앨범 커버는 저장하지 않고 마이오디오처럼 Apple(mzstatic) 주소에서 불러온다. Cover Art Archive는 너무 느려 제외	JW	확정	album.coverUrl, 봇 API, 메인
+D-012	2027-01-01	Apple 조건(커버 근처에 스토어로 가는 배지 링크, 해당 음악 홍보 용도)에 맞추기 위해 Apple 커버를 쓰는 화면에는 Apple Music 링크를 함께 둔다. 배지 모양과 커버마다 둘지는 메인 TASK에서 정함	플래너(Apple Search API 문서)	확정	메인, 앨범 화면
+D-013	2027-01-01	앨범 등록의 동시 요청 문제(같은 새 슬러그 중복 생성, Apple 조회 중 다른 요청이 끼어 링크와 커버가 어긋남)는 D-001과 같은 이유(봇 1개가 순차 호출)로 미룸. 운영 전환 때 재검토	codex 검수 T-025	보류	src/lib/bot/upsert.ts
+D-014	2027-01-01	Sanity 릴리스 버전 문서(versions.*)를 발행 문서로 볼 수 있다는 지적은 릴리스 기능을 쓰지 않아 미룸. artist·genre에도 있던 구조라 릴리스를 쓰게 되면 함께 고친다	codex 검수 T-025	보류	src/lib/bot/upsert.ts, references.ts
+D-015	2027-01-01	Apple CDN의 비정상 응답 가정(Content-Type 없는 204, 본문 취소 실패, 첫 국가에 정보만 있고 이미지 없음)과 서기 100년 이전 발매일 거절 지적은 반영하지 않음. 실제 사례가 없고, 커버가 없으면 경고나 빈 면으로 드러나며 다시 보내면 복구된다	codex 검수 T-025	거절	src/lib/bot/appleMusic.ts, validate.ts

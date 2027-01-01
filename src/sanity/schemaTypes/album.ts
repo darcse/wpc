@@ -119,6 +119,30 @@ export const album = defineType({
       ],
     }),
     defineField({
+      name: 'coverUrl',
+      title: 'Apple Music 커버 주소',
+      type: 'url',
+      description:
+        '이미지는 저장하지 않고 이 주소에서 불러옵니다. 커버 이미지를 직접 올리면 그것이 우선합니다',
+      validation: (rule) =>
+        rule.custom((value) => {
+          if (!value) return true
+          try {
+            const url = new URL(value)
+            const host = url.hostname.toLowerCase()
+            if (
+              url.protocol === 'https:' &&
+              (host === 'mzstatic.com' || host.endsWith('.mzstatic.com'))
+            ) {
+              return true
+            }
+            return 'https이고 mzstatic.com 또는 그 하위 도메인 주소만 입력하세요'
+          } catch {
+            return '올바른 URL을 입력하세요'
+          }
+        }),
+    }),
+    defineField({
       name: 'genres',
       title: '장르',
       description: '비우면 프론트가 소속 아티스트의 장르를 따를 수 있습니다.',
