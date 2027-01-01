@@ -8,6 +8,9 @@ export function SiteFooter() {
       <div className="mx-auto flex w-full max-w-site flex-col gap-space-md px-margin-mobile py-space-xl md:px-gutter">
         <p className="font-display text-logo text-text">{SITE_NAME}</p>
         <p className="text-body-md text-text-muted">{SITE_TAGLINE}</p>
+        <p className="text-body-md text-text-muted">
+          앨범 커버는 Apple Music에서 불러옵니다.
+        </p>
         <nav className="-ml-4 flex flex-wrap" aria-label="바닥글 메뉴">
           {NAV_LINKS.map((link) => (
             <Link

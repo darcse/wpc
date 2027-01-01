@@ -14,3 +14,6 @@ D-012	2027-01-01	Apple 조건(커버 근처에 스토어로 가는 배지 링크
 D-013	2027-01-01	앨범 등록의 동시 요청 문제(같은 새 슬러그 중복 생성, Apple 조회 중 다른 요청이 끼어 링크와 커버가 어긋남)는 D-001과 같은 이유(봇 1개가 순차 호출)로 미룸. 운영 전환 때 재검토	codex 검수 T-025	보류	src/lib/bot/upsert.ts
 D-014	2027-01-01	Sanity 릴리스 버전 문서(versions.*)를 발행 문서로 볼 수 있다는 지적은 릴리스 기능을 쓰지 않아 미룸. artist·genre에도 있던 구조라 릴리스를 쓰게 되면 함께 고친다	codex 검수 T-025	보류	src/lib/bot/upsert.ts, references.ts
 D-015	2027-01-01	Apple CDN의 비정상 응답 가정(Content-Type 없는 204, 본문 취소 실패, 첫 국가에 정보만 있고 이미지 없음)과 서기 100년 이전 발매일 거절 지적은 반영하지 않음. 실제 사례가 없고, 커버가 없으면 경고나 빈 면으로 드러나며 다시 보내면 복구된다	codex 검수 T-025	거절	src/lib/bot/appleMusic.ts, validate.ts
+D-016	2027-01-01	메인 검수 지적 중 이론상 경우는 반영하지 않음: 순환 계보의 순서 의존, 12단계 계보의 390px 넘침, 잘못된 asset._ref, 1900·2100년대 라벨, 대표 목록 재전달 시 index. 현재 데이터와 입력 경로에서 생기지 않는다	codex 검수 T-026	거절	src/components/home/compute.ts, HomeLineage.tsx, HomeFeatured.tsx
+D-017	2027-01-01	이름이 같은 장르 두 개를 한 버튼으로 묶는 지적은 거절. 같은 이름의 장르를 둘 만들지 않는다. 공용 바닥글의 커버 출처 문구는 앞으로 다른 화면도 커버를 쓰므로 모든 화면에 둔다	codex 검수 T-026	거절	src/components/home/compute.ts, SiteFooter.tsx
+D-018	2027-01-01	메인의 Apple Music 표시는 공식 배지 그림이 아니라 글자 링크로 둔다. Apple 문서는 승인된 배지를 요구하므로 운영 사이트에 커버를 공개하기 전에 공식 배지로 바꿀지 JW가 정한다	플래너	보류	src/components/home, D-012
